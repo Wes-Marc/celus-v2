@@ -1,0 +1,31 @@
+[
+    {
+        "label": "Logos",
+        "name": "logos",
+        "type": "group",
+        "occurrence": {
+            "min": 0,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "img",
+                "label": "Logo",
+                "required": true,
+                "locked": false,
+                "responsive": false,
+                "resizable": false,
+                "show_loading": true,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "lazy"
+                }
+            }
+        ]
+    }
+]

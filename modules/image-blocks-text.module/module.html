@@ -1,0 +1,59 @@
+<section class="image-blocks-text content-wrapper">
+    <div class="mobile-image-wrapper">
+        <img class="mobile-image" {{ module.mobile_image.loading != 'disabled' ? 'loading="{{ module.mobile_image.loading }}"' : '' }} src="{{ module.mobile_image.src }}" alt="{{ module.mobile_image.alt }}">
+    </div>
+    <div class="funnel">
+        <div class="funnel-row top">
+            <div class="bg">
+                <svg xmlns="http://www.w3.org/2000/svg">
+                    <g transform="translate(0.5 0.5)">
+                        <path class="fill" d="M-21747.562,15742.609l-109.283-115h857.553l-109.58,115Zm-109.277-115-.863-.9a34.283,34.283,0,0,1-14.3-27.853v-45.949c0-58.492,198.57-105.908,443.508-105.908s443.49,47.416,443.49,105.908v46.6a34.263,34.263,0,0,1-13.455,27.227l-.834.872Zm150.863-113.531c-34.385,7.19-63.516,15.77-84.258,24.821-13.68,5.962-21.074,11-24.51,14.009,3.436,3.019,10.83,8.058,24.51,14.02,20.742,9.04,49.873,17.62,84.258,24.811,76.178,15.94,174.725,24.718,277.482,24.718s201.3-8.777,277.477-24.718c34.383-7.19,63.52-15.771,84.264-24.811,13.678-5.962,21.072-11,24.508-14.02-3.436-3.008-10.83-8.047-24.508-14.009-20.744-9.04-49.881-17.62-84.264-24.821-76.174-15.93-174.721-24.713-277.477-24.713S-21629.8,15498.15-21705.977,15514.08Z" transform="translate(21872.002 -15447.002)"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="content">
+                <h3 class="title">{{ module.funnel.top_title }}</h3>
+                <p class="text">{{ module.funnel.top_description }}</p>
+            </div>
+        </div>
+        <div class="funnel-row mid">
+            <div class="bg">
+                <svg xmlns="http://www.w3.org/2000/svg">
+                    <path class="fill" d="M1280.458,479,1173.874,594H765.523L659.22,479Z" transform="translate(-659.22 -479)"/>
+                </svg>
+            </div>
+            <div class="content">
+                <h3 class="title">{{ module.funnel.mid_title }}</h3>
+                <p class="text">{{ module.funnel.mid_description }}</p>
+            </div>
+        </div>
+        <div class="funnel-row bottom">
+            <div class="bg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="396.329" height="135.041" viewBox="0 0 396.329 135.041">
+                    <path class="fill" d="M1164.929,594,1041.12,729.02l-149,.021L768.6,594Z" transform="translate(-768.6 -594)"/>
+                </svg>
+            </div>
+            <div class="content">
+                <h3 class="title">{{ module.funnel.bottom_title }}</h3>
+                <p class="text">{{ module.funnel.bottom_description }}</p>
+            </div>
+        </div>
+        <div class="funnel-arrows">
+            <svg xmlns="http://www.w3.org/2000/svg"><defs><style>.a,.b{fill:none;stroke:#004c97;stroke-linecap:round;stroke-width:3px;}.b{stroke-linejoin:round;}</style></defs><g transform="translate(-743.641 -5252.867)"><g transform="translate(-2464.219 1097.556) rotate(-30)"><line class="a" x2="140.549" transform="translate(672.851 5270.123)"/><path class="b" d="M5596.623,2082,5583,2095.623l13.623,13.623" transform="translate(-4911 3174.5)"/></g><g transform="translate(1160.456 5337.414) rotate(-150)"><line class="a" x2="140.549" transform="translate(0.851 13.623)"/><path class="b" d="M13.623,27.246,0,13.623,13.623,0" transform="translate(0 0)"/></g><g transform="translate(-4310.5 6004.884) rotate(-90)"><line class="a" x2="63.446" transform="translate(672.851 5270.123)"/><path class="b" d="M5596.623,2082,5583,2095.623l13.623,13.623" transform="translate(-4911 3174.5)"/></g></g></svg>
+        </div>
+        <div class="funnel-image-wrapper">
+            <img class="funnel-image" {{ module.funnel.img.loading != 'disabled' ? 'loading="{{ module.funnel.img.loading }}"' : '' }} src="{{ module.funnel.img.src }}" alt="{{ module.funnel.img.alt }}">
+        </div>
+    </div>
+    <div class="blocks">
+        {% for block in module.blocks %}
+            <div class="block">
+                <p class="block-title">{{ block.block_title }}</p>
+                <div class="block-image">
+                    <img {{ block.block_image.loading != 'disabled' ? 'loading="{{ block.block_image.loading }}"' : '' }} src="{{ block.block_image.src }}" alt="{{ block.block_image.alt }}">
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <p class="text">{{ module.text }}</p>
+</section>

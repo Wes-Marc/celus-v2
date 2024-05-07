@@ -1,0 +1,30 @@
+.large-text {
+    max-width: 752px;
+    text-align: center;
+}
+
+.large-text .small-title {
+    margin-bottom: 8px;
+    display: block;
+}
+
+.large-text .title {
+    margin: 0 0 40px;
+}
+
+.large-text .text {
+    text-align: left;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 300;
+}
+
+.large-text p {
+    margin: 0;
+}
+
+@media (min-width: 1200px) {
+    .large-text .small-title {
+        margin-bottom: 12px;
+    }
+}

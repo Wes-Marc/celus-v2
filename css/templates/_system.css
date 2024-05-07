@@ -1,0 +1,216 @@
+/* Error pages - 400, 500 */
+
+.error-page {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    height: 100vh;
+    justify-content: center;
+    width: 100vw;
+}
+@media screen and (min-width: 768px) {
+    .error-page {
+        gap: 5.125rem; /* 82px */
+    }
+}
+
+.error-page__illustration {
+    aspect-ratio: 1 / 1;
+    height: 17.4375rem; /* 279px */
+}
+@media screen and (min-width: 1024px) {
+    .error-page__illustration {
+        height: 25rem; /* 400px */
+    }
+}
+@media screen and (min-width: 1200px) {
+    .error-page__illustration {
+        height: auto;
+    }
+}
+
+.error-page__illustration svg {
+    height: 100%;
+    width: 100%;
+}
+
+.error-page__content-wrapper {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.error-page__content {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.error-page__code {
+    font-size: 11.39rem; /* 182.24px */
+    letter-spacing: 0.113875rem; /* 1.822px */
+    line-height: 13.668rem; /* 218.688px */
+    margin: 0;
+}
+
+.error-page__message {
+    color: var(--blue-brand);
+    font-size: 2.5rem; /* 40px */
+    letter-spacing: -0.055375rem; /* -0.886px */
+    line-height: 3.75rem; /* 60px */
+    position: relative;
+    top: -40px;
+}
+@media screen and (min-width: 768px) {
+    .error-page__message {
+        font-size: 3.4596875rem; /* 55.355px */
+        line-height: 5.18953125rem; /* 83.0325px */
+    }
+}
+
+.error-page__text {
+    color: #5b636d;
+    font-size: 1.5rem; /* 24px */
+    font-weight: 700;
+    letter-spacing: -0.015625rem; /* -0.25px */
+    line-height: 2.25rem; /* 36px */
+    position: relative;
+    text-align: center;
+    top: -18px;
+}
+@media screen and (min-width: 768px) {
+    .error-page__text {
+        font-size: 1.73625rem; /* 27.78px */
+        line-height: 2.604375rem; /* 41.67px */
+    }
+}
+
+.error-page__text--orange {
+    color: #e95226;
+}
+
+.error-page__cta {
+    background: #e95226;
+    border-radius: 0.75rem; /* 12px */
+    border: none;
+    color: var(--white-brand);
+    padding: 0.5rem 1rem;
+    position: relative;
+    text-align: center;
+    text-decoration: none;
+    top: -18px;
+}
+
+.error-page__cta:hover {
+    background: #da3a1c;
+    color: var(--white-brand);
+}
+
+.error-page__cta:active {
+    background: #b52919;
+}
+
+/* System pages */
+
+.systems-page {
+    margin: 0 auto;
+    max-width: 700px;
+    padding: 3rem 1.4rem;
+    min-height: calc(100vh - 303px);
+}
+
+.systems-page .success {
+    background-color: #cde3cc;
+    border: 1.5px solid #4f7d24;
+    border-radius: 2px;
+    color: #4f7d24;
+    display: inline-block;
+    margin: 1.4rem 0;
+    padding: 0.1rem 0.7rem;
+    width: 100%;
+}
+
+.systems-page form input {
+    max-width: 100%;
+}
+
+#email-prefs-form .header {
+    background-color: transparent;
+}
+
+@media (min-width: 768px){
+    .systems-page {
+        min-height: calc(100vh - 247px);
+    }
+}
+
+@media (min-width: 1024px){
+    .systems-page {
+        min-height: calc(100vh - 219px);
+    }
+}
+
+/* Search pages */
+
+.hs-search-field__bar {
+    position: relative;
+}
+
+.hs-search-field__suggestions {
+    background-color: #fff;
+    max-width: 360px;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    width: 100%;
+}
+
+.hs-search-results {
+    margin-top: 1.4rem;
+}
+
+ul.hs-search-results__listing li {
+    margin-bottom: 1.4rem;
+}
+
+.hs-search-results__title {
+    color: #494a52;
+    font-size: 1.25rem;
+    margin-bottom: 0.35rem;
+    text-decoration: underline;
+}
+
+.hs-search-results__title:hover {
+    text-decoration: none;
+}
+
+.hs-search-results__description {
+    padding-top: 0.7rem;
+}
+
+.hs-search-highlight {
+    font-weight: bold;
+}
+
+.hs-search-results__pagination a {
+    color: #0270e0;
+}
+
+/* Password prompt */
+
+.password-prompt input[type="password"] {
+    display: block;
+    height: auto !important;
+    margin-bottom: 1.4rem;
+}
+
+/* Backup unsubscribe */
+
+.backup-unsubscribe #email-prefs-form div {
+    padding-bottom: 0 !important;
+}
+
+.backup-unsubscribe input[type="email"] {
+    margin-bottom: 1.4rem;
+    padding: 0.7rem !important;
+}

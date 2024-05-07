@@ -1,0 +1,249 @@
+<!--
+    templateType: blog
+    isAvailableForNewContent: false
+    label: Celus Theme - blog listing
+    screenshotPath: ../images/template-previews/blog-index.png
+-->
+{% extends '../layouts/base.html' %}
+
+{% if group.language == 'de' %}
+    {% set allWord = 'Alle' %}
+    {% set allPosts = 'Alle Beiträge' %}
+    {% set featured = 'Hervorgehoben' %}
+    {% set readMore = 'Mehr lesen' %}
+    {% set previous = 'Vorherige' %}
+    {% set next = 'Nächste' %}
+    {% set homeLink = '/de/blog' %}
+    {% set search = 'Suche' %}
+    {% set exploreMore = 'Mehr erfahren' %}
+    {% set minRead = 'Minuten Lesezeit' %}
+    {% set noPosts = 'Oh nein! Es sind leider keine Einträge vorhanden'%}
+    {% set backToHomepage ='Gehen Sie zurück zur Startseite'%}
+{% else %}
+    {% set allWord = 'All' %}
+    {% set allPosts = 'All posts' %}
+    {% set featured = 'Featured' %}
+    {% set readMore = 'Read more' %}
+    {% set previous = 'Previous' %}
+    {% set next = 'Next' %}
+    {% set homeLink = '/en/blog' %}
+    {% set search = 'Search' %}
+    {% set exploreMore = 'Explore more' %}
+    {% set minRead = 'min read' %}
+    {% set noPosts = 'Oh no! There are no posts here'%}
+    {% set backToHomepage =' Go back to the Homepage'%}
+{% endif %}
+
+{% if tag %}
+    {% set tagTitle = page_meta.html_title|split(' | ')|last %}
+{% endif %}
+
+{% from "../macros/getReadingMinutes.html" import getReadingMinutes %}
+
+{% block body %}
+<div class="body-container-wrapper">
+    <div class="body-container body-container--blog-index">
+        {# Blog author listing #}
+        {% if blog_author %}
+            <div class="blog-header">
+                <div class="blog-header__inner">
+                    {% if blog_author.avatar %}
+                        <div class="blog-header__author-avatar">
+                            <img src="{{ blog_author.avatar }}" alt="{{ blog_author.display_name }}" width="200" height="200">
+                        </div>
+                    {% endif %}
+                        <h1 class="blog-header__title">{{ blog_author.display_name }}</h1>
+                    {% if blog_author.bio %}
+                        <p class="blog-header__subtitle">{{ blog_author.bio }}</p>
+                    {% endif %}
+                    {% if blog_author.has_social_profiles %}
+                        <div class="blog-header__author-social-links">
+                            {% if blog_author.website %}
+                                <a href="{{ blog_author.website }}" target="_blank" rel="noopener">
+                                    {% icon name='link',  purpose='semantic', style='SOLID', title='Follow me on my website',  width='10' %}
+                                </a>
+                            {% endif %}
+                            {% if blog_author.facebook %}
+                                <a href="{{ blog_author.facebook }}" target="_blank" rel="noopener">
+                                    {% icon name='facebook-f', purpose='semantic', style='SOLID', title='Follow me on Facebook', width='10' %}
+                                </a>
+                            {% endif %}
+                            {% if blog_author.linkedin %}
+                                <a href="{{ blog_author.linkedin }}" target="_blank" rel="noopener">
+                                    {% icon name='linkedin-in', purpose='semantic', style='SOLID',title='Follow me on LinkedIn', width='10'%}
+                                </a>
+                            {% endif %}
+                            {% if blog_author.twitter %}
+                                <a href="{{ blog_author.twitter }}" target="_blank" rel="noopener">
+                                    {% icon name='twitter', purpose='semantic', style='SOLID',title='Follow me on Twitter',width='10'%}
+                                </a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {# End blog author listing #}
+        {# Blog listing #}
+        {% else %}
+            <div class="title-wrapper">
+                <h1 class="title"> {% if tag %}{{ tagTitle }}{% else %}Blog{% endif %}</h1>
+            </div>
+        {% endif %}
+        <div class="blog-navigation">
+            <div class="tags">
+                <ul class="tags-list">
+                    <li>
+                        <a class="tag {% if !tag and !blog_author %}active{% endif %}" href="{{ blog_all_posts_url('default') }}">{{ allWord }}</a>
+                    </li>
+                    {% for tag in blog_tags('default') %}
+                        <li>
+                            <a class="tag {% if tag and tagTitle == tag %}active{% endif %}" href="{{ blog_tag_url(group.id, tag.slug) }}">{{ tag }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="search">
+                <form class="search-form" action="/{{ site_settings.content_search_results_page_path }}">
+                    <input type="text" class="search-bar" name="term" autocomplete="off" placeholder="{{ search }}" aria-label="{{ search }}">
+                    <input type="hidden" name="type" value="BLOG_POST">
+                    <input type="hidden" name="language" value="{{ group.language }}">
+                    <input type="submit" class="search-button" value="" alt="{{ search }}">
+                </form>
+            </div>
+        </div>
+        <div class="content-wrapper">
+            {# Blog listing section #}
+            <section class="blog-index">
+                {# Blog listing #}
+                {% if contents.total_count < 1 %}
+                    <div class="no-posts-wrapper">
+                        <h2 class="title">{{ noPosts }} </h2>
+                        <a href="https://{{request.domain}}/{{ group.language}}/blog" class="home-button">{{ backToHomepage }}</a>
+                        <img src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/no-results.png') }}" loading="lazy" class="image" alt="Illustration for no posts">
+                        
+                    </div>
+                {% else %}
+                    {% for content in contents %}
+                        {% if loop.first %}
+                            <article class="latest-post post">
+                                <div class="image-wrapper">
+                                    <img width="714" height="437" src="{{ content.featured_image}}" alt="{{content.name}}" loading="lazy" class="post-image">
+                                </div>
+                                <div class="post-content-wrapper">
+                                    <div class="post-info">
+                                        {% if content.tag_list %}
+                                        <div class="post-tags">
+                                            {% for tag in content.tag_list %}
+                                                <a class="post-tag-link" href="{{ blog_tag_url(group.id, tag.slug) }}">{{ tag.name }}</a>{% if not loop.last %} /{% endif %}
+                                            {% endfor %}
+                                        </div>
+                                        {% endif %}
+                                        <p class="post-reading-min">{{ getReadingMinutes(content.post_body, minRead) }}</p>
+                                    </div>
+                                    <a class="post-title" href="{{ content.absolute_url }}">
+                                        <h2>{{ content.name }}</h2>
+                                    </a>
+                                    <p class="post-description">
+                                        {{ content.meta_description|truncatehtml(155) }}
+                                    </p>
+                                    <a href="{{ content.absolute_url }}" class="post-button">
+                                        {{ readMore }}
+                                    </a>       
+                                </div>
+                            </article>
+                            {% if loop.length > 1 %}
+                                <div class="separator"> 
+                                    <p class="separator-text">{{ exploreMore }}
+                                    </p>
+                                    <hr class="separator-line">
+                                    <a class="separator-link" href="#post-grid">
+                                        <div></div></a>
+                                </div>
+                                <span class="anchor" id="post-grid"></span>
+                            {% endif %}
+                            <div class="post-grid">
+                        {% else %}
+                                <article class="post">
+                                    <div class="image-wrapper">
+                                        <img width="714" height="437" src="{{ content.featured_image}}" alt="{{content.name}}" loading="lazy" class="post-image">
+                                    </div>
+                                    <div class="post-content-wrapper">
+                                        <div class="post-info">
+                                            {% if content.tag_list %}
+                                            <div class="post-tags">
+                                                {% for tag in content.tag_list %}
+                                                    <a class="post-tag-link" href="{{ blog_tag_url(group.id, tag.slug) }}">{{ tag.name }}</a>{% if not loop.last %} /{% endif %}
+                                                {% endfor %}
+                                            </div>
+                                            {% endif %}
+                                            <p class="post-reading-min"> {{ getReadingMinutes(content.post_body, minRead) }}</p>
+                                        </div>
+                                        <a class="post-title" href="{{ content.absolute_url }}">
+                                            <h2>{{ content.name }}</h2>
+                                        </a>
+                                        <p class="post-description">
+                                            {{ content.meta_description|truncatehtml(155) }}
+                                        </p>    
+                                    </div>
+                                </article>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+                        </div>
+                {# End blog listing #}
+            </section>
+            {# End blog listing section #}
+            {# Blog pagination #}
+            {% if contents.total_page_count > 1 %}
+            <div class="blog-pagination">
+                {% set page_list = [ -1, 0, 1] %}
+                {% if current_page_num == 1 %}
+                {% set offset = 1 %}
+                {% elif contents.total_page_count == current_page_num %}
+                {% set offset = -1 %}
+                {% else %}
+                {% set offset = 0 %}
+                {% endif %}
+                {% if last_page_num %}
+                    <a class="blog-pagination__link blog-pagination__prev-link" href="{{ blog_page_link(last_page_num) }}">
+                        {% icon name='chevron-left', no_wrapper=True, purpose='decorative', style='SOLID', width='13' %}
+                        {{ previous }}
+                    </a>
+                {% else %}
+                    <span class="blog-pagination__link blog-pagination__prev-link blog-pagination__prev-link--disabled">
+                        {% icon name='chevron-left', no_wrapper=True, purpose='decorative', style='SOLID', width='13' %}
+                        {{ previous }}
+                    </span>
+                {% endif %}
+                {% for page in page_list %}
+                    {% set this_page = current_page_num + page + offset %}
+                    {% if this_page > 0 and this_page <= contents.total_page_count %}
+                        <a class="blog-pagination__link blog-pagination__number-link {{ 'blog-pagination__link--active' if this_page == current_page_num }}" href="{{ blog_page_link(this_page) }}">
+                            {{ this_page }} 
+                        </a>
+                    {% endif %}
+                {% endfor %}
+                {% if next_page_num %}
+                    <a class="blog-pagination__link blog-pagination__next-link" href="{{ blog_page_link(current_page_num + 1) }}">
+                        {{ next }}
+                        {% icon name='chevron-right', no_wrapper=True, purpose='decorative', style='SOLID', width='13'%}
+                    </a>
+                {% else %}
+                    <span class="blog-pagination__link blog-pagination__next-link blog-pagination__next-link--disabled">
+                        {{ next }}
+                        {% icon name='chevron-right', no_wrapper=True, purpose='decorative', style='SOLID', width='13'%}
+                    </span>
+                {% endif %}
+            </div>
+            {% endif %}
+            {# End blog pagination #}
+        </div>
+        <div class="background-primary-blue dnd-section">
+            <div class="content-wrapper">
+                {% module "module_160098922208710" path="/celus-redesign-2020/themes/celus-theme/modules/newsletter-blog-form", label="newsletter-blog-form" %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock body %}
+    

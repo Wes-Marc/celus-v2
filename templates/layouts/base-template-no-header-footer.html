@@ -1,0 +1,29 @@
+<!--
+  templateType: "none"
+  isAvailableForNewContent: false
+-->
+<!doctype html>
+<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+	<head>
+		<meta charset="utf-8">
+		<title>{{ page_meta.html_title }}</title>
+		{% if site_settings.favicon_src %}
+            <link rel="shortcut icon" href="{{ site_settings.favicon_src }}" />
+        {% endif %}
+		<meta name="description" content="{{ page_meta.meta_description }}">
+		{{ require_css(get_asset_url('../../css/main.css')) }}
+		{{ require_css(get_asset_url('../../css/theme-overrides.css')) }}
+		{{ standard_header_includes }}  
+	</head>
+	<body>
+		<main id="main-content" class="body-wrapper celus {{ builtin_body_classes }}">
+			{% block header %}
+			{% endblock header %}
+			{% block body %}
+			{% endblock body %}
+			{% block footer %}
+            {% endblock footer %}
+		</main>
+		{{ standard_footer_includes }}
+	</body>
+</html>

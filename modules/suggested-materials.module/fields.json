@@ -1,0 +1,13 @@
+[
+    {
+        "name": "resources_table",
+        "label": "Resources Table",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "hubdbtable",
+        "placeholder": "",
+        "default": null
+    }
+]

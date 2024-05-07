@@ -1,0 +1,90 @@
+[
+    {
+        "name": "page_title",
+        "label": "Page title",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Resources Overview"
+    },
+    {
+        "name": "select_language",
+        "label": "Select CTA Language",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "choices": [
+            ["english", "English"],
+            ["german", "German"]
+        ],
+        "type": "choice",
+        "default": "english"
+    },
+    {
+        "name": "resources_table",
+        "label": "Resources HubDB table",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "hubdbtable",
+        "placeholder": ""
+    },
+    {
+        "name": "above_form",
+        "label": "Text above forms",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+    },
+    {
+        "name": "above_thank_you",
+        "label": "Text above 'Thank you' message",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+    },
+    {
+        "name": "no_resources_title",
+        "label": "No resources on type title",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "The title text used when there are no resources in the selected type.",
+        "type": "text",
+        "placeholder": "",
+        "default": "No resources found"
+    },
+    {
+        "name": "no_resources_description",
+        "label": "No resources on type description",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "The description text used when there are no resources in the selected type.",
+        "type": "richtext",
+        "enabled_features": ["link"],
+        "placeholder": "",
+        "default": "Unfortunately, there are no resources of this type currently availible. Try another type."
+    }
+]

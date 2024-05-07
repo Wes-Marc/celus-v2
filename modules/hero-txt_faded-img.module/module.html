@@ -1,0 +1,160 @@
+{# Custom CTA Settings #}
+
+{% require_css %}
+    <style>
+        {% scope_css %}
+            .hero-content__custom-cta {
+                background-color: rgba({{ module.styles.custom_cta_style.cta_color.background.color|convert_rgb }}, {{ module.styles.custom_cta_style.cta_color.background.opacity / 100 }});
+                border-radius: {{ module.styles.custom_cta_style.cta_radius.radius ~ "px" }};
+                {{ module.styles.custom_cta_style.cta_border.border.css }}
+                color: rgba({{ module.styles.custom_cta_style.cta_color.text.color|convert_rgb }}, {{ module.styles.custom_cta_style.cta_color.text.opacity / 100 }});
+                display: inline-block;
+                font-size: {{ module.styles.custom_cta_style.cta_size.font_size / 16 ~ "rem" }};
+                padding-top: {{ module.styles.custom_cta_style.cta_size.padding.padding.top.value / 16 ~ "rem" }};
+                padding-right: {{ module.styles.custom_cta_style.cta_size.padding.padding.right.value / 16 ~ "rem" }};
+                padding-bottom: {{ module.styles.custom_cta_style.cta_size.padding.padding.bottom.value / 16 ~ "rem" }};
+                padding-left: {{ module.styles.custom_cta_style.cta_size.padding.padding.left.value / 16 ~ "rem" }};
+                text-decoration: none;
+            }
+
+            .hero-content__custom-cta:hover,
+            .hero-content__custom-cta:focus {
+                background-color: rgba({{ module.styles.custom_cta_style.cta_settings.hover.color.color|convert_rgb }}, {{ module.styles.custom_cta_style.cta_settings.hover.color.opacity / 100 }});
+                {% if module.styles.custom_cta_style.cta_settings.hover.change_border %}
+                    {{ module.styles.custom_cta_style.cta_settings.hover.border.css }}
+                {% endif %}
+                {% if module.styles.custom_cta_style.cta_settings.hover.change_txt_color %}
+                    color: rgba({{ module.styles.custom_cta_style.cta_settings.hover.txt_color.color|convert_rgb }}, {{ module.styles.custom_cta_style.cta_settings.hover.txt_color.opacity / 100 }});
+                {% endif %}
+            }
+
+            .hero-content__custom-cta:active {
+                {% if module.styles.custom_cta_style.cta_settings.click.change_color %}
+                    background-color: rgba({{ module.styles.custom_cta_style.cta_settings.click.color.color|convert_rgb }}, {{ module.styles.custom_cta_style.cta_settings.click.color.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.custom_cta_style.cta_settings.click.change_border %}
+                    {{ module.styles.custom_cta_style.cta_settings.click.border.css }}
+                {% endif %}
+                {% if module.styles.custom_cta_style.cta_settings.click.change_txt_color %}
+                    color: rgba({{ module.styles.custom_cta_style.cta_settings.click.txt_color.color|convert_rgb }}, {{ module.styles.custom_cta_style.cta_settings.click.txt_color.opacity / 100 }});
+                {% endif %}
+            }
+        {% end_scope_css %}
+    </style>
+{% end_require_css %}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-content__title">{{ module.hero_content.hero_title }}</h1>
+        <div class="hero-content__description">
+            {{ module.hero_content.hero_description }}
+        </div>
+        <div class="hero-content__cta">
+            {% if module.hero_content.add_custom_cta %}
+                <a
+                    href="{{ module.hero_content.custom_cta_link }}"
+                    class="hero-content__custom-cta"
+                >
+                    {{ module.hero_content.custom_cta_text }}
+                </a>
+            {% else %}
+                {{ cta(module.hero_content.hero_cta) }}
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-media">
+        {% if module.hero_media.media_type is equalto "image" %}
+            <img
+                class="hero-media__image"
+                src="{{ module.hero_media.image.src }}"
+                {{ module.hero_media.image.alt is equalto 'Decorative' ? 'alt=""' : 'alt={{ module.hero_media.image.alt }}' }}
+                {{ module.hero_media.image.loading != 'disabled' ? 'loading="{{ module.hero_media.image.loading }}"' : '' }}
+                srcset="
+                    {{ resize_image_url(module.hero_media.image.src, 0, 0, 550) }} 425w,
+                    {{ resize_image_url(module.hero_media.image.src, 0, 0, 768) }} 768w,
+                    {{ resize_image_url(module.hero_media.image.src, 0, 0, 1200) }} 1200w
+                "
+                sizes="
+                    (max-width: 425px) 425px,
+                    (max-width: 768px) 576px,
+                    1200px
+                "
+                height="450"
+                width="600"
+            >
+        {% else %}
+            {% set video = {
+                    mp4_id: module.hero_media.video.columns.video_mp4,
+                    webm_id: module.hero_media.video.columns.video_webm,
+                    thumbnail: module.hero_media.video.columns.thumbnail.url,
+                    thumbnailAlt: module.hero_media.video.columns.thumbnail.altText
+                }
+            %}
+
+            <video
+                id="hero-media__video"
+                autoplay
+                muted
+                loop
+                preload="none"
+                width="1125"
+                height="675"
+                data-video_mp4="{{ video.mp4_id }}"
+                data-video_webm="{{ video.webm_id }}"
+                data-ref_control="{{ hub_id }}"
+            >
+                <source id="hero-media__video-webm" src="" type="video/webm">
+                <source id="hero-media__video-mp4" src="" type="video/mp4">
+                <img
+                    id="hero-media__video-fallback"
+                    src="{{ video.thumbnail }}"
+                    alt="{{ video.thumbnailAlt }}"
+                    srcset="
+                        {{ resize_image_url(video.thumbnail, 0, 0, 768) }} 768w,
+                        {{ resize_image_url(video.thumbnail, 0, 0, 1200) }} 1200w
+                    "
+                    sizes="
+                        (max-width: 768px) 576px,
+                        1200px
+                    "
+                >
+                Your browser does not support the video tag.
+            </video>
+
+            {# Image to replace video on mobile #}
+            <img
+                id="hero-media__video-mobile-img"
+                src="{{ video.thumbnail }}"
+                {{ video.thumbnailAlt is equalto 'Decorative' ? 'alt=""' : 'alt={{ video.thumbnailAlt }}' }}
+                srcset="
+                    {{ resize_image_url(video.thubnail, 0, 0, 550) }} 425w,
+                    {{ resize_image_url(video.thubnail, 0, 0, 768) }} 768w,
+                    {{ resize_image_url(video.thubnail, 0, 0, 1200) }} 1200w
+                "
+                sizes="
+                    (max-width: 425px) 425px,
+                    (max-width: 768px) 576px,
+                    1200px
+                "
+                height="450"
+                width="600"
+            >
+        {% endif %}
+    </div>
+    <svg width="100%" height="100%" class="hero__graphism">
+
+        <pattern
+            id="pattern-circles" 
+            x="0" 
+            y="0" 
+            width="20" 
+            height="20" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse"
+        >
+            <circle id="pattern-circle" cx="1.5" cy="1.5" r="1.5" fill= "#e4e4e4" />
+        </pattern>
+        
+        <rect id="rect" x="0" y="0" width="100%" height="100%" fill="url(#pattern-circles)" />
+        
+    </svg>
+    <span class="hero-gradient"></span>
+</section>

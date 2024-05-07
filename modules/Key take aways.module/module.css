@@ -1,0 +1,18 @@
+.key-container {
+    margin-bottom: 32px;
+}
+.key-wrapper {
+    background-color: #004c97;
+    border-radius: 2px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.key-icon {
+    min-width: 48px;
+    margin-right: 12px;
+}
+.key-text {
+    color: #fff;
+}

@@ -1,0 +1,154 @@
+[
+    {
+        "name": "logo",
+        "label": "Logo",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+            ["celus", "Celus"],
+            ["celus_white", "Celus White"],
+            ["open_space", "Open Space"],
+            ["supernova", "Supernova"],
+            ["orbit", "Orbit"]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "celus"
+    },
+    {
+        "name": "home_url",
+        "label": "Home URL",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+        "type": "url",
+        "default": {
+            "content_id": null,
+            "href": "",
+            "type": "EXTERNAL"
+        }
+    },
+    {
+        "name": "login_url",
+        "label": "Login Button URL",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "supported_types": ["EXTERNAL"],
+        "type": "url",
+        "default": {
+            "content_id": null,
+            "href": "https://platform.celus.io/auth/realms/celus/protocol/openid-connect/auth?client_id=webapp-express&state=%7B%22uuid%22%3A%22634863e8-1599-4c4d-baad-b62405b9979e%22%2C%22next%22%3A%22%2F%22%7D&redirect_uri=https%3A%2F%2Fplatform.celus.io%2Fapi%2Fv2%2Fauth-user%2Flogin-callback&scope=openid&response_type=code&kc_idp_hint=platform.celus.io",
+            "type": "EXTERNAL"
+        }
+    },
+    {
+        "name": "show_login",
+        "label": "Show login button",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": true
+    },
+    {
+        "name": "show_language",
+        "label": "Show language switcher",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": true
+    },
+    {
+        "name": "styles",
+        "label": "Styles",
+        "children": [
+            {
+                "name": "header_background",
+                "label": "Background",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "bg_color",
+                        "label": "Choose a background color:",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "color",
+                        "default": {
+                            "color": "#ffffff",
+                            "opacity": 100
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "language_sw",
+                "label": "Language Switcher",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "color",
+                        "label": "",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "color",
+                        "default": {
+                            "color": "#172335",
+                            "opacity": 100
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "login_icon",
+                "label": "Login Icon",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "color",
+                        "label": "",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "color",
+                        "default": {
+                            "color": "#172335",
+                            "opacity": 100
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            }
+        ],
+        "type": "group",
+        "tab": "STYLE"
+    }
+]

@@ -1,0 +1,39 @@
+.img-text-arrow {
+    --spacing: 30px;
+    padding-top: var(--spacing);
+}
+
+.img-text-arrow .img-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--spacing);
+}
+
+.img-text-arrow .image.desktop {
+    display: none;
+}
+
+.img-text-arrow .text {
+    max-width: 688px;
+    margin: 0 auto;
+}
+
+.img-text-arrow .bottom-wrapper {
+    margin: var(--spacing) auto 0;
+    width: fit-content;
+}
+
+@media (min-width: 768px) {
+    .img-text-arrow {
+        --spacing: 60px;
+    }
+
+    .img-text-arrow .image.mobile {
+        display: none;
+    }
+
+    .img-text-arrow .image.desktop {
+        display: initial;
+    }
+}

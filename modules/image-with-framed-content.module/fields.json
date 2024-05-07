@@ -1,0 +1,100 @@
+[
+    {
+        "name": "mobile_image",
+        "label": "Background Image (mobile)",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "Optimal size: 375x400",
+        "responsive": false,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    },
+    {
+        "name": "desk_image",
+        "label": "Background Image (desktop)",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "Optimal size: 1980x536",
+        "responsive": false,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    },
+    {
+        "name": "small_title",
+        "label": "Small title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Meet our team"
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "We are the CELUS family."
+    },
+    {
+        "name": "description",
+        "label": "Description",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "CELUS GmbH is a deep tech software company based in Munich, Germany. Our mission is to accelerate innovations in electronic design.by"
+    },
+    {
+        "name": "body_text",
+        "label": "Body Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "And there is always something going on. No matter, if we are at our company-wide off-site, at a typical bavarian breakfast or playing board games."
+    },
+    {
+        "name": "hr",
+        "label": "Show Horizontal line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Show horizontal rule at the end of the module",
+        "help_text": "",
+        "default": false
+    }
+]

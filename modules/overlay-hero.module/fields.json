@@ -1,0 +1,62 @@
+[
+    {
+        "name": "small_title",
+        "label": "Small Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Use case"
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "WiFi Thermostat with CAN Bus"
+    },
+    {
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "This is a short description: Lorem ipsum dolor sit amet,  consetetur sadipscing elitr ipsum dolor sit amet"
+    },
+    {
+        "name": "background_image",
+        "label": "Background Image field",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://7288952.fs1.hubspotusercontent-na1.net/hubfs/7288952/IOT%20Blog-min-1-1.png",
+            "alt": null,
+            "loading": "lazy"
+        }
+    }
+]

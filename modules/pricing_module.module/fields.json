@@ -1,0 +1,636 @@
+[
+    {
+        "id": "37684e19-4c5c-9f3c-3f26-104eb0c590fd",
+        "name": "items",
+        "label": "Items",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": null,
+            "max": null,
+            "sorting_label_field": null,
+            "default": 4
+        },
+        "children": [
+            {
+                "id": "975d0c17-7900-e64e-6b56-e85f407826bd",
+                "name": "title",
+                "label": "Title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Small"
+            },
+            {
+                "id": "0911d9d6-cca7-d567-d7df-d9be043e0f69",
+                "name": "team_size_minimum",
+                "label": "Team size minimum",
+                "required": false,
+                "locked": false,
+                "display": "text",
+                "step": 1,
+                "type": "number",
+                "default": 1
+            },
+            {
+                "id": "d881420e-c7aa-a89c-114a-3fcc13334314",
+                "name": "team_size_operator",
+                "label": "Team Size Operator",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "-"
+            },
+            {
+                "id": "31a3a324-b934-4211-c793-a097fb6c854a",
+                "name": "team_size_maximum",
+                "label": "Team size maximum",
+                "required": false,
+                "locked": false,
+                "display": "text",
+                "step": 1,
+                "type": "number",
+                "default": 10
+            },
+            {
+                "id": "448c99d3-f913-383f-17fc-f52f8f1d8d26",
+                "name": "plan_items",
+                "label": "Plan items",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": null,
+                    "sorting_label_field": null,
+                    "default": 5
+                },
+                "children": [
+                    {
+                        "id": "51f7fbfb-b361-7bd9-d045-3cf9014ffec9",
+                        "name": "plan_item",
+                        "label": "Plan item",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Software support and Updates"
+                    },
+                    {
+                        "id": "7ddf25bc-9470-9d8b-dbf0-9480735f92c1",
+                        "name": "disable_item",
+                        "label": "Disable item",
+                        "required": false,
+                        "locked": false,
+                        "display": "checkbox",
+                        "type": "boolean",
+                        "default": false
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false
+                    }
+                ]
+            },
+            {
+                "id": "2057fb74-499b-937c-6367-3fe3cf230145",
+                "name": "button_link",
+                "label": "Button link",
+                "required": false,
+                "locked": false,
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "url",
+                "default": {
+                    "type": "CONTENT",
+                    "href": null,
+                    "content_id": 35624846444
+                }
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": [
+            {
+                "title": "Small",
+                "team_size_minimum": 1,
+                "team_size_maximum": 10,
+                "plan_items": [
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    }
+                ],
+                "button_link": {
+                    "type": "CONTENT",
+                    "href": null,
+                    "content_id": 35624846444
+                },
+                "team_size_operator": "-"
+            },
+            {
+                "title": "Small",
+                "team_size_minimum": 1,
+                "team_size_maximum": 10,
+                "plan_items": [
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    }
+                ],
+                "button_link": {
+                    "type": "CONTENT",
+                    "href": null,
+                    "content_id": 35624846444
+                },
+                "team_size_operator": "-"
+            },
+            {
+                "title": "Small",
+                "team_size_minimum": 1,
+                "team_size_maximum": 10,
+                "plan_items": [
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    }
+                ],
+                "button_link": {
+                    "type": "CONTENT",
+                    "href": null,
+                    "content_id": 35624846444
+                },
+                "team_size_operator": "-"
+            },
+            {
+                "title": "Small",
+                "team_size_minimum": 1,
+                "team_size_maximum": 10,
+                "plan_items": [
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    },
+                    {
+                        "plan_item": "Software support and Updates",
+                        "disable_item": false,
+                        "check_icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg",
+                            "alt": "Icon Check",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        },
+                        "close_icon_": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg",
+                            "alt": "Group 1800",
+                            "width": 22,
+                            "height": 22,
+                            "max_width": 22,
+                            "max_height": 22
+                        }
+                    }
+                ],
+                "button_link": {
+                    "type": "CONTENT",
+                    "href": null,
+                    "content_id": 35624846444
+                },
+                "team_size_operator": "-"
+            }
+        ]
+    }
+]

@@ -1,0 +1,65 @@
+{% if content.language == 'de' %}
+    {% set discoverMore = 'Mehr erfahren' %}
+    {% set youMightAlsoLike ='Das könnte Ihnen auch gefallen' %}
+{% else %}
+    {% set discoverMore = 'Discover more' %}
+    {% set youMightAlsoLike ='You Might Also Like' %}
+{% endif %}
+
+{% set order = 'limit=3&orderBy=-featured&orderBy=-date_published'%}
+{% set table = hubdb_table_rows(module.resources_table, order) %}
+
+<section class="suggested-materials">
+    <div class="content">
+        <h2 class="title">
+            {{ youMightAlsoLike }}
+        </h2>
+        <hr class="hr-blue">
+        <div class="materials mobile" uk-slideshow="min-height:520">
+            <div class="uk-position-relative uk-visible-toggle" tabindex="-1">
+                <ul class="uk-slideshow-items uk-text-left@s uk-text-center" >
+                    {% for material in table %}
+                        <li class="card">
+                            <a href="{{ material.link }}" class="material-overlay-link">
+                                <img src="{{ material.image.url }}" alt="{{ material.title }}" class="material-image" loading="lazy">
+                                <p class="material-type">
+                                    {{ material.type.name }}
+                                </p>
+                                <h3 class="material-title">
+                                    {{ material.title }}
+                                </h3>
+                                <p class="material-description">
+                                    {{ material.description }}
+                                </p>
+                                <a class="material-link" href="{{ material.link }}">
+                                    {{ discoverMore }}
+                                </a>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <ul class="uk-slideshow-nav uk-dotnav uk-flex-center uk-margin"></ul>
+        </div>
+        <div class="materials desk">
+            {% for material in table %}
+                <div class="card">
+                    <img src="{{ material.image.url }}" alt="{{ material.title }}" class="material-image" loading="lazy">
+                    <p class="material-type">
+                        {{ material.type.name }}</p>
+                    <a href="{{ material.link }}" class="material-title-link">
+                        <h3 class="material-title">
+                            {{ material.title }}
+                        </h3>
+                    </a>
+                    <p class="material-description">
+                        {{ material.description }}
+                    </p>
+                    <a class="material-link" href="{{ material.link }}">
+                        {{ discoverMore }}
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

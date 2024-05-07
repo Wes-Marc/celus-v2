@@ -1,0 +1,20 @@
+/* @import url('http://example.com/example_style.css'); */
+
+/***********************************************/
+/* CSS @imports must be at the top of the file */
+/* Add them above this section                 */
+/***********************************************/
+
+/*****************************************/
+/* Start your style declarations here    */
+/*****************************************/
+
+.hr-bottom {
+    margin-right: 0 !important;
+    margin-left: auto !important;
+}
+
+.hr-top {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+}

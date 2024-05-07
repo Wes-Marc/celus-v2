@@ -1,0 +1,6 @@
+<div class="floating-pdf">
+    <a class="floating-pdf-object" href="{{ module.external_resource_link.href }}" target="_blank">
+        <div class="image-container"><img src="{{ module.image.src }}" alt="{{ module.image.alt }}" width="92" height="56" {{ module.image.loading != 'disabled' ? 'loading="{{ module.image.loading }}"' : '' }}></div>
+        <p>{{ module.text }}</p>
+    </a>
+</div>

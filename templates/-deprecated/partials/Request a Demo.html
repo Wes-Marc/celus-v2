@@ -1,0 +1,137 @@
+<!--
+templateType: "page"
+isAvailableForNewContent: false
+-->
+<style>
+    .request_a_demo form .input input{
+        padding: 12px 16px;
+        color:#494a52;
+        font-size: 16px;
+        letter-spacing: .77px;
+        border-radius: 2px;
+    }
+
+    .request-a-demo form .input textarea{
+        padding: 12px 16px;
+        color:#494a52;
+        font-size: 16px;
+        letter-spacing: .77px;
+        border-radius: 2px;
+        height:200px;
+    }
+
+    .request_a_demo form .hs_position{width:48%; float:left;}
+    .request_a_demo form .hs_company{width:48%; float:right;}+
+    .request_a_demo form .hs_availability  {clear:both;}
+    .request_a_demo form .hs_availability .hs-dateinput input {width:100%; clear:both;}
+    .request_a_demo form .hs_availability .hs-dateinput:before{content:none;}
+    .request_a_demo form .hs_language_preference  {width:48%; float:left;}
+    .request_a_demo form .hs_language_preference  .input ul {display:flex;}
+    .request_a_demo form .hs_submit .actions input{width:100%;
+        background-color: rgb(0, 76, 151) !important;
+        border-color: rgb(0, 76, 151) !important;
+    }
+    .request_a_demo form .hs_submit .actions input:hover{
+        background-color: rgb(78, 195, 247) !important;
+        border-color: rgb(78, 195, 247) !important;
+        color: rgb(255, 255, 255) !important;
+    }
+    .request_a_demo form .hs_country_dropdown{width: 50%; float:right;}
+    .request_a_demo form .input select, .request_a_demo form .input textarea {border-radius: 2px;}
+    .request_a_demo form .input input[type="checkbox"]{
+        -webkit-appearance: none;
+        background:white;
+        border: 1px solid grey;
+        padding:6px;
+        border-radius:2px;
+        outline:none;
+    }
+    .request_a_demo form .input input[type="checkbox"]:focus{
+        outline:none;
+    }
+    .request_a_demo form .input input[type="checkbox"]:checked{
+        background:white !important;
+    }
+    .request_a_demo form .input input[type="checkbox"]:checked:after {
+        content: '';
+        position: absolute;
+        top: 5px;
+        left: 1.5px;
+        border: 5px solid #87d8b3;
+        border-radius:2px;
+    }
+    .request_a_demo form .hs_email{clear:both;}
+    .request_a_demo form .input input[type="email"] {
+        clear:both;
+    }
+    /* Custom Input */
+    ul.inputs-list.multi-container li.hs-form-radio label {
+        position: relative;
+    }
+    ul.inputs-list.multi-container li.hs-form-radio label span {
+        display: inline-block;
+        margin-left: 25px; /* Width of the new radio select and any additional spacing on the left */
+        margin-right: 16px; /* Additional spacing on the right */
+    }
+    /* Hide the original radio select */
+    ul.inputs-list.multi-container li.hs-form-radio label input {
+        height: 24px;
+        left: 0;
+        opacity: 0;
+        position: absolute;
+        top: 0;
+        width: 24px;
+    }
+    /* Add new radio select */
+    ul.inputs-list.multi-container li.hs-form-radio label span::before {
+        border: 1px solid grey;
+        content: "";
+        height: 14px;
+        left: 0;
+        position: absolute;
+        top: 2px;
+        width: 14px;
+        border-radius: 2px;
+    }
+    /* Style new checked item */
+    ul.inputs-list.multi-container li.hs-form-radio label span::after {
+        content: "";
+        opacity: 0;
+        border: 5px solid #87d8b3;
+        border-radius: 2px;
+        position: absolute;
+        left: 1.5px;
+        top: 4px;
+        transition: opacity .2s ease-in-out;
+    }
+    /* Show when checked */
+    ul.inputs-list.multi-container li.hs-form-radio label input:checked + span::after {
+        opacity: 1;
+    }
+
+</style>
+
+<div id="Request_a_Demo" class="uk-modal-full" uk-modal>
+    <div class="uk-modal-dialog">
+        <button class="uk-modal-close-full uk-close-large" type="button" uk-close></button>
+        <div class="request_a_demo uk-grid-collapse uk-child-width-1-2@m uk-flex-middle" uk-grid>
+            <div class="uk-background-cover uk-visible@m" style="background-image: url(https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/Request%20a%20demo%20Photo@2x.png);" uk-height-viewport>
+            </div>
+            <div class="uk-padding-large">
+                <div class="section-header uk-margin-auto">
+                    <div class="uk-text-center">
+                        <h2>
+                        Request a Demo
+                        </h2>
+                        <hr style="border-color:#004C97">
+
+                        <h3>
+                        Please fill this simple form below and we will get back to you in the next 24 hours for scheduling a demo
+                        </h3>
+                    </div>
+                </div>
+                {% form "Request a Demo" label="Celus Request a Demo Form", form_to_use="986338f0-1acc-4cf4-a599-43f8ead85932" %}
+            </div>
+        </div>
+    </div>
+</div>

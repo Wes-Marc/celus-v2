@@ -1,0 +1,55 @@
+<section class="products {{ module.module_background_color }}">
+    <div class="top-wrapper {% if module.show_line %}line{% endif %}">
+        {% if module.show_text_above_title %} 
+            <p class="text-above-title">{{ module.text_above_title }}</p>
+        {% endif %}
+        
+        <h2 class="title">{{ module.title }}</h2>
+
+        {% if module.description %}
+            <p class="description">{{ module.description }}</p>
+        {% endif %}
+
+        {% if module.ctas|length > 0 %}
+            <div class="ctas">
+                {% for cta in module.ctas %}
+                    <div class="cta">
+                        {% cta guid="{{ cta.cta }}" %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="bottom-wrapper">
+        {% for product in module.products %}
+        <div class="product {{ product.background_color }}">
+            <div class="wrapper">
+                <div class="icon-wrapper">
+                    {% if product.icon_type == "image" %}
+                        <img src="{{ product.img_icon.src }}" alt="{{ product.img_icon.alt }}" width="48" height="48" {{ product.img_icon.loading != 'disabled' ? 'loading="{{ product.img_icon.loading }}"' : '' }}>
+                    {% else %}
+                        {{ product.icon }}
+                    {% endif %}
+                    </div>
+                <div class="product-content">
+                    <h3 class="product-name">
+                        {% if product.product_link.url.href %}
+                            <a class="link" href="{{ product.product_link.url.href }}">{{ product.product_name }}</a>
+                        {% else %}
+                            {{ product.product_name }}
+                        {% endif %}
+                    </h3>
+                    <p class="product-description">
+                        {{ product.description }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    {% if module.hr %}
+        <hr class="hr">
+    {% endif %}
+</section>

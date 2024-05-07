@@ -1,0 +1,29 @@
+<div class="container-wrapper photos-with-title">
+    <div class="section-header">
+        {% if module.h1 %}
+            <h1 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                {{ module.title }}
+            </h1>
+        {% else %}
+            <h2 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                {{ module.title }}
+            </h2>
+        {% endif %}
+        <hr style="border-color:rgba({{ module.divider_color.color |convert_rgb }})">
+        {% if module.enable_text %}
+            {% if module.h1 %}
+                <h2 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                    {{ module.text_field }}
+                </h2>
+            {% else %}
+                <h3 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                    {{ module.text_field }}
+                </h3>
+            {% endif %}
+        {% endif %}
+    </div>
+    <div class="image-wrapper">
+        <img class="image mobile" src="{{ module.mobile_photo.src }}" alt="{{ module.mobile_photo.alt }}" {% if !module.h1 %} {{ module.mobile_photo.loading != 'disabled' ? 'loading="{{ module.mobile_photo.loading }}"' : '' }} {% endif %} width="340" height="450">
+        <img class="image desk" src="{{ module.desk_photo.src }}" alt="{{ module.desk_photo.alt }}" {% if !module.h1 %} {{ module.desk_photo.loading != 'disabled' ? 'loading="{{ module.desk_photo.loading }}"' : '' }} {% endif %} width="1320" height="510">
+    </div>
+</div>

@@ -1,0 +1,23 @@
+[
+    {
+        "id": "f1706ed6-fc7e-2b70-7140-cf4fb846255a",
+        "name": "image_field",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/von%20Witte.jpg",
+            "alt": "von Witte",
+            "width": 1467,
+            "height": 1880,
+            "max_width": 1467,
+            "max_height": 1880,
+            "loading": "lazy"
+        }
+    }
+]

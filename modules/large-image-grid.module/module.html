@@ -1,0 +1,7 @@
+<section class="large-image-grid content-wrapper">
+    <div class="image-grid">
+        {% for group in module.images %}
+            <img src="{{ group.image.src }}" alt="{{ group.image.alt }}" class="image" width="364" height="222">
+        {% endfor %}
+    </div>
+</section>

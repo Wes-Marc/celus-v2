@@ -1,0 +1,33 @@
+.process_card {
+    border-radius: 2px;
+}
+.process_card .hide_onhover {
+    font-size: 1em;
+}
+.process_card .show_onhover {
+    display: none;
+    font-size: 1em;
+}
+.process_card:hover {
+    background: #004c97;
+    min-height: 270px;
+}
+.process_card {
+    min-height: 270px;
+}
+.process_card:hover img {
+    display: none;
+}
+.process_card:hover h3 {
+    color: white;
+    animation-name: uk-fade-bottom;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+.process_card:hover .show_onhover {
+    display: block;
+}
+.process_card:hover .hide_onhover {
+    display: none;
+}

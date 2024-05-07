@@ -1,0 +1,38 @@
+[
+    {
+        "name": "hubdb_faq_table",
+        "label": "HubDB FAQ Table",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "hubdbtable",
+        "placeholder": "",
+        "default": null
+    },
+    {
+        "name": "no_results_title",
+        "label": "No results message title",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Oh no, nothing found here"
+    },
+    {
+        "name": "no_results_text",
+        "label": "No results message description",
+        "required": true,
+        "locked": false,
+        "type": "richtext",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "If you require any further information, feel free to <a href='https://www.celus.io/en/contact' target='__blank'>contact us.</a>",
+        "enabled_features": ["link"]
+    }
+]

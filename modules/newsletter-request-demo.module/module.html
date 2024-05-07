@@ -1,0 +1,32 @@
+<!-- module html  -->
+<style type="text/css" data-hse-inline-css="true">
+   /*<![CDATA[*/
+    .request-demo-wrapper .title {
+      margin-bottom: 24px;
+    }
+  /*]]>*/
+</style>
+
+<table class="request-demo-wrapper" cellspacing="0" cellpadding="0" border="0" style="width: 100%; max-width: 600px !important;height: auto !important;">
+  <tr>
+    <td>
+      {% if module.ancor_switch %}
+        <a name="{{ module.ancor_name }}"></a>
+      {% endif %}
+    </td>
+  </tr>
+  <tr>
+    <td style="color: #172335 !important;">
+      <div class="title">
+        {{ module.title }}
+      </div>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <div class="cta-wrapper">
+        {% cta guid="{{ module.demo_cta }}" %}
+      </div>
+    </td>
+  </tr>
+</table>

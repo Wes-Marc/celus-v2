@@ -1,0 +1,21 @@
+<div class="celus-video_module uk-margin-top">
+    <div uk-lightbox>
+        <a class="uk-button uk-button-default" href="{{ module.file_field }}" data-caption="Video">
+            <div class="uk-position-relative">
+                {% set loadingAttr = module.preview_image.loading != 'disabled' ? 'loading="{{ module.preview_image.loading }}"' : '' %}
+                <img {{loadingAttr}} width="550" height="309" src="{{ module.preview_image.src }}" class="uk-width-1-1 thumbnail-preview"  alt="{{ module.preview_image.alt }}" loading="lazy">
+				<div class="uk-position-absolute icon-play uk-position-center">
+					<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+                        <defs></defs>
+						<circle class="a" cx="48" cy="48" r="48"></circle><path class="b" d="M92,48A44,44,0,1,1,48,4,44,44,0,0,1,92,48Z"></path>
+						<path class="b" d="M36.791,27.194,68,48,36.791,68.806Z"></path>
+						<rect class="c" width="96" height="96"></rect>
+                    </svg>
+				</div>
+            </div>
+        </a>
+    </div>
+</div>
+
+
+

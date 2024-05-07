@@ -1,0 +1,156 @@
+[
+    {
+        "id": "snippet_post",
+        "name": "snippet_post",
+        "label": "News Post",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": "snippet_post.post",
+            "default": 1
+        },
+        "children": [
+            {
+                "name": "image",
+                "label": "Background Image",
+                "required": true,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "Optimal size: 552x290",
+                "responsive": false,
+                "resizable": false,
+                "show_loading": false,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "lazy"
+                }
+            },
+            {
+                "name": "location",
+                "label": "Location",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "richtext",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": ""
+            },
+            {
+                "name": "title",
+                "label": "Title",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "richtext",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": ""
+            },
+            {
+                "name": "description",
+                "label": "Description",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "richtext",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": ""
+            },
+            {
+                "name": "url",
+                "label": "Post CTA",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "cta",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": ""
+            },
+            {
+                "name": "hr",
+                "label": "Show Horizontal line",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "Show horizontal rule at the end of the module",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "id": "ancor_switch",
+                "name": "ancor_switch",
+                "label": "Make it available in Table of Content?",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "display": "toggle",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "ancor_name",
+                "label": "Reference name:",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "visibility": {
+                    "controlling_field": "ancor_switch",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                },
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            }
+        ],
+        "type": "group",
+        "default": [
+            {
+                "name": "image",
+                "label": "Background Image",
+                "required": true,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "Optimal size: 290x552",
+                "responsive": false,
+                "resizable": false,
+                "show_loading": false,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "lazy"
+                },
+                "location": "Location",
+                "title": "This is the title",
+                "description": "this is the description"
+            }
+        ]
+    }
+]

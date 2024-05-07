@@ -1,0 +1,7 @@
+{
+    "global": true,
+    "host_template_types": ["BLOG_POST", "BLOG_LISTING"],
+    "module_id": 35450500041,
+    "is_available_for_new_content": false,
+    "label": "[OLD DESIGN] Newsletter Form - Blog"
+}

@@ -1,0 +1,32 @@
+[
+    {
+        "id": "150bcf49-1a2a-fc7d-cda4-56919761b132",
+        "name": "text",
+        "label": "text below submit",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>Lorem Ipsum dolor et amet</p>"
+    },
+    {
+        "id": "c8ae01a1-5578-ea46-9bcb-9370b52030cb",
+        "name": "image_left",
+        "label": "image left",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/blue-printed-circuit-board-PGN96PU.png",
+            "alt": "blue-printed-circuit-board-PGN96PU",
+            "width": 544,
+            "height": 310,
+            "max_width": 544,
+            "max_height": 310,
+            "loading" : "lazy"
+        }
+    }
+]

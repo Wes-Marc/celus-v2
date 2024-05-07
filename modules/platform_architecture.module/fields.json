@@ -1,0 +1,234 @@
+[
+    {
+        "id": "afc4b4a5-7f3d-59da-de37-580a2e837301",
+        "name": "first_row",
+        "label": "First Row",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "db53b2dc-eecf-4317-4150-5eb4c7e1d106",
+                "name": "heading",
+                "label": "Heading",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Hardware design automation"
+            },
+            {
+                "id": "c7cb4619-dbd3-3bcb-b9fc-47f3bccc4e0e",
+                "name": "lists",
+                "label": "Lists",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": 3,
+                    "sorting_label_field": null,
+                    "default": 2
+                },
+                "children": [
+                    {
+                        "id": "b1ce61db-a93a-7b8d-cdfe-a968ce5a9c56",
+                        "name": "list",
+                        "label": "List",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Integrated into the engineering process"
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "list": "Integrated into the engineering process"
+                    },
+                    {
+                        "list": "Integrated into the engineering process"
+                    }
+                ]
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "heading": "Hardware design automation",
+            "lists": [
+                {
+                    "list": "Integrated into the engineering process"
+                },
+                {
+                    "list": "Integrated into the engineering process"
+                }
+            ]
+        }
+    },
+    {
+        "id": "8faca4ac-17b8-06af-53b0-daec5d5664fa",
+        "name": "second_row",
+        "label": "Second Row",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "08cc0992-4782-147f-fc6c-e9be7fd49d41",
+                "name": "heading",
+                "label": "Heading One",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Customer module library and library management"
+            },
+            {
+                "id": "36b21140-9bf6-b46e-143f-2dd682b0a24d",
+                "name": "heading_two",
+                "label": "Heading Two",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Customer module library and library management"
+            },
+            {
+                "id": "77ee4204-b33b-bbb7-eca5-79dd798becb2",
+                "name": "lists",
+                "label": "Lists",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": 3,
+                    "sorting_label_field": null,
+                    "default": 2
+                },
+                "children": [
+                    {
+                        "id": "a42f7759-bebf-45c3-6e81-4a565b4ca042",
+                        "name": "list",
+                        "label": "List",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Know-how management through re-useable modules"
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "list": "Know-how management through re-useable modules"
+                    },
+                    {
+                        "list": "Know-how management through re-useable modules"
+                    }
+                ]
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "heading": "Customer module library and library management",
+            "heading_two": "Customer module library and library management",
+            "lists": [
+                {
+                    "list": "Know-how management through re-useable modules"
+                },
+                {
+                    "list": "Know-how management through re-useable modules"
+                }
+            ]
+        }
+    },
+    {
+        "id": "57b9bf8f-8ebb-405f-51f3-be9f84179475",
+        "name": "third_row",
+        "label": "Third Row",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "2bcf1a48-6d2c-3e60-8739-5f890dfe45cf",
+                "name": "heading",
+                "label": "Heading",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Component library management"
+            },
+            {
+                "id": "5ba7b2ed-3698-5510-025a-df18b32ead61",
+                "name": "lists",
+                "label": "Lists",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": 3,
+                    "sorting_label_field": null,
+                    "default": 2
+                },
+                "children": [
+                    {
+                        "id": "649a76e9-0ceb-8e92-ec9b-dfbca65c8b00",
+                        "name": "list",
+                        "label": "Lists",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Combining multiple sources to one single source of truth "
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "list": "Combining multiple sources to one single source of truth "
+                    },
+                    {
+                        "list": "Combining multiple sources to one single source of truth "
+                    }
+                ]
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "heading": "Component library management",
+            "lists": [
+                {
+                    "list": "Combining multiple sources to one single source of truth "
+                },
+                {
+                    "list": "Combining multiple sources to one single source of truth "
+                }
+            ]
+        }
+    }
+]

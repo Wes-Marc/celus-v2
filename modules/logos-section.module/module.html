@@ -1,0 +1,7 @@
+<section class="logos-section">
+    {% for logo in module.logos %}
+        <div class="logo">
+            <img class="logo-image" src="{{ logo.img.src }}" alt="{{ logo.img.alt }}" width="155" height="42" {{ logo.img.loading != 'disabled' ? 'loading="{{ logo.img.loading }}"' : '' }}>
+        </div>
+    {% endfor %}
+</section>

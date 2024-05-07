@@ -1,0 +1,23 @@
+<section class="cards-display content-wrapper">
+    {% for card in module.cards %}
+        <div class="card">
+            <div class="left">
+                <div class="icon">
+                    {% if card.icon_type == "image" %}
+                        <img src="{{ card.img_icon.src }}" alt="{{ card.img_icon.alt }}" width="64" height="64" {{ module.img_icon.loading != 'disabled' ? 'loading="{{ module.img_icon.loading }}"' : '' }}>
+                    {% else %}
+                        {{ card.icon }}
+                    {% endif %}
+                </div>
+            </div>
+            <div class="right">
+                <span class="title">
+                    {{ card.title }}
+                </span>
+                <p class="description light">
+                    {{ card.description }}
+                </p>
+            </div>
+        </div>
+    {% endfor %}
+</section>

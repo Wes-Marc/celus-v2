@@ -1,0 +1,87 @@
+[
+    {
+        "name": "section_title",
+        "label": "Section title:",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Table of content:"
+    },
+    {
+        "name": "contents",
+        "label": "Table contents:",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "content_title",
+                "label": "Content title:",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "link_to",
+                "label": "Link to:",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+            {
+                "name": "content_title",
+                "label": "Content title:",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            }
+        ]
+    },
+    {
+        "name": "hr",
+        "label": "Show Horizontal line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Show horizontal rule at the end of the module",
+        "help_text": "",
+        "default": false
+    }
+]

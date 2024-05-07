@@ -1,0 +1,133 @@
+<style>
+  .header-mobile .uk-nav-parent-icon>.uk-parent>a::after {
+    background-image: url(https://f.hubspotusercontent30.net/hubfs/8479636/chevron-right-solid.svg) !important;
+    font-size: 10px;
+    margin-top: 3px;
+  }
+  .header-mobile .uk-nav-parent-icon>.uk-parent.uk-open>a::after {
+    background-image: url(https://f.hubspotusercontent30.net/hubfs/8479636/chevron-down-solid.svg) !important;
+    font-size: 10px;
+    margin-top: 3px;
+  }
+  {% set slugs = request.path|split('/', 4) %}
+  {% if slugs is containing 'contact' or slugs is containing 'demo' or slugs is containing 'ty_white_paper_standardisierung_mithilfe_von_modularisierung' %}
+  .header__container {
+    background: #004c97 !important;
+  }
+  {% endif %}
+</style>
+
+<header  class="uk-position-relative">
+
+  <div class="header__container " style="background: transparent;">
+    <div class="content-wrapper">
+      <div class="uk-visible@m">
+        <nav class="uk-navbar-container uk-navbar-transparent" uk-navbar="dropbar: true; boundary-align:true; duration:0;" style="position: initial;">
+          <div class="uk-navbar-left">
+            <a href="{{ module.home_url.href }}">
+              <img width="175" height="30" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/Logo Design White.svg') }}" alt="Celus logo"> 
+            </a>
+          </div>
+          <div class="uk-navbar-right">
+            <ul class="uk-navbar-nav">
+              {% for item in module.navigation%}
+              <li >
+                <a 
+                   {% if item.mega_menu_active%}
+                   href="#"
+                   uk-icon="chevron-right"
+                   {% else %}
+                   href="{{ item.url.href }}"
+                   {% endif %}
+                   style="font-size: 15px"
+                   class="navigation_title color-white"
+
+                   >
+                  <div class="header-active-background">
+
+                  </div>
+                  {{item.nav_name|title }}</a>
+                {% if item.mega_menu_active %}
+
+                <div class="uk-navbar-dropdown header_navbar background-primary-blue uk-width-1-1" style="animation:0ms; left: 0;" >
+                  <div class="content-wrapper">
+
+                    <ul class="uk-nav uk-navbar-dropdown-nav uk-width-1-1 uk-child-width-1-3 uk-flex uk-flex-around">
+                      {% for menu in item.mega_menu%}
+                      <li class="nav_element uk-position-relative">
+                        <a href="{{menu.url.href}}">
+                          <div class="uk-flex uk-flex-column nav_item">
+                            <div class="color-grayscale-white uk-grid-small uk-flex" >
+                              <div class="uk-width-1-3">
+                                <img class="celus-icon"src="{{menu.image.src}}" alt="{{menu.image.alt}}"/>
+                              </div>     
+                              <div class="uk-width-2-3">
+                                <h4 class="color-white" >{{menu.menu_name}} </h4>
+                                <p>{{menu.description}} </p>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                        <div class="nav_border"></div>
+                      </li>
+                      {% endfor %}
+
+                    </ul>
+                  </div>
+
+                </div>
+                {% endif %}							
+              </li>
+              {% endfor %}
+              <li class="cta_header_desktop"> <span>{% cta guid="{{ module.cta_header_desktop }}" %} </span></li>
+              <li class="lang_switcher_desktop"></li>
+            </ul>
+
+          </div>
+        </nav>
+      </div>
+      <div class="uk-hidden@m header-mobile">
+        <nav class="uk-navbar-container uk-navbar-transparent uk-navbar" uk-navbar="">
+          <div class="uk-navbar-left">
+            <a href="/home">
+              <img width="175" height="30" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/Logo Design White.svg') }}" alt="Celus logo"> 
+            </a>
+          </div>
+          <div class="uk-navbar-right">
+            <a class="uk-navbar-toggle uk-icon uk-navbar-toggle-icon" uk-toggle="target: #offcanvas-nav" href="#"><img height="40" width="40" class="" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/Icon Burger.svg') }}" alt="Menu icon"></a>
+            <div id="offcanvas-nav" uk-offcanvas="overlay: true; flip: true;">
+              <div class="uk-offcanvas-bar">
+                <button class="uk-offcanvas-close" type="button"><img class="uk-preserve" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/Icon X.svg') }}" alt="Close icon"></button>
+                <a href="/home">
+                  <img width="175" height="30" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/Logo.svg') }}" alt="Celus logo"> 
+                </a>
+                <ul class="uk-nav uk-nav-default uk-margin-medium-top uk-nav-parent-icon" uk-nav>
+                  {% for item in module.navigation %}
+                  {% if item.mega_menu_active %}
+                  <li class="uk-parent">
+                    <a style="color: #000 !important; font-size: 16px;" href="{{ item.url.href }}">{{ item.nav_name }}</a>
+
+                    <ul class="uk-nav-sub">
+                      {% for row in item.mega_menu %}
+                      <li class="submenu-item"><a style="color: #000 !important;" href="{{ row.url.href }}">{{ row.menu_name }}</a></li>
+                      {% endfor %}
+                    </ul>
+                  </li>
+                  {% else %}
+                  <li>
+                    <a style="color: #000 !important; font-size: 16px;" href="{{ item.url.href }}">{{ item.nav_name }}</a>
+                  </li>
+                  {% endif %}
+                  <hr style="border-bottom: 2px solid #cbd6e8; width: 100% !important; margin-top: 10px; margin-bottom: 10px;">
+                  {% endfor %}
+                  <li style="margin-top: 20px;" class="uk-flex uk-flex-center uk-margin-auto">{% cta guid="{{ module.cta_header_mobile }}" %}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+  </div>
+</header>

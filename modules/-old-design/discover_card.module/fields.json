@@ -1,0 +1,53 @@
+[
+    {
+        "id": "678ae264-5fe0-6723-9f6c-7f340863964d",
+        "name": "title",
+        "label": "title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Define Velocity"
+    },
+    {
+        "id": "ec763574-5941-3a95-c890-c682d643b6e0",
+        "name": "richtext_field",
+        "label": "Rich text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>Accelerate your electronics engineering to achieve your goals faster than ever before.</p>"
+    },
+    {
+        "id": "38dcfbb9-bcde-b823-8a15-2b73a7a40165",
+        "name": "icon",
+        "label": "icon",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Speed.svg",
+            "alt": "Icon Speed",
+            "width": 96,
+            "height": 96,
+            "max_width": 96,
+            "max_height": 96,
+            "loading": "lazy"
+        }
+    },
+    {
+        "id": "f95cec75-3961-56d8-e3c0-b74ceba7bf52",
+        "name": "cta_field",
+        "label": "CTA",
+        "required": false,
+        "locked": false,
+        "type": "cta",
+        "default": "5b12bc0a-fe23-47f3-b413-c6d9054a7095"
+    }
+]

@@ -1,0 +1,19 @@
+[
+    {
+        "name": "video",
+        "label": "Video",
+        "required": false,
+        "locked": false,
+        "type": "videoplayer"
+    },
+    {
+        "name": "gradient_bar",
+        "label": "Add gradient rectangle",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    }
+]

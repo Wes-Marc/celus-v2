@@ -1,0 +1,66 @@
+<!--
+templateType: page
+isAvailableForNewContent: true
+label: Home
+screenshotPath: ../images/template-previews/home.png
+-->
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+<div class="body-container-wrapper" >
+    {% dnd_area 'dnd_area' class='body-container body-container--home', label='Main section' %}
+        {% dnd_section padding={'top': 82,'bottom': 0,'left': 0,'right': 0},full_width=true %}
+            {% dnd_column padding={'top': 0,'bottom': 0,'left': 0,'right': 0}%}
+                {% dnd_row %}
+                    {% dnd_module "module_160130110819710" horizontal-alignment="CENTER" path="/celus-redesign-2020/themes/celus-theme/modules/hero-carousel-2022" %}
+                    {% end_dnd_module %}
+                {% end_dnd_row %}
+            {% end_dnd_column %}
+        {% end_dnd_section %}
+    
+        {% dnd_section vertical_alignment='MIDDLE' padding={'top': 72,'bottom': 72,'left': 0,'right':0},full_width=true%}
+            {% dnd_column padding={'top': 0,'bottom': 0,'left': 0,'right': 0} %}
+                {% dnd_row %}
+                    {% module "module_17020610615651" path="/celus-redesign-2020/themes/celus-theme/modules/image-with-content", label="image-with-content" %}
+                {% end_dnd_row %}
+            {% end_dnd_column %}
+        {% end_dnd_section %}
+
+        {% dnd_section vertical_alignment='MIDDLE' padding={'top': 0,'bottom': 0,'left': 0,'right':0}, background_color="#fafafa", full_width=true %}
+            {% dnd_column padding={'top': 0,'bottom': 0,'left': 0,'right': 0} %}
+                {% dnd_row %}
+                    {% dnd_module "module_160130110819710" horizontal-alignment="CENTER" path="/celus-redesign-2020/themes/celus-theme/modules/product-display" %}
+                    {% end_dnd_module %}
+                {% end_dnd_row %}
+            {% end_dnd_column %}
+        {% end_dnd_section %}
+
+        {% dnd_section vertical_alignment='MIDDLE' padding={'top': 0,'bottom': 0,'left': 0,'right':0}, full_width=true %}
+            {% dnd_column padding={'top': 0,'bottom': 0,'left': 0,'right': 0} %}
+                {% dnd_row %}
+                    {% dnd_module "module_160130110819710" horizontal-alignment="CENTER" path="/celus-redesign-2020/themes/celus-theme/modules/full-width-video" %}
+                    {% end_dnd_module %}
+                {% end_dnd_row %}
+            {% end_dnd_column %}
+        {% end_dnd_section %}
+
+        {% dnd_section vertical_alignment='MIDDLE' padding={'top': 72,'bottom': 72,'left': 0,'right':0}, full_width=true %}
+            {% dnd_column padding={'top': 0,'bottom': 0,'left': 0,'right': 0} %}
+                {% dnd_row %}
+                    {% dnd_module "module_160130110819710" horizontal-alignment="CENTER" path="/celus-redesign-2020/themes/celus-theme/modules/events" %}
+                    {% end_dnd_module %}
+                {% end_dnd_row %}
+            {% end_dnd_column %}
+        {% end_dnd_section %}
+
+        {% dnd_section vertical_alignment='MIDDLE' padding={'top': 72,'bottom': 0,'left': 0,'right':0}, background_color="#f2f4f5", full_width=true %}
+            {% dnd_column padding={'top': 0,'bottom': 0,'left': 0,'right': 0} %}
+                {% dnd_row %}
+                    {% dnd_module "module_160130110819710" horizontal-alignment="CENTER" path="/celus-redesign-2020/themes/celus-theme/modules/testimonials" %}
+                    {% end_dnd_module %}
+                {% end_dnd_row %}
+            {% end_dnd_column %}
+        {% end_dnd_section %}
+    {% end_dnd_area %}
+</div>
+{% endblock body %}

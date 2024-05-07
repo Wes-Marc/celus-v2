@@ -1,0 +1,74 @@
+<section class="cards-solution content-wrapper">
+    <ul class="cards-solution__panel">
+        {% for card in module.cards %}
+            <li class="cards-solution__card">
+                <div class="card__media">
+                    {% if card.card_content.add_card_link %}
+                        {% set rel = [] %}
+                        {% if card.card_content.card_link.no_follow %}
+                            {% do rel.append("nofollow") %}
+                        {% endif %}
+                        {% if card.card_content.card_link.open_in_new_tab %}
+                            {% do rel.append("noopener") %}
+                        {% endif %}
+                        <a
+                            class="card__link"
+                            href="{{ card.card_content.card_link.url.href }}"
+                            tabindex="-1"
+                            {% if card.card_content.card_link.open_in_new_tab %} target="_blank" {% endif %}
+                            {% if rel %} rel="{{ rel|join(' ') }}" {% endif %}
+                        >
+                            <img
+                                src="{{ resize_image_url(card.card_media.card_img.src, 364) }}"
+                                {{ card.card_media.card_img.alt is equalto "Decorative" ? 'alt=""' : 'alt="{{card.card_media.card_img.alt}}"' }}
+                                {{ card.card_media.card_img.loading != 'disabled' ? "loading='{{card.card_media.card_img.loading}}'" : '' }}
+                                height="221"
+                                width="364"
+                            >
+                        </a>
+                    {% else %}
+                        <img
+                            src="{{ resize_image_url(card.card_media.card_img.src, 364) }}"
+                            {{ card.card_media.card_img.alt is equalto "Decorative" ? 'alt=""' : 'alt="{{card.card_media.card_img.alt}}"' }}
+                            {{ card.card_media.card_img.loading != 'disabled' ? "loading='{{card.card_media.card_img.loading}}'" : '' }}
+                            height="221"
+                            width="364"
+                        >
+                    {% endif %}
+                </div>
+                <div class="card__content">
+                    {% if card.card_content.add_card_link %}
+                        {% set rel = [] %}
+                        {% if card.card_content.card_link.no_follow %}
+                            {% do rel.append("nofollow") %}
+                        {% endif %}
+                        {% if card.card_content.card_link.open_in_new_tab %}
+                            {% do rel.append("noopener") %}
+                        {% endif %}
+                        <a
+                            class="card__link"
+                            href="{{ card.card_content.card_link.url.href }}"
+                            {% if card.card_content.card_link.open_in_new_tab %} target="_blank" {% endif %}
+                            {% if rel %} rel="{{ rel|join(' ') }}" {% endif %}
+                        >
+                            <h3 class="card__title">{{ card.card_content.content_title }}</h3>
+                        </a>
+                    {% else %}
+                        <h3 class="card__title">{{ card.card_content.content_title }}</h3>
+                    {% endif %}
+                    <div class="card__description">
+                        {{ card.card_content.content_description }}
+                    </div>
+                    {% if card.card_content.add_cta %}
+                        <div class="card__cta">
+                            {{ cta(card.card_content.content_cta) }}
+                        </div>
+                    {% endif %}
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+    {% if module.hr %}
+        <hr class="hr">
+    {% endif %}
+</section>

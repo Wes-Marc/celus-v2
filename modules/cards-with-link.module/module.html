@@ -1,0 +1,25 @@
+<section class="content-wrapper cards-section">
+    <div class="cards-wrapper">
+        {% for card in module.cards %}
+            <div class="card">
+                <span class="heading-4 text">{{ card.first_line }}</span>
+
+                {% if card.second_line %}
+                    <span class="heading-6 text light">{{ card.second_line }}</span>
+                {% endif %}
+
+                {% if card.link.href %}
+                    <a href="{{ card.link.href }}" target="_blank" class="link" {% if card.link.type == 'EXTERNAL' || card.link.type == 'FILE' %} rel="noopener"{% endif%}><h3 class="title">{{ card.title }}</h3></a>
+                {% else %}
+                    <h3 class="title">{{ card.title }}</h3>
+                {% endif %}
+
+                {% if card.description %}
+                    <div class="description">
+                        {{ card.description }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</section>

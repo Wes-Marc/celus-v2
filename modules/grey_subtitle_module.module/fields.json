@@ -1,0 +1,14 @@
+[
+    {
+        "id": "5a8a86f9-9913-caaf-ce58-a939295f5158",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Webinars"
+    }
+]

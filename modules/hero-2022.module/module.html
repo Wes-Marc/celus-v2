@@ -1,0 +1,120 @@
+{% require_css %}
+    <style>
+        {% scope_css %}
+            .btn-personalized--ed-styles {
+                background-color: rgba({{ module.styles.personalized_cta_styles.background.color|convert_rgb }}, {{ module.styles.personalized_cta_styles.background.opacity / 100 }});
+                color: rgba({{ module.styles.personalized_cta_styles.text_color.color|convert_rgb }}, {{ module.styles.personalized_cta_styles.text_color.opacity / 100 }});
+                {% if module.styles.personalized_cta_styles.add_border %}
+                    {{ module.styles.personalized_cta_styles.btn_border.css|replace("border", "outline") }}
+                {% endif %}
+                padding-top: {{ module.styles.personalized_cta_styles.spacing_controls.spacing.padding.top.value / 16 ~ "rem" }};
+                padding-right: {{ module.styles.personalized_cta_styles.spacing_controls.spacing.padding.right.value / 16 ~ "rem" }};
+                padding-bottom: {{ module.styles.personalized_cta_styles.spacing_controls.spacing.padding.bottom.value / 16 ~ "rem" }};
+                padding-left: {{ module.styles.personalized_cta_styles.spacing_controls.spacing.padding.left.value / 16 ~ "rem" }};
+                
+            }
+
+            .btn-personalized--ed-hover:hover {
+                {% if module.styles.personalized_cta_styles.hover.add_background_hover %}
+                    background-color: rgba({{ module.styles.personalized_cta_styles.hover.add_background_hover_color.color|convert_rgb }}, {{ module.styles.personalized_cta_styles.hover.add_background_hover_color.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.personalized_cta_styles.hover.add_txt_hover %}
+                    color: rgba({{ module.styles.personalized_cta_styles.hover.add_txt_hover_color.color|convert_rgb }}, {{ module.styles.personalized_cta_styles.hover.add_txt_hover_color.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.personalized_cta_styles.hover.add_border_hover %}
+                    {{ module.styles.personalized_cta_styles.hover.add_btn_border_hover.css|replace("border", "outline") }}
+                {% endif %}
+            }
+
+            .btn-personalized--ed-focus:active {
+                {% if module.styles.personalized_cta_styles.active.btn_background_click %}
+                    background-color: rgba({{ module.styles.personalized_cta_styles.active.active_background.color|convert_rgb }}, {{ module.styles.personalized_cta_styles.active.active_background.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.personalized_cta_styles.active.btn_txt_click %}
+                    color: rgba({{ module.styles.personalized_cta_styles.active.active_txt.color|convert_rgb }}, {{ module.styles.personalized_cta_styles.active.active_txt.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.personalized_cta_styles.active.btn_border_click %}
+                    {{ module.styles.personalized_cta_styles.active.active_border.css|replace("border", "outline") }}
+                {% endif %}
+            }
+        {% end_scope_css %}
+    </style>
+{% end_require_css %}
+<section class="section-wrapper">
+    <div class="hero content-wrapper">
+        <div class="graphism">
+            {% include '../../images/icons/home-hero-dots-graphism.html' %}
+        </div>
+        <div class="main">
+            <div class="content">
+                <h1 class="title">{{ module.title }}</h1>
+                <p class="description light">{{ module.description }}</p>
+                <div class="ctas">
+                    {% if module.cta_group.personalized_cta %}
+                        <div class="cta">
+                            <a
+                                href="{{ module.cta_group.btn_link }}"
+                                class="btn-personalized btn-personalized--ed-styles btn-personalized--ed-hover btn-personalized--ed-focus"
+                            >
+                                {{ module.cta_group.btn_text }}
+                            </a>
+                        </div>
+                    {% else %}
+                        {% for group in module.ctas %}
+                            <div class="cta">
+                                {% cta guid="{{ group.cta }}" %}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+            <div class="image">
+                <img
+                    src="{{ module.image.src }}"
+                    alt="{{ module.image.alt }}"
+                    title="{{ module.image.title }}"
+                    width="558px"
+                    height="558px"
+                    {{ module.image.loading != 'disabled' ? 'loading="{{ module.image.loading }}"' : '' }}
+                />
+            </div>
+        </div>
+    </div>
+
+    {% if module.partners|length > 0 %}
+        <div class="partners content-wrapper">
+            <div class="carousel-wrapper" uk-slider="easing: linear;">
+                <ul class="uk-slider-items">
+                    {% for partner in module.partners %}
+                        <li class="logo">
+                            {% if partner.logo_type == "image" %}
+                                <img src="{{ partner.img_logo.src }}" alt="{{ partner.img_logo.alt }}" height="32" width="114" {{ partner.img_logo.loading != 'disabled' ? 'loading="{{ partner.img_logo.loading }}"' : '' }}>
+                            {% else %}
+                                <div class="vector">
+                                    {{ partner.logo }}
+                                </div>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+                <div class="uk-position-center-left-out partner-navigation previous" uk-slider-item="previous" aria-label="Previous slide"></div>
+                <div class="uk-position-center-right-out partner-navigation next" uk-slider-item="next" aria-label="Next slide"></div>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="bg-gradient">
+        <div class="content-wrapper">
+            {% if module.events.show %}
+                <div class="events">
+                    <p class="text">
+                        {{ module.events.text }}
+                    </p>
+                    <div class="cta">
+                        {% cta guid="{{ module.events.cta }}" %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

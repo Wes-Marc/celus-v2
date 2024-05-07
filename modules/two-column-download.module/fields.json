@@ -1,0 +1,170 @@
+[
+    {
+        "name": "smalltitle",
+        "label": "Small title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Text goes here"
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Keep up to date with the many facets of our business and explore our news and press releases"
+    },
+    {
+        "name": "h1",
+        "label": "Should the title be the page's H1 tag?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Every page must have one and only one H1 tag for SEO purposes. Usually the H1 is contained in the page's first module. Avoid checking this field if you are not sure.",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Description text"
+    },
+    {
+        "name": "cta",
+        "label": "CTA field",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "Use unstyled CTA",
+        "type": "cta",
+        "default": null
+    },
+    {
+        "name": "show_line",
+        "label": "Show hr line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "cards",
+        "label": "Download Cards",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": 2,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "cardtitle",
+                "label": "Card Title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Celus"
+            },
+            {
+                "name": "cardsubtitle",
+                "label": "Card subtitle",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "downloadtype",
+                "label": "Download Type",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "downloadtype_link",
+                "label": "Download Type Link",
+                "required": false,
+                "locked": false,
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "link",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {
+                    "url": {
+                        "content_id": null,
+                        "type": "EXTERNAL",
+                        "href": ""
+                    },
+                    "open_in_new_tab": true,
+                    "no_follow": false
+                }
+            },
+            {
+                "name": "carddescription",
+                "label": "Card Description",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+            {
+                "cardtitle": "Celus",
+                "carsubtitle": "Brand Assets",
+                "downloadtype": "Logos",
+                "carddescription": "Download the logos of CELUS and all our products."
+            }
+        ]
+    }
+]

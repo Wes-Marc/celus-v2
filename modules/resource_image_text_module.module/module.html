@@ -1,0 +1,99 @@
+{% set featured_resources = [] %}
+{% set normal_resources = [] %}
+
+{% for item in module.resources %}
+    {% if item.featured && featured_resources|length == 0 %}
+        {% do featured_resources.append(item) %}
+    {% else %}
+        {% do normal_resources.append(item) %}
+    {% endif %}
+{% endfor  %}
+
+<div class="celus-resource_image_text">
+	{% for item in featured_resources %}
+        <div class="uk-flex uk-flex-bottom " style="margin-bottom: 60px;" uk-grid>
+            <div class="uk-width-3-5@l uk-width-1-1">
+                <img width="680" height="370" {{ item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading }}"' : '' }} src="{{ item.image_field.src }}" alt="{{ item.image_field.alt }}" style="width: 100%; border-radius: 2px;">
+            </div>
+            <div class="uk-width-2-5@l uk-width-1-1 resources_featured_content">
+                <p class="color-secondary-green" style="color: #87D8B3; font-size: 24px;">
+                    {% if module.select_language == 'german' %} 
+                        Hervorgehoben
+                    {% else %}
+                        Featured
+                    {% endif %}
+                </p>
+                <h2>
+                    <a class="resource-title" href="{{ item.url_field.href }}">
+                        {{ item.title }}
+                    </a>
+                </h2>
+                <p>
+                    {{ item.text_field }}
+                </p>
+                <div class="uk-margin-medium-top uk-margin-medium-bottom">
+                    {% if module.select_language == 'german' %} 
+                        <a href="{{ item.url_field.href }}" class="contained-button uk-padding-small  celus-button">Mehr erfahren</a>
+                    {% else %}
+                        <a href="{{ item.url_field.href }}" class="contained-button uk-padding-small  celus-button">See more</a>
+                    {% endif %}
+                </div>    
+            </div>
+        </div>
+	{% endfor %}
+	<div class="uk-grid-small" uk-grid uk-height-match="target: > div > .resource_card_text">
+		{% for item in normal_resources %}
+            {% if !item.featured %}
+                {% if loop.index % 3 != 0 %}
+                    <div class="uk-width-1-2@m uk-width-1-1" >
+                        <div>
+                            <img width="572" height="311" {{ item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading }}"' : '' }} src="{{ item.image_field.src }}" alt="{{ item.image_field.alt }}" style="width: 100%; border-radius: 2px;">
+                        </div>
+                        <div class="resource_card_text uk-position-relative">
+                            <h2>
+                                <a class="resource-title" href="{{ item.url_field.href }}">
+                                    {{ item.title }}
+                                </a>
+                            </h2>
+                            <p style="padding-bottom: 40px;">
+                                {{ item.text_field }}
+                            </p>
+                            <div class="uk-position-absolute" style="bottom: 0">
+                                {% if module.select_language == 'german' %} 
+                                    <a href="{{ item.url_field.href }}" class="contained-button uk-padding-small  celus-button">Mehr erfahren</a>
+                                {% else %}
+                                    <a href="{{ item.url_field.href }}" class="contained-button uk-padding-small  celus-button">See more</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="uk-width-1-1" style="margin-top: 60px; margin-bottom: 60px;">
+                        <div class="uk-flex uk-flex-bottom" uk-grid>
+                            <div class="uk-width-3-5@l uk-width-1-1">
+                                <img width="680" height="370" {{ item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading }}"' : '' }} src="{{ item.image_field.src }}" alt="{{ item.image_field.alt }}" style="width: 100%; border-radius: 2px;">
+                            </div>
+                            <div class="uk-width-2-5@l uk-width-1-1 uk-flex-first@l">
+                                <h2>
+                                    <a class="resource-title" href="{{ item.url_field.href }}">
+                                        {{ item.title }}
+                                    </a>
+                                </h2>
+                                <p>
+                                    {{ item.text_field }}
+                                </p>
+                                <div class="uk-margin-medium-top uk-margin-medium-bottom">
+                                    {% if module.select_language == 'german' %} 
+                                        <a href="{{ item.url_field.href }}" class="contained-button uk-padding-small  celus-button">Mehr erfahren</a>
+                                    {% else %}
+                                        <a href="{{ item.url_field.href }}" class="contained-button uk-padding-small  celus-button">See more</a>
+                                    {% endif %}
+                                </div>        
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endif %}
+		{% endfor %}
+	</div>
+</div>

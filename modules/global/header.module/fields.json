@@ -1,0 +1,141 @@
+[
+    {
+        "name": "navigation",
+        "label": "Navigation",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": null,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "nav_name",
+                "label": "Name",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "validation_error_message": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "add_link",
+                "label": "Add a link",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false,
+                "visibility": {
+                    "controlling_field_path": "navigation.add_submenu",
+                    "controlling_value_regex": "false",
+                    "operator": "EQUAL"
+                }
+            },
+            {
+                "name": "nav_link",
+                "label": "Link",
+                "required": false,
+                "locked": false,
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "link",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {
+                    "url": {
+                        "content_id": null,
+                        "type": "CONTENT",
+                        "href": ""
+                    },
+                    "open_in_new_tab": false,
+                    "no_follow": false
+                },
+                "visibility": {
+                    "controlling_field_path": "navigation.add_link",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                }
+            },
+            {
+                "name": "add_submenu",
+                "label": "Add submenu",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "submenu",
+                "label": "Submenu",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": 1,
+                    "max": null,
+                    "sorting_label_field": null,
+                    "default": null
+                },
+                "children": [
+                    {
+                        "name": "submenu_name",
+                        "label": "Name",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "validation_error_message": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": null
+                    },
+                    {
+                        "name": "submenu_link",
+                        "label": "Link",
+                        "required": false,
+                        "locked": false,
+                        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                        "type": "link",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": {
+                            "url": {
+                                "content_id": null,
+                                "type": "CONTENT",
+                                "href": ""
+                            },
+                            "open_in_new_tab": false,
+                            "no_follow": false
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": [],
+                "visibility": {
+                    "controlling_field_path": "navigation.add_submenu",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    }
+]

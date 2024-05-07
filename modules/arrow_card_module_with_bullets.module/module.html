@@ -1,0 +1,94 @@
+<div id="simple-arrow-module">
+<!-- Desktop Arrow -->
+<div class="arrow_card fat-arrow-rappa uk-visible@l">
+  <div class="box">
+      <div class="text-left">
+     <div>
+      {% inline_text field="first_text" value="{{ module.first_section.first_text }}" %}</div>
+      <div class="line"></div>
+      <div style="display: flex; align-item: center;">{{ module.first_section.second_text }}
+      <div style="margin: 0 15px;">
+      <img width="21" height="100" loading="lazy" class="arr-img" height="100%" src="https://f.hubspotusercontent00.net/hubfs/7288952/Arrow%20Icon%20White.png" alt="Arrow icon" />
+      </div>  
+      <div>{{ module.first_section.third_text }} </div>  </div>
+    </div>
+    <div class="first-border"></div>
+    
+  </div>
+
+ 
+  <div class="fat-arrow first" style="max-width: 185px; background: #eeeeee;">
+    <div class="outer-text">
+      <h4 style="font-size: 16px; padding-left:10px; width: 85%; color: #004C97; font-weight: bold;">
+      {{ module.second_section.card_one }}
+      </h4>
+    </div>
+  </div>
+    
+  
+   <div class="fat-arrow">
+    <div class="outer-text">
+      <h4 style="font-size: 16px; color: #004C97; text-align: center; width: 100%; font-weight: bold;">
+       {{ module.second_section.card_two }}
+      </h4>
+    </div>
+  </div>
+
+
+  <div style="position: relative;">
+    <img width="239" height="304" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Union%201%20(1).svg "alt="Arrow icon" />
+    <h4 class="text-right" style="font-size:16px; text-align:right;">
+      {% inline_text field="last_text" value="{{ module.last_text }}" %}
+    </h4>
+  </div>
+</div>
+
+<!-- Mobile Arrow -->
+<div class="arrow_card_mobile uk-hidden@l">
+  <div class="uk-padding" style="background: #CBD6E8;">
+    <h4 class="uk-margin-remove" style="color: #004C97">
+      {{ module.first_section.second_text }}
+    </h4>
+  </div>
+  <div class="uk-padding" style="background: #1A4E92">
+    <ul uk-accordion class="uk-light">
+
+      <li style="border-bottom:1px solid white; padding-bottom:10px;">
+        <div class=""> <!-- uk-accordion-content -->
+          <p style="color: #fff; font-size: 18px;">  {{ module.second_section.card_one }}</p>
+        </div>
+      </li>
+      
+      <li style="border-bottom:1px solid white; padding-bottom:10px;">
+        <div class="">
+          <p style="color: #fff; font-size: 18px;">  {{ module.second_section.card_two }}</p>
+        </div>
+      </li>
+
+    </ul> 
+  </div>
+  <div class="uk-padding" style="background: #CBD6E8;">
+    <h4 class="uk-margin-remove" style="color: #004C97">
+      {% inline_text field="last_text" value="{{ module.last_text }}" %}
+    </h4>
+  </div>
+</div>
+  
+<div class="title">
+  <img width="42" height="32" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Arrows%20Icon%20Box-1.svg" alt="Arrow icon" />
+  {{ module.title }} 
+</div>
+
+<div class="heading-logo">
+  <img  width="290" height="50" loading="lazy" src="https://www.celus.io/hubfs/raw_assets/public/celus-redesign-2020/themes/celus-theme/images/icons/Logo%20Design%20White.svg" alt="Celus logo"/>
+</div>
+<div class="points">
+    {% for item in module.pointer_list %}
+      <div class="point">
+        <img height="108" width="22" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Icon%20Check.svg" alt="Point icon"/>
+        <p>{{ item.pointers }} </p>
+      </div>
+    {% endfor %}
+</div>
+
+</div>

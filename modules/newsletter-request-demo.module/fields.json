@@ -1,0 +1,53 @@
+[
+    {
+        "id": "ancor_switch",
+        "name": "ancor_switch",
+        "label": "Make it available in Table of Content?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "toggle",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "ancor_name",
+        "label": "Reference name:",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "visibility": {
+            "controlling_field": "ancor_switch",
+            "controlling_value_regex": "true",
+            "operator": "EQUAL"
+        },
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+    },
+    {
+        "name": "title",
+        "label": "Title:",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "<h2>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam</h2>"
+    },
+    {
+        "name": "demo_cta",
+        "label": "CTA:",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "cta",
+        "default": null
+    }
+]

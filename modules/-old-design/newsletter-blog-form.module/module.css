@@ -1,0 +1,7 @@
+.celus_newsletter_form form .hs-submit.hs_submit input[type="submit"] {
+    transition: background-color 0.5s ease;
+}
+
+.celus_newsletter_form form .hs-submit.hs_submit input[type="submit"]:hover {
+    background-color: #fff !important;
+}

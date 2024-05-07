@@ -1,0 +1,270 @@
+[
+    {
+        "children": [
+            {
+                "default": false,
+                "display": "toggle",
+                "display_width": null,
+                "id": "24d01f1e-5b2d-500b-f966-7acb92bd5e46",
+                "label": "Reverse",
+                "locked": false,
+                "name": "reverse",
+                "required": false,
+                "type": "boolean"
+            }
+        ],
+        "default": {
+            "reverse": false
+        },
+        "display_width": null,
+        "expanded": false,
+        "id": "95fc5953-2dab-6d69-ea5f-d8f051671386",
+        "label": "Settings",
+        "locked": false,
+        "name": "settings",
+        "required": false,
+        "tab": "CONTENT",
+        "type": "group"
+    },
+    {
+        "allow_new_line": false,
+        "default": "Step by step description",
+        "display_width": null,
+        "id": "f4b8da9b-6d23-dbf8-74b0-e5663864b262",
+        "label": "Title",
+        "locked": false,
+        "name": "title",
+        "required": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "validation_regex": ""
+    },
+    {
+        "allow_new_line": false,
+        "default": "Describe your electronics design using block diagrams, connections and parameters. With our interface you can create a high-level design that can be understood by anyone working on the project.",
+        "display_width": null,
+        "id": "b4dcfa8d-7bfe-9948-5b45-e3ee12469803",
+        "label": "Text",
+        "locked": false,
+        "name": "text_field",
+        "required": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "validation_regex": ""
+    },
+    {
+        "default": {
+            "type": "EXTERNAL",
+            "content_id": null,
+            "href": ""
+        },
+        "display_width": null,
+        "id": "video",
+        "label": "Video",
+        "locked": false,
+        "name": "video",
+        "required": true,
+        "supported_types": ["EXTERNAL"],
+        "type": "url"
+    },
+    {
+        "name": "add_structured_data",
+        "label": "Add structured data?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "structured_data",
+        "label": "Structured data information",
+        "required": false,
+        "locked": false,
+        "visibility": {
+            "controlling_field": "add_structured_data",
+            "controlling_value_regex": "true",
+            "operator": "MATCHES_REGEX",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "children": [
+            {
+                "name": "title",
+                "label": "Video title",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "description",
+                "label": "Video Description",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "thumbnail",
+                "label": "Thumbnail Image",
+                "required": true,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": false,
+                "resizable": false,
+                "show_loading": false,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "disabled"
+                }
+            },
+            {
+                "name": "upload_date",
+                "label": "Upload date",
+                "required": true,
+                "locked": false,
+                "step": 1,
+                "type": "date",
+                "inline_help_text": "The date the video was first published",
+                "help_text": "",
+                "default": null
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    },
+    {
+        "default": false,
+        "display": "checkbox",
+        "display_width": null,
+        "help_text": "",
+        "id": "rounded_corners",
+        "inline_help_text": "If checked, the video will have rounded corners",
+        "label": "Rounded corners",
+        "locked": false,
+        "name": "rounded_corners",
+        "required": false,
+        "type": "boolean"
+    },
+    {
+        "name": "autoplay",
+        "label": "Autoplay video",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": true
+    },
+    {
+        "name": "show_controls",
+        "label": "Show Youtube Controls",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "If the controls aren't shown, it is not possible to unmute the video. It can still be paused/played by clicking directly on the video.",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "default": false,
+        "display": "checkbox",
+        "display_width": null,
+        "help_text": "",
+        "id": "show_icon",
+        "inline_help_text": "",
+        "label": "Show icon and line at the bottom",
+        "locked": false,
+        "name": "show_icon",
+        "required": false,
+        "type": "boolean"
+    },
+    {
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Orbit.svg",
+            "alt": "Logo Orbit",
+            "width": 149,
+            "height": 34,
+            "max_width": 149,
+            "max_height": 34,
+            "loading": "lazy"
+        },
+        "display_width": null,
+        "id": "285f5b7b-db7a-fd9c-9d89-2b584dbc361e",
+        "label": "small Icon",
+        "locked": false,
+        "name": "small_icon",
+        "required": false,
+        "resizable": false,
+        "responsive": true,
+        "show_loading": true,
+        "type": "image",
+        "visibility": {
+            "controlling_field": "show_icon",
+            "controlling_value_regex": "true",
+            "operator": "MATCHES_REGEX"
+        }
+    },
+    {
+        "default": {
+            "color": "#08A39F",
+            "opacity": 100
+        },
+        "display_width": null,
+        "id": "beed7515-f157-1b3d-f3f0-239db530d554",
+        "label": "Line Color",
+        "locked": false,
+        "name": "line_color",
+        "required": false,
+        "type": "color",
+        "visibility": {
+            "controlling_field": "show_icon",
+            "controlling_value_regex": "true",
+            "operator": "MATCHES_REGEX"
+        }
+    },
+    {
+        "default": {
+            "color": "#5A626D",
+            "opacity": 100
+        },
+        "display_width": null,
+        "id": "e634b759-eaa7-b969-267f-088feb7a9361",
+        "label": "Text Color",
+        "locked": false,
+        "name": "text_color",
+        "required": false,
+        "type": "color"
+    },
+    {
+        "name": "hr",
+        "label": "Show Horizontal line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Show horizontal rule at the end of the module",
+        "help_text": "",
+        "default": false
+    }
+]

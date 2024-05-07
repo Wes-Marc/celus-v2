@@ -1,0 +1,11 @@
+{% macro getReadingMinutes(post_body, minRead) %}
+    {% set initialPostWords = post_body|striptags|wordcount %}
+    {% set calculatedPostWords = (initialPostWords/100) * 100 %}
+    {% set finishedPostWords = calculatedPostWords|divide(300)|round(2) %}
+    {% set number = finishedPostWords|round %}
+    {% if number >= 1 %}
+        / {{ finishedPostWords|round }} {{ minRead }}
+    {% else %}
+        / 1 {{ minRead }}
+    {% endif %}
+{% endmacro %}

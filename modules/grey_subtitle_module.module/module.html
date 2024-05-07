@@ -1,0 +1,16 @@
+<div class="grey_subtitle background-primary-grey uk-text-center">
+   <h1>
+      {% inline_text field="title" value="{{ module.title }}" %}
+  </h1>
+</div>
+
+{% require_css %}
+<style>
+.grey_subtitle h1{
+  font-size: 30px;
+  font-weight: 500;
+  margin: 0;
+  padding: .67em;
+}
+</style>
+{% end_require_css %}

@@ -1,0 +1,18 @@
+<section class="img-text-arrow content-wrapper">
+    <div class="img-wrapper">
+        {% if module.image.image_mobile.src %}
+            <img class="image mobile" {{ module.image.image_mobile.loading != 'disabled' ? 'loading="{{ module.image.image_mobile.loading }}"' : '' }} src="{{ module.image.image_mobile.src }}" alt="{{ module.image.image_mobile.alt }}">
+        {% endif %}
+        {% if module.image.image_desktop.src %}
+            <img class="image desktop" {{ module.image.image_mobile.loading != 'disabled' ? 'loading="{{ module.image.image_mobile.loading }}"' : '' }} src="{{ module.image.image_desktop.src }}" alt="{{ module.image.image_desktop.alt }}">
+        {% endif %}
+    </div>
+    <p class="text">
+        {{ module.text }}
+    </p>
+    {% if module.show_arrow %}
+        <div class="bottom-wrapper">
+            {% include "../images/icons/down-triangle.html" %}
+        </div>
+    {% endif %}
+</section>

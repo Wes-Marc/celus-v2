@@ -1,0 +1,40 @@
+<!--
+    templateType: section
+    label: Section with header
+    description: "A section which already features a section header module"
+    isAvailableForNewContent: true
+    screenshotPath: ../../images/template-previews/section-with-header.png
+-->
+
+{% dnd_section 
+    padding={
+        'top': 0,
+        'bottom': 0,
+        'left': 0,
+        'right': 0
+    }, 
+    full_width=true
+%}
+    {% dnd_column 
+        padding={
+            'top': 0,
+            'bottom': 0,
+            'left': 0,
+            'right': 0
+        } 
+    %}
+        {% dnd_row
+            padding={
+                'top': 0,
+                'bottom': 40,
+                'left': 0,
+                'right': 0
+            } 
+        %}
+            {% dnd_module path="/celus-redesign-2020/themes/celus-theme/modules/section-header-2022.module" %} 
+            {% end_dnd_module %}
+        {%end_dnd_row%}
+        {% dnd_row %}
+        {%end_dnd_row%}
+    {% end_dnd_column %}
+{% end_dnd_section %}

@@ -1,0 +1,16 @@
+{
+    "label": "Release Notes 2Columns",
+    "css_assets": [],
+    "external_js": [],
+    "global": false,
+    "help_text": "",
+    "host_template_types": ["PAGE"],
+    "js_assets": [],
+    "other_assets": [],
+    "smart_type": "NOT_SMART",
+    "tags": [],
+    "is_available_for_new_content": true,
+    "data_query_path": "../../hubdb/release_notes_latest_three",
+    "css_render_options": { "async": true },
+    "js_render_options": { "defer": true }
+}

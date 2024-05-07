@@ -1,0 +1,16 @@
+<section class="how-works-text">
+    <div class="content-wrapper" {{ module.add_id ? "id='{{ module.section_id }}'" : '' }}>
+        <div class="how-works-text-wrap">
+            <span class="small-title">{{ module.smalltitle }}</span>
+            {% if module.h1 %}
+                <h1 class="title heading-2"> {{ module.title }}</h1>
+            {% else %}
+                <h2 class="title heading-2"> {{ module.title }}</h2>
+            {% endif %}
+            <div class="description"> {{module.description}} </div>
+        </div>
+        {% if module.hr %}
+        <hr class="hr">
+        {% endif %}
+    </div>
+</section>

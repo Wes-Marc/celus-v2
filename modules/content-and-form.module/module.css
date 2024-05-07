@@ -1,0 +1,115 @@
+.content-form {
+    align-items: flex-start;
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "content""form";
+    padding-left: 1rem;
+    padding-right: 1rem;
+    position: relative;
+}
+
+.content-form::before {
+    bottom: 0;
+    background: linear-gradient(90deg,#fff,transparent 90%),linear-gradient(90deg,#fff,transparent 60%);
+    content: '';
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 35%;
+}
+
+.content-form__content {
+    display: flex;
+    flex-direction: column;
+    grid-area: content;
+    z-index: 1;
+}
+
+.content-form__title {
+    margin: 0;
+}
+
+.content-form__description {
+    font-size: 1.125rem;
+    line-height: 1.875rem;
+}
+
+.content-form__description p {
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.content-form__extra-description {
+    align-items: center;
+    display: flex;
+    gap: 2.375rem;
+    margin-top: 1.5rem;
+}
+
+.content-form__icon img {
+    object-fit: contain;
+}
+
+.content-form__description--small {
+    font-size: 1rem;
+    line-height: 1.875rem;
+    max-width: 30.125rem;
+}
+
+.content-form__description--small p {
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+}
+
+.content-form__graphism {
+    display: none;
+}
+
+/* #region Scopped Form Styles */
+.content-form__form {
+    z-index: 1;
+}
+
+.content-form__form form {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 1.25rem;
+    grid-area: form;
+    padding: 1rem;
+}
+
+.content-form__form .hs-form-booleancheckbox .hs-form-booleancheckbox-display {
+    align-items: flex-start;
+}
+/* #endregion */
+
+@media screen and (min-width: 768px) {
+    .content-form::before {
+        width: 45%;
+    }
+
+    .content-form__graphism {
+        display: initial;
+        bottom: 0;
+        left: 0;
+        position: absolute;
+        top: 0;
+        width: 35%;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .content-form {
+        grid-template-columns: minmax(auto, 33.125rem) minmax(auto, 33.125rem);
+        grid-template-rows: 1fr;
+        grid-template-areas: "content form";
+        justify-content: center;
+    }
+
+    .content-form::before {
+        width: 60%;
+    }
+}

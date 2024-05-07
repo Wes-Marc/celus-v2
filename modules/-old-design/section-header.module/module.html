@@ -1,0 +1,25 @@
+<div class="section-header uk-margin-auto">
+    <div class="uk-text-center">
+        {% if module.h1 %}
+            <h1 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                {{ module.headline }}
+            </h1>
+        {% else %}
+            <h2 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                {{ module.headline }}
+            </h2>
+        {% endif %}
+        <hr style="border-color:rgba({{ module.divider_color.color |convert_rgb }})">
+        {% if module.enable_text %}
+            {% if module.h1 %}
+                <h2 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                    {{ module.text_field }}
+                </h2>
+            {% else %}
+                <h3 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                    {{ module.text_field }}
+                </h3>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>

@@ -1,0 +1,38 @@
+[
+    {
+        "name": "images",
+        "label": "Images",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "image",
+                "label": "Image",
+                "required": true,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "Optimal size: 364x222",
+                "responsive": true,
+                "resizable": true,
+                "show_loading": true,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "disabled"
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    }
+]

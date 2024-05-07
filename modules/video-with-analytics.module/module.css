@@ -1,0 +1,6 @@
+.video .bg-gradient {
+    min-height: 16px;
+    overflow: hidden;
+    background: transparent linear-gradient(271deg, #08a39f, #004c97) 0 0 no-repeat padding-box;
+    border-radius: 0px 0px 2px 2px;
+}

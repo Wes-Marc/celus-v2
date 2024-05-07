@@ -1,0 +1,48 @@
+[
+    {
+        "name": "image",
+        "label": "Background Image",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "Optimal size: 315x600",
+        "responsive": false,
+        "resizable": false,
+        "show_loading": false,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "richtext",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "<h1>Title</h1>"
+    },
+    {
+        "name": "subtitle",
+        "label": "Subtitle",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "richtext",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Description"
+    }
+]

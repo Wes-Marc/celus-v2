@@ -1,0 +1,41 @@
+<!-- Contrast breadcrumb's text for dark or light backgrounds -->
+{% set light_mode = module.light_mode is truthy ? 'light-mode' : 'dark-mode' %}
+{% set underneath_bar = module.set_under is truthy ? 'position-under' : '' %}
+
+{% set menu_id = module.renamed_from_id || module.menu %}
+{% set node = menu(menu_id,"breadcrumb") %}
+
+{# if node null means it's pretty much the home page, so don't display it #}
+{% if node != null and module.turn_on_off != true %}
+  <ul class="breadcrumbs-menu {{underneath_bar}} content-wrapper">
+
+  {# Add the home page in #}
+  {%  if node.level > 0 %}
+    <li class="breadcrumb-menu-item {{light_mode}} home-crumb">
+      <a href="https://celus.io" class="breadcrumb-label">Home</a>
+      <span class="breadcrumb-menu-divider"></span>
+    </li>
+  {% endif %}
+
+  {# Add the level in between if it's level 2 #}
+
+  {%  if node.level > 1 %}
+    {%  unless node.parentNode.parentNode == null %}
+      <li class="breadcrumb-menu-item {{light_mode}} grandparent-crumb">
+        <a href="{{node.parentNode.parentNode.url}}" class="breadcrumb-label">{{node.parentNode.parentNode.label}}</a>
+        <span class="breadcrumb-menu-divider"></span>
+      </li>
+    {% endunless %}
+    <li class="breadcrumb-menu-item {{light_mode}} parent-crumb">
+      <a href="{{node.parentNode.url}}" class="breadcrumb-label">{{node.parentNode.label}}</a>
+      <span class="breadcrumb-menu-divider"></span>
+    </li>
+  {% endif %}
+
+  {# ADD the CURRENT PAGE #}
+
+    <li class="breadcrumb-menu-item {{light_mode}} current-crumb">
+      <span class="breadcrumb-label">{{node.label}}</span>
+    </li>
+  </ul>
+{% endif %}

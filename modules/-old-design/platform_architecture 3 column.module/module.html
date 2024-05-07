@@ -1,0 +1,63 @@
+<div class="custom-list">
+
+	{% inline_text field="list" value="" %}
+
+    <!--  First Box  -->
+    <div class="box">
+        <div class="heading">
+            {{ module.first_row.heading }}
+        </div>
+        <div class="list">
+            {% for item in module.first_row.lists %}
+                <div class="pointer">
+                    <img width="22" height="22" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg" alt="Checked icon" />
+                    <p>{{ item.list }}</p>
+                </div>
+            {% endfor %}      
+        </div>
+        <div class="celus_logo" style="background:{{ module.first_row.logo_1.bg_color }};">
+            <img loading="lazy" src="{{ module.first_row.logo_1.logo_1.src }}" alt="{{ module.first_row.logo_1.logo_1.alt }}" width="132" height="30" >
+        </div>
+    </div>
+
+    <!--  Second Box  --> 
+    <div class="box arrow-box">
+        <div class="heading half">
+            {{ module.second_row.heading }}
+        </div>
+        <div class="heading half" style="margin-left:0px;">
+            {{ module.second_row.heading_two }}
+        </div>
+        <div class="list">
+        {% for item in module.second_row.lists %}
+            <div class="pointer">
+                <img width="22" height="22" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg" alt="Checked icon" />
+                <p>{{ item.list }}</p>
+            </div>
+        {% endfor %}
+        </div>
+        <div class="celus_logo" style="background:{{ module.second_row.logo_setting.bg_2_color }};">
+            <img loading="lazy" width="132" height="30" src="{{ module.second_row.logo_setting.logo_2.src }}" alt="{{ module.second_row.logo_setting.logo_2.alt }}"  >
+        </div>
+    </div>
+
+    {% inline_text field="third_row.heading" value="" %}
+
+    <!--  Third Box  -->
+    <div class="box arrow-box">
+        <div class="heading">
+            {{ module.third_row.heading }}
+        </div>
+        <div class="list">
+            {% for item in module.third_row.lists %}
+                <div class="pointer">
+                    <img width="22" height="22" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg" alt="Checked icon" />
+                    <p>{{ item.list }}</p>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="celus_logo" style="background:{{ module.third_row.logo_settings.bg_3_color }};">
+            <img width="132" height="30" loading="lazy" src="{{ module.third_row.logo_settings.logo_3.src }}" alt="{{ module.third_row.logo_settings.logo_3.alt }}"  >
+        </div>
+    </div>
+</div>

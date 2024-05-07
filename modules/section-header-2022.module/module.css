@@ -1,0 +1,31 @@
+.section-header {
+    margin: 0 auto;
+}
+
+.section-header.center {
+    text-align: center;
+    width: min(100%, 752px);
+}
+
+.section-header .small-title {
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 16px;
+    letter-spacing: 3.08px;
+    text-transform: uppercase;
+}
+
+.section-header .title {
+    margin: 8px 0 0;
+}
+
+.section-header .description {
+    margin: 16px 0 0;
+}
+
+@media (min-width: 768px) {
+    .section-header .description {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}

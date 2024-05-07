@@ -1,0 +1,106 @@
+.contact-form {
+    padding: 40px 0;
+}
+
+.contact-form .text-wrapper {
+    font-family: 'Roboto', sans-serif;
+    color: #ffffff;
+    text-align: center;
+    padding-bottom: 24px;
+    margin: 0 auto;
+    max-width: 342px;
+}
+
+.contact-form .text-wrapper h1 {
+    font-size: 32px;
+    letter-spacing: 0.01px;
+    margin: 0 0 16px;
+}
+
+.contact-form .text-wrapper p {
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 24px;
+    margin: 0;
+}
+
+.contact-form .form-wrapper {
+    padding: 24px;
+    background: white;
+    box-shadow: 0px 3px 14px #00000052;
+    border-radius: 2px;
+}
+
+.contact-form .form-wrapper .legal-consent-container .hs-form-booleancheckbox-display {
+    align-items: flex-start;
+    display: flex;
+    margin-bottom: 24px;
+    margin-top: -8px;
+}
+
+.contact-form .form-wrapper .legal-consent-container .input input[type="checkbox"] {
+    margin-top: 3px;
+}
+
+.contact-form .form-wrapper form .legal-consent-container .hs-richtext p {
+    margin-bottom: 24px;
+    font-weight: 300;
+    font-size: 12px;
+    line-height: 14px;
+    letter-spacing: 0.03px;
+}
+
+.contact-form .form-wrapper form fieldset.form-columns-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.contact-form .form-wrapper form fieldset.form-columns-2 > div {
+    width: 100%;
+}
+
+@media (min-width: 748px) {
+    .contact-form {
+        padding: 160px 0;
+    }
+
+    .contact-form .central {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .contact-form .form-wrapper {
+        max-width: 606px;
+    }
+
+    .contact-form .text-wrapper {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: left;
+        padding-right: 16px;
+        max-width: 461px;
+    }
+
+    .contact-form .text-wrapper p {
+        font-weight: 300;
+        font-size: 18px;
+        line-height: 24px;
+        letter-spacing: 0.03px;
+    }
+
+    .contact-form .form-wrapper form fieldset.form-columns-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1140px) {
+    .contact-form .text-wrapper h1 {
+        font-size: 48px;
+    }
+
+    .contact-form .text-wrapper p {
+        width: 461px;
+    }
+}

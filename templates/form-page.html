@@ -1,0 +1,22 @@
+<!--
+templateType: page
+isAvailableForNewContent: true
+label: Form Page
+screenshotPath: ../images/template-previews/form-page.png
+-->
+
+{% extends "./layouts/base.html" %} 
+{% block body %}
+<div class="body-container-wrapper">
+	{% dnd_area "dnd_area" class="body-container body-container--home", label="Main section" %} 
+		{% dnd_section padding={ "top": 143, "bottom": 72, "left": 0, "right": 0 }, full_width=true %} 
+			{% dnd_column padding={ "top": 0, "bottom": 0, "left": 0, "right": 0 } %} 
+                {% dnd_row %}
+                    {% dnd_module path="/celus-redesign-2020/themes/celus-theme/modules/custom-form-2022" %}
+                    {% end_dnd_module %}
+                {% end_dnd_row%}
+			{% end_dnd_column %}
+        {% end_dnd_section %}
+    {% end_dnd_area %}
+</div>
+{% endblock body %}

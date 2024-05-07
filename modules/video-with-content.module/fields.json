@@ -1,0 +1,143 @@
+[
+    {
+        "id": "95fc5953-2dab-6d69-ea5f-d8f051671386",
+        "name": "settings",
+        "label": "Settings",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "81dd801e-efbd-1c67-f37e-da72fa6daf05",
+                "name": "padding_top",
+                "label": "Padding Top",
+                "required": false,
+                "locked": false,
+                "display": "slider",
+                "min": 0,
+                "max": 20,
+                "step": 1,
+                "suffix": "rem",
+                "type": "number",
+                "default": 2
+            },
+            {
+                "id": "5836afe8-8817-12b6-253e-44c1df9980c2",
+                "name": "padding_bottom",
+                "label": "Padding Bottom",
+                "required": false,
+                "locked": false,
+                "display": "slider",
+                "min": 0,
+                "max": 20,
+                "step": 1,
+                "suffix": "rem",
+                "type": "number",
+                "default": 2
+            },
+            {
+                "id": "24d01f1e-5b2d-500b-f966-7acb92bd5e46",
+                "name": "reverse",
+                "label": "Reverse",
+                "required": false,
+                "locked": false,
+                "display": "toggle",
+                "type": "boolean",
+                "default": false
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "padding_top": 2,
+            "padding_bottom": 2,
+            "reverse": false
+        }
+    },
+    {
+        "id": "f4b8da9b-6d23-dbf8-74b0-e5663864b262",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<h3>Functional requirements</h3>"
+    },
+    {
+        "id": "b4dcfa8d-7bfe-9948-5b45-e3ee12469803",
+        "name": "text_field",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Describe your electronics design using block diagrams, connections and parameters. With our interface you can create a high-level design that can be understood by anyone working on the project."
+    },
+    {
+        "name": "video",
+        "label": "Video",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": false,
+        "show_loading": true,
+        "type": "videoplayer"
+    },
+    {
+        "name": "rounded_corners",
+        "label": "Rounded corners",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "If checked, the video will have rounded corners",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "id": "285f5b7b-db7a-fd9c-9d89-2b584dbc361e",
+        "name": "small_icon",
+        "label": "small Icon",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Orbit.svg",
+            "alt": "Logo Orbit",
+            "width": 149,
+            "height": 34,
+            "max_width": 149,
+            "max_height": 34,
+            "loading": "lazy"
+        }
+    },
+    {
+        "id": "beed7515-f157-1b3d-f3f0-239db530d554",
+        "name": "line_color",
+        "label": "Line Color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "default": {
+            "color": "#08A39F",
+            "opacity": 100
+        }
+    },
+    {
+        "id": "e634b759-eaa7-b969-267f-088feb7a9361",
+        "name": "text_color",
+        "label": "Text Color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "default": {
+            "color": "#666",
+            "opacity": 100
+        }
+    }
+]

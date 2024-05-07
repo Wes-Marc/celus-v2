@@ -1,0 +1,11 @@
+query ReleaseNotesLatestThree {
+    HUBDB {
+        releasenotes_collection(limit: 3, orderBy: order__asc) {
+            items {
+                question
+                answer
+                order
+            }
+        }
+    }
+}

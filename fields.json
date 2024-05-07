@@ -1,0 +1,810 @@
+[
+    {
+        "label": "Global colors",
+        "name": "global_colors",
+        "type": "group",
+        "children": [
+            {
+                "label": "Primary color",
+                "name": "primary_color",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "brand_settings.primaryColor"
+                    }
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#004c97"
+                }
+            },
+            {
+                "label": "Secondary color",
+                "name": "secondary_color",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "brand_settings.colors[1]"
+                    }
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#fafafa"
+                }
+            },
+            {
+                "label": "Tertiary color",
+                "name": "tertiary_color",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "brand_settings.colors[2]"
+                    }
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#05837b"
+                }
+            }
+        ]
+    },
+    {
+        "label": "Global fonts",
+        "name": "global_fonts",
+        "type": "group",
+        "children": [
+            {
+                "name": "primary_font",
+                "label": "Primary font",
+                "required": true,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                    ["Roboto", "Roboto"],
+                    ["Poppins", "Poppins"],
+                    ["Open_Sans", "Open Sans"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "Roboto"
+            },
+            {
+                "name": "primary_font_color",
+                "label": "Primary font color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "brand_settings.colors[3]"
+                    }
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#ffffff",
+                    "opacity": 100
+                }
+            }
+        ]
+    },
+    {
+        "label": "Typography",
+        "name": "typography",
+        "type": "group",
+        "children": [
+            {
+                "name": "body_font",
+                "label": "Body font",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "display_width": "half_width",
+                "help_text": "",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#ffffff",
+                    "opacity": 100
+                }
+            },
+            {
+                "name": "body_font_size",
+                "label": "Size",
+                "required": false,
+                "locked": false,
+                "display": "text",
+                "display_width": "half_width",
+                "step": 1,
+                "type": "number",
+                "min": 12,
+                "max": 24,
+                "suffix": "px",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": 16
+            },
+            {
+                "name": "heading_one",
+                "label": "Heading 1 (H1)",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "display_width": "half_width",
+                "help_text": "",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#ffffff",
+                    "opacity": 100
+                }
+            },
+            {
+                "name": "heading_one_size",
+                "label": "Size",
+                "required": false,
+                "locked": false,
+                "display": "text",
+                "display_width": "half_width",
+                "step": 1,
+                "type": "number",
+                "min": 12,
+                "max": null,
+                "suffix": "px",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "heading_two",
+                "label": "Heading 2 (H2)",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "display_width": "half_width",
+                "help_text": "",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#ffffff",
+                    "opacity": 100
+                }
+            },
+            {
+                "name": "heading_two_size",
+                "label": "Size",
+                "required": false,
+                "locked": false,
+                "display": "text",
+                "display_width": "half_width",
+                "step": 1,
+                "type": "number",
+                "min": 12,
+                "max": null,
+                "suffix": "px",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "heading_three",
+                "label": "Heading 3 (H3)",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "display_width": "half_width",
+                "help_text": "",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#ffffff",
+                    "opacity": 100
+                }
+            },
+            {
+                "name": "heading_three_size",
+                "label": "Size",
+                "required": false,
+                "locked": false,
+                "display": "text",
+                "display_width": "half_width",
+                "step": 1,
+                "type": "number",
+                "min": 12,
+                "max": null,
+                "suffix": "px",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "heading_four",
+                "label": "Heading 4 (H4)",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "display_width": "half_width",
+                "help_text": "",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#ffffff",
+                    "opacity": 100
+                }
+            },
+            {
+                "name": "heading_four_size",
+                "label": "Size",
+                "required": false,
+                "locked": false,
+                "display": "text",
+                "display_width": "half_width",
+                "step": 1,
+                "type": "number",
+                "min": 12,
+                "max": null,
+                "suffix": "px",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "heading_five",
+                "label": "Heading 5 (H5)",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "display_width": "half_width",
+                "help_text": "",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#ffffff",
+                    "opacity": 100
+                }
+            },
+            {
+                "name": "heading_five_size",
+                "label": "Size",
+                "required": false,
+                "locked": false,
+                "display": "text",
+                "display_width": "half_width",
+                "step": 1,
+                "type": "number",
+                "min": 12,
+                "max": null,
+                "suffix": "px",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "heading_six",
+                "label": "Heading 6 (H6)",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "display_width": "half_width",
+                "help_text": "",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#ffffff",
+                    "opacity": 100
+                }
+            },
+            {
+                "name": "heading_six_size",
+                "label": "Size",
+                "required": false,
+                "locked": false,
+                "display": "text",
+                "display_width": "half_width",
+                "step": 1,
+                "type": "number",
+                "min": 12,
+                "max": null,
+                "suffix": "px",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "label": "Link color",
+                "name": "link_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#0270e0"
+                }
+            },
+            {
+                "label": "Link hover color",
+                "name": "link_hover_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#0270e0"
+                }
+            }
+        ]
+    },
+    {
+        "label": "Buttons",
+        "name": "buttons",
+        "type": "group",
+        "children": [
+            {
+                "name": "btn_font",
+                "label": "Button font",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "load_external_fonts": true,
+                "type": "font",
+                "default": {
+                    "size": 16,
+                    "font": "Open Sans",
+                    "font_set": "GOOGLE",
+                    "size_unit": "px",
+                    "styles": {}
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "color": true,
+                        "underline": true
+                    }
+                }
+            },
+            {
+                "label": "Border radius",
+                "name": "border_radius",
+                "type": "number",
+                "display": "slider",
+                "max": 100,
+                "min": 0,
+                "default": 5
+            },
+            {
+                "name": "btn_padding",
+                "label": "",
+                "required": false,
+                "type": "spacing",
+                "limits": {
+                    "padding": {
+                        "top": { "max": 24, "min": 0, "units": ["px", "pt", "em"] },
+                        "left": { "max": 24, "min": 0, "units": ["px", "pt", "em"] },
+                        "bottom": { "max": 24, "min": 0, "units": ["px", "pt", "em"] },
+                        "right": { "max": 24, "min": 0, "units": ["px", "pt", "em"] }
+                    }
+                },
+                "default": {
+                    "padding": {
+                        "top": { "value": 0, "units": "px" },
+                        "bottom": { "value": 0, "units": "px" },
+                        "left": { "value": 0, "units": "px" },
+                        "right": { "value": 0, "units": "px" }
+                    }
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "margin": true
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "label": "Forms",
+        "name": "forms",
+        "type": "group",
+        "children": [
+            {
+                "label": "Header background color",
+                "name": "header_background_color",
+                "type": "color",
+                "inherited_value": {
+                    "default_value_path": "theme.global_colors.primary_color"
+                },
+                "default": {
+                    "opacity": 100
+                }
+            },
+            {
+                "label": "Header text color",
+                "name": "header_text_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "inherited_value": {
+                    "default_value_path": "theme.global_colors.secondary_color"
+                }
+            },
+            {
+                "label": "Label color",
+                "name": "label_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                }
+            },
+            {
+                "label": "Help text color",
+                "name": "help_text_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                }
+            },
+            {
+                "label": "Field border color",
+                "name": "field_border_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#D1D6DC"
+                }
+            },
+            {
+                "label": "Field focus border color",
+                "name": "field_focus_border_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "inherited_value": {
+                    "default_value_path": "theme.global_colors.primary_color"
+                }
+            },
+            {
+                "name": "submit_btn",
+                "label": "Submit button background",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "default": {
+                    "color": "#ffffff",
+                    "opacity": 100
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "inherited_value": {
+                    "default_value_path": "theme.global_colors.primary_color"
+                }
+            },
+            {
+                "name": "submit_txt",
+                "label": "Submit button text color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "default": {
+                    "color": "#ffffff",
+                    "opacity": 100
+                },
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "label": "Tables",
+        "name": "tables",
+        "type": "group",
+        "children": [
+            {
+                "label": "Header background color",
+                "name": "header_background_color",
+                "type": "color",
+                "inherited_value": {
+                    "default_value_path": "theme.global_colors.primary_color"
+                },
+                "default": {
+                    "opacity": 100
+                }
+            },
+            {
+                "label": "Header text color",
+                "name": "header_text_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "default": {
+                    "color": "#FFFFFF"
+                }
+            },
+            {
+                "label": "Body background color",
+                "name": "body_background_color",
+                "type": "color",
+                "default": {
+                    "color": "#FFFFFF",
+                    "opacity": 100
+                }
+            },
+            {
+                "label": "Body text color",
+                "name": "body_text_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                }
+            },
+            {
+                "label": "Footer background color",
+                "name": "footer_background_color",
+                "type": "color",
+                "default": {
+                    "color": "#FFFFFF",
+                    "opacity": 100
+                }
+            },
+            {
+                "label": "Footer text color",
+                "name": "footer_text_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                }
+            },
+            {
+                "label": "Border color",
+                "name": "border_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "label": "Spacing",
+        "name": "spacing",
+        "type": "group",
+        "children": [
+            {
+                "label": "Vertical spacing",
+                "name": "vertical_spacing",
+                "type": "number",
+                "display": "slider",
+                "max": 500,
+                "min": 0,
+                "default": 72
+            },
+            {
+                "label": "Maximum content width",
+                "name": "max_width",
+                "type": "number",
+                "display": "slider",
+                "max": 2500,
+                "min": 900,
+                "default": 1240
+            }
+        ]
+    },
+    {
+        "label": "Website header",
+        "name": "header",
+        "type": "group",
+        "children": [
+            {
+                "label": "Background color",
+                "name": "background_color",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "brand_settings.primaryColor"
+                    }
+                },
+                "default": {
+                    "color": "#F8FAFC",
+                    "opacity": 100
+                }
+            },
+            {
+                "label": "Menu link color",
+                "name": "menu_link_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.typography.body_font.color"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "label": "Website footer",
+        "name": "footer",
+        "type": "group",
+        "children": [
+            {
+                "label": "Background color",
+                "name": "background_color",
+                "type": "color",
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "brand_settings.primaryColor"
+                    }
+                },
+                "default": {
+                    "color": "#F8FAFC",
+                    "opacity": 100
+                }
+            },
+            {
+                "label": "Text color",
+                "name": "text_color",
+                "type": "color",
+                "visibility": {
+                    "hidden_subfields": {
+                        "opacity": true
+                    }
+                },
+                "inherited_value": {
+                    "property_value_paths": {
+                        "color": "theme.global_fonts.primary_font_color.color"
+                    }
+                },
+                "default": {
+                    "color": "#ffffff",
+                    "opacity": 100
+                }
+            }
+        ]
+    }
+]

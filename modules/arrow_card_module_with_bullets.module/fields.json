@@ -1,0 +1,167 @@
+[
+    {
+        "id": "b0fcd138-7874-a711-a4cf-fe3bc51fe3b2",
+        "name": "first_section",
+        "label": "Arrow First Section",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "1158cd4f-5c63-a3ed-b6bc-46ece4880115",
+                "name": "first_text",
+                "label": "First Text",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "  Requirements <br> specification"
+            },
+            {
+                "id": "8fbbe2e0-35d1-ff40-d013-9ef577ef2657",
+                "name": "second_text",
+                "label": "Second Text",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Requirement  management tools"
+            },
+            {
+                "id": "5dd28231-4d97-985f-3329-64fdcc9d1360",
+                "name": "third_text",
+                "label": "Third Text",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Flow-<br>charts"
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "first_text": "  Requirements <br> specification",
+            "second_text": "Requirement  management tools",
+            "third_text": "Flow-<br>charts"
+        }
+    },
+    {
+        "id": "42ee4fe3-43e1-abe5-85b3-80d2dcdd69a0",
+        "name": "second_section",
+        "label": "Arrow Second Section",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "bd69fb28-a35b-5909-841e-acbd64ff3b37",
+                "name": "card_one",
+                "label": "Card One",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "No tools: Only datasheets as PDFs, application notes and parametric search"
+            },
+            {
+                "id": "ecf73e13-4255-121b-169a-16ccc31e9159",
+                "name": "card_two",
+                "label": "Card Two",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Existing ECAD tools"
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "card_one": "No tools: Only datasheets as PDFs, application notes and parametric search",
+            "card_two": "Existing ECAD tools"
+        }
+    },
+    {
+        "id": "9db11a6f-58cb-3b05-4c33-4f32f3239ac5",
+        "name": "last_text",
+        "label": "Arrow Last Section",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Production"
+    },
+    {
+        "id": "a9ca3787-7a8b-7e37-5ab4-0fdcdf4fa162",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Export from CELUS Platform to Existing ECAD tools"
+    },
+    {
+        "id": "37c4b421-7bb8-542c-f824-d51935e0f9c9",
+        "name": "pointer_list",
+        "label": "Pointer List",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 3,
+            "max": null,
+            "sorting_label_field": null,
+            "default": 3
+        },
+        "visibility": {
+            "controlling_field": null,
+            "controlling_value_regex": null,
+            "operator": "NOT_EMPTY",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "children": [
+            {
+                "id": "0e57d922-848f-d707-5206-03e2555385ab",
+                "name": "pointers",
+                "label": "Point",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Significant boost of capability – bringing higher capability to every step of the electronics engineering process."
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": [
+            {
+                "pointers": "Significant boost of capability – bringing higher capability to every step of the electronics engineering process."
+            },
+            {
+                "pointers": "Significant boost of capability – bringing higher capability to every step of the electronics engineering process."
+            },
+            {
+                "pointers": "Significant boost of capability – bringing higher capability to every step of the electronics engineering process."
+            }
+        ]
+    }
+]

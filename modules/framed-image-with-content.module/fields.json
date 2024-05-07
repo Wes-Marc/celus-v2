@@ -1,0 +1,142 @@
+[
+    {
+        "name": "small_title",
+        "label": "Small title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "All in one place"
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "CELUS Cubos contain all the information you need"
+    },
+    {
+        "id": "title_link",
+        "name": "title_link",
+        "label": "Add clickable link to the title",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "title_url",
+        "label": "Title Url",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "visibility": {
+            "controlling_field": "title_link",
+            "controlling_value_regex": "true",
+            "operator": "EQUAL"
+        },
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+        "type": "url",
+        "default": {
+            "content_id": null,
+            "href": "",
+            "type": "EXTERNAL"
+        }
+    },
+    {
+        "name": "description",
+        "label": "Description",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Cubos are holistic packages of all necessary information about a component - ready to be used in all upcoming projects."
+    },
+    {
+        "name": "cta",
+        "label": "CTA",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "cta",
+        "default": null
+    },
+    {
+        "name": "image",
+        "label": "Image",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "Optimal size: 558x552",
+        "responsive": false,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    },
+    {
+        "name": "background_color",
+        "label": "Background color",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "The chosen color is aplied to half of the background",
+        "help_text": "",
+        "type": "color",
+        "default": {
+            "color": "#F2F4F5",
+            "opacity": 100
+        }
+    },
+    {
+        "name": "background_position",
+        "label": "Background Position",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+            ["top", "Top"],
+            ["bottom", "Bottom"]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "top"
+    },
+    {
+        "name": "hr",
+        "label": "Show Horizontal line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Show horizontal rule at the end of the module",
+        "help_text": "",
+        "default": false
+    }
+]

@@ -1,0 +1,12 @@
+[
+    {
+        "id": "b6776dcd-7daa-9e76-52b0-a4339831b96f",
+        "name": "background_color",
+        "label": "Background color",
+        "required": false,
+        "locked": true,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": false
+    }
+]

@@ -1,0 +1,57 @@
+[
+    {
+        "default": "You are all set!",
+        "label": "Title",
+        "locked": false,
+        "name": "title",
+        "required": true,
+        "type": "text",
+        "validation_regex": ""
+    },
+    {
+        "name": "message",
+        "label": "Message text",
+        "required": true,
+        "locked": false,
+        "type": "richtext",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+    },
+    {
+        "name": "background_image_mobile",
+        "label": "Mobile background image",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://fs.hubspotusercontent00.net/hubfs/7288952/Thank-you-page-background-mobile.png",
+            "alt": "Background image",
+            "loading": "lazy"
+        }
+    },
+    {
+        "name": "background_image_desk",
+        "label": "Desktop background image",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://fs.hubspotusercontent00.net/hubfs/7288952/Thank-you-page-background-desk.png",
+            "alt": "Background image",
+            "loading": "lazy"
+        }
+    }
+]

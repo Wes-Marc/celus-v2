@@ -1,0 +1,195 @@
+{% require_css %}
+    <style>
+        {% scope_css %}
+            .content-title--editor-styles {
+                color: rgba({{ module.styles.title_styles.color.color|convert_rgb }}, {{ module.styles.title_styles.color.opacity / 100 }});
+                font-size: {{ module.styles.title_styles.font_size / 16 ~ "rem" }};
+                font-weight: {{ module.styles.title_styles.font_weight }};
+                text-align: {{ module.styles.title_styles.align.text_align|lower }};
+            }
+
+            .btn-skip--editor-styles {
+                background-color: rgba({{ module.styles.btn_1.background.color|convert_rgb }}, {{ module.styles.btn_1.background.opacity / 100 }});
+                color: rgba({{ module.styles.btn_1.text_color.color|convert_rgb }}, {{ module.styles.btn_1.text_color.opacity / 100 }});
+                {% if module.styles.btn_1.add_border %}
+                    {{ module.styles.btn_1.btn_border.css|replace("border", "outline") }}
+                {% endif %}
+            }
+
+            .btn-skip--ed-hover:hover {
+                {% if module.styles.btn_1.hover.add_background_hover %}
+                    background-color: rgba({{ module.styles.btn_1.hover.add_background_hover_color.color|convert_rgb }}, {{ module.styles.btn_1.hover.add_background_hover_color.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_1.hover.add_txt_hover %}
+                    color: rgba({{ module.styles.btn_1.hover.add_txt_hover_color.color|convert_rgb }}, {{ module.styles.btn_1.hover.add_txt_hover_color.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_1.hover.add_border_hover %}
+                    {{ module.styles.btn_1.hover.add_btn_border_hover.css|replace("border", "outline") }}
+                {% endif %}
+                cursor: pointer;
+            }
+
+            .btn-skip--ed-focus:active {
+                {% if module.styles.btn_1.active.btn_background_click %}
+                    background-color: rgba({{ module.styles.btn_1.active.active_background.color|convert_rgb }}, {{ module.styles.btn_1.active.active_background.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_1.active.btn_txt_click %}
+                    color: rgba({{ module.styles.btn_1.active.active_txt.color|convert_rgb }}, {{ module.styles.btn_1.active.active_txt.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_1.active.btn_border_click %}
+                    {{ module.styles.btn_1.active.active_border.css|replace("border", "outline") }}
+                {% endif %}
+            }
+
+            .btn-prev--editor-styles {
+                background-color: rgba({{ module.styles.btn_2.background.color|convert_rgb }}, {{ module.styles.btn_2.background.opacity / 100 }});
+                color: rgba({{ module.styles.btn_2.text_color.color|convert_rgb }}, {{ module.styles.btn_2.text_color.opacity / 100 }});
+                {% if module.styles.btn_2.add_border %}
+                    {{ module.styles.btn_2.btn_border.css|replace("border", "outline") }}
+                {% endif %}
+            }
+
+            .btn-prev--ed-hover:hover {
+                {% if module.styles.btn_2.hover.add_background_hover %}
+                    background-color: rgba({{ module.styles.btn_2.hover.add_background_hover_color.color|convert_rgb }}, {{ module.styles.btn_2.hover.add_background_hover_color.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_2.hover.add_txt_hover %}
+                    color: rgba({{ module.styles.btn_2.hover.add_txt_hover_color.color|convert_rgb }}, {{ module.styles.btn_2.hover.add_txt_hover_color.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_2.hover.add_border_hover %}
+                    {{ module.styles.btn_2.hover.add_btn_border_hover.css|replace("border", "outline") }}
+                {% endif %}
+                cursor: pointer;
+            }
+
+            .btn-prev--ed-focus:active {
+                {% if module.styles.btn_2.active.btn_background_click %}
+                    background-color: rgba({{ module.styles.btn_2.active.active_background.color|convert_rgb }}, {{ module.styles.btn_2.active.active_background.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_2.active.btn_txt_click %}
+                    color: rgba({{ module.styles.btn_2.active.active_txt.color|convert_rgb }}, {{ module.styles.btn_2.active.active_txt.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_2.active.btn_border_click %}
+                    {{ module.styles.btn_2.active.active_border.css|replace("border", "outline") }}
+                {% endif %}
+            }
+
+            .btn-next--editor-styles {
+                background-color: rgba({{ module.styles.btn_3.background.color|convert_rgb }}, {{ module.styles.btn_3.background.opacity / 100 }});
+                color: rgba({{ module.styles.btn_3.text_color.color|convert_rgb }}, {{ module.styles.btn_3.text_color.opacity / 100 }});
+                {% if module.styles.btn_3.add_border %}
+                    {{ module.styles.btn_3.btn_border.css|replace("border", "outline") }}
+                {% endif %}
+            }
+
+            .btn-next--ed-hover:hover {
+                {% if module.styles.btn_3.hover.add_background_hover %}
+                    background-color: rgba({{ module.styles.btn_3.hover.add_background_hover_color.color|convert_rgb }}, {{ module.styles.btn_3.hover.add_background_hover_color.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_3.hover.add_txt_hover %}
+                    color: rgba({{ module.styles.btn_3.hover.add_txt_hover_color.color|convert_rgb }}, {{ module.styles.btn_3.hover.add_txt_hover_color.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_3.hover.add_border_hover %}
+                    {{ module.styles.btn_3.hover.add_btn_border_hover.css|replace("border", "outline") }}
+                {% endif %}
+                cursor: pointer;
+            }
+
+            .btn-next--ed-focus:active {
+                {% if module.styles.btn_3.active.btn_background_click %}
+                    background-color: rgba({{ module.styles.btn_3.active.active_background.color|convert_rgb }}, {{ module.styles.btn_3.active.active_background.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_3.active.btn_txt_click %}
+                    color: rgba({{ module.styles.btn_3.active.active_txt.color|convert_rgb }}, {{ module.styles.btn_3.active.active_txt.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_3.active.btn_border_click %}
+                    {{ module.styles.btn_3.active.active_border.css|replace("border", "outline") }}
+                {% endif %}
+            }
+
+            .btn-get-started--editor-styles {
+                background-color: rgba({{ module.styles.btn_4.background.color|convert_rgb }}, {{ module.styles.btn_4.background.opacity / 100 }});
+                color: rgba({{ module.styles.btn_4.text_color.color|convert_rgb }}, {{ module.styles.btn_4.text_color.opacity / 100 }});
+                {% if module.styles.btn_4.add_border %}
+                    {{ module.styles.btn_4.btn_border.css|replace("border", "outline") }}
+                {% endif %}
+            }
+
+            .btn-get-started--ed-hover:hover {
+                {% if module.styles.btn_4.hover.add_background_hover %}
+                    background-color: rgba({{ module.styles.btn_4.hover.add_background_hover_color.color|convert_rgb }}, {{ module.styles.btn_4.hover.add_background_hover_color.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_4.hover.add_txt_hover %}
+                    color: rgba({{ module.styles.btn_4.hover.add_txt_hover_color.color|convert_rgb }}, {{ module.styles.btn_4.hover.add_txt_hover_color.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_4.hover.add_border_hover %}
+                    {{ module.styles.btn_4.hover.add_btn_border_hover.css|replace("border", "outline") }}
+                {% endif %}
+                cursor: pointer;
+            }
+
+            .btn-get-started--ed-focus:active {
+                {% if module.styles.btn_4.active.btn_background_click %}
+                    background-color: rgba({{ module.styles.btn_4.active.active_background.color|convert_rgb }}, {{ module.styles.btn_4.active.active_background.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_4.active.btn_txt_click %}
+                    color: rgba({{ module.styles.btn_4.active.active_txt.color|convert_rgb }}, {{ module.styles.btn_4.active.active_txt.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.btn_4.active.btn_border_click %}
+                    {{ module.styles.btn_4.active.active_border.css|replace("border", "outline") }}
+                {% endif %}
+            }
+
+            .centered {
+                background-image: url('{{resize_image_url(module.dg_background.background_img.src, 1920, 1080)}}');
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+
+            .centered::after {
+                content: '';
+                height: 100%;
+                position: absolute;
+                width: 100%;
+                {% if module.dg_background.add_bg_blur %}
+                    backdrop-filter: blur({{ module.dg_background.blur_amount }}px);
+                {% endif %}
+            }
+        {% end_scope_css %}
+    </style>
+{% end_require_css %}
+
+<dialog open class="centered">
+    <section class="guide">
+        <ul class="guide__carousel">
+            {% for slide in module.slides %}
+                <li id="slide-{{loop.index}}" class="guide__carousel-item" data-navRef="nav-{{loop.index}}">
+                    <div class="guide__media">
+                        <img class="guide__media-image" src="{{ slide.media_group.image.src }}" alt="{{ slide.media_group.image.alt }}" width="560" height="330">
+                    </div>
+                    <div class="guide__content">
+                        <h2 class="guide__content-title content-title--editor-styles">{{ slide.content_group.title }}</h2>
+                        <div class="guide__content-description">{{ slide.content_group.description }}</div>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+        <div class="nav-icons">
+            {% for slide in module.slides %}
+                {% if loop.first %}
+                    <span id="nav-{{loop.index}}" class="nav-icons__icon" style="background-color: #004C97;" data-slideRef="slide-{{loop.index}}"></span>
+                {% else %}
+                    <span id="nav-{{loop.index}}" class="nav-icons__icon" data-slideRef="slide-{{loop.index}}"></span>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="guide__control">
+            <button class="btn-skip btn-skip--editor-styles btn-skip--ed-hover btn-skip--ed-focus">{{ module.buttons_group.button_1.text }}</button>
+            <span class="guide__control-container">
+                <button class="btn-prev btn-prev--editor-styles btn-prev--ed-hover btn-prev--ed-focus btn--hide">{{ module.buttons_group.button_2.text }}</button>
+                <button class="btn-next btn-next--editor-styles btn-next--ed-hover btn-next--ed-focus">{{ module.buttons_group.button_3.text }}</button>
+                <button class="btn-get-started btn-get-started--editor-styles btn-get-started--ed-hover btn-get-started--ed-focus btn--hide">{{ module.buttons_group.button_4.text }}</button>
+            </span>
+        </div>
+    </section>
+</dialog>

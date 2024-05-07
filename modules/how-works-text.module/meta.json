@@ -1,0 +1,7 @@
+{
+  "label": "[2022] How Works Text",
+  "global" : false,
+  "host_template_types" : [ "PAGE", "BLOG_POST" ],
+  "module_id" : 80373117460,
+  "is_available_for_new_content" : true
+}

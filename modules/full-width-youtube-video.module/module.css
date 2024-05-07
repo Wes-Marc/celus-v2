@@ -1,0 +1,179 @@
+.full-width-yt-video {
+    width: 100%;
+    aspect-ratio: 0.64;
+    position: relative;
+}
+
+.full-width-yt-video .background {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    z-index: -2;
+}
+
+.full-width-yt-video .background .image,
+.full-width-yt-video .background .overlay {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.full-width-yt-video .background .overlay {
+    background-color: #004c97;
+    opacity: 0.7;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+}
+
+.full-width-yt-video .content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: #fff;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 32px;
+    align-items: center;
+    justify-content: center;
+}
+
+.full-width-yt-video .content .title {
+    margin: 0;
+}
+
+.full-width-yt-video .content .description {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 300;
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+.full-width-yt-video .content .video-play-button {
+    background-color: transparent;
+    border: 0;
+    height: 96px;
+    width: 96px;
+    padding: 0;
+    margin-top: 24px;
+    cursor: pointer;
+}
+
+.full-width-yt-video .content .video-play-button svg * {
+    stroke: #fff;
+    fill: #ffffff00;
+    transition: fill 200ms ease, stroke 200ms ease;
+}
+
+.full-width-yt-video .content .video-play-button:hover svg .circle {
+    fill: #fff;
+}
+
+.full-width-yt-video .content .video-play-button:hover svg .triangle {
+    stroke: #004c97;
+}
+
+@media (min-width: 768px) {
+    .full-width-yt-video {
+        aspect-ratio: 2.5;
+    }
+}
+
+@media (min-width: 1200px) {
+    .full-width-yt-video {
+        height: 536px;
+    }
+
+    .full-width-yt-video .content {
+        width: 752px;
+        margin: 0 auto;
+    }
+
+    .full-width-yt-video .content .description {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    padding-top: 15px;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transform: translateY(-100vh);
+    opacity: 0;
+    transition: transform 300ms ease-in, opacity 300ms ease 100ms;
+    align-items: center;
+}
+
+.modal.open {
+    transform: translate(0);
+    opacity: 1;
+    z-index: 1000;
+}
+
+.modal.black {
+    background-color: #000;
+}
+
+.modal.white {
+    background-color: #fff;
+}
+
+.modal.black-transparent {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.modal.white-transparent {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.modal .close-modal {
+    background-color: transparent;
+    border: 0;
+    width: 40px;
+    padding: 13px;
+    cursor: pointer;
+    align-self: flex-end;
+}
+
+.modal .close-modal svg {
+    width: 100%;
+    height: 100%;
+}
+
+.modal.white-transparent .close-modal svg *,
+.modal.white .close-modal svg * {
+    stroke: #000;
+}
+
+.modal .player {
+    width: 100%;
+    max-height: 90vh;
+    aspect-ratio: 16/9;
+    height: 100%;
+}
+
+@media (min-width: 1200px) {
+    .modal .player {
+        max-width: 90vw;
+    }
+}

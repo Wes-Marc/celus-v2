@@ -1,0 +1,18 @@
+.discover_card .celus-icon {
+    width: auto;
+    height: auto;
+}
+
+@media (min-width: 768px) {
+    .discover-cards {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5%;
+    }
+
+    .discover-cards .discover_card {
+        flex-basis: 30%;
+        flex-grow: 1;
+    }
+}

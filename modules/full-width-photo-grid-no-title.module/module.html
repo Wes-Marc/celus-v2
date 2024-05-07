@@ -1,0 +1,12 @@
+<div class="full-width-photo-grid">
+    <div class="photo-grid">
+        {% for photo in module.photos %}
+            <div class="image-wrapper">
+                <img class="image" src="{{ photo.photo.src }}" alt="{{ photo.photo.alt }}" {{ photo.photo.loading != 'disabled' ? 'loading="{{ photo.photo.loading }}"' : '' }} width="640" height="400">
+                {% if !loop.first %}
+                    <div class="shadow"></div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>

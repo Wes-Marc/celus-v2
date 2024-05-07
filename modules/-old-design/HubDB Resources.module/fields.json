@@ -1,0 +1,40 @@
+[
+    {
+        "name": "select_language",
+        "label": "Select CTA Language",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "choices": [
+            ["english", "English"],
+            ["german", "German"]
+        ],
+        "type": "choice",
+        "default": "english"
+    },
+    {
+        "name": "resources_type",
+        "label": "Resource type",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "choices": [
+            ["White Paper", "White Paper"],
+            ["Use Case", "Use Case"],
+            ["Case Study", "Case Study"],
+            ["Webinar", "Webinar"]
+        ],
+        "type": "choice",
+        "default": "White Paper"
+    },
+    {
+        "name": "resources_table",
+        "label": "Resources HubDB table",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "hubdbtable",
+        "placeholder": ""
+    }
+]

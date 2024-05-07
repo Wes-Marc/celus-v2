@@ -1,0 +1,161 @@
+[
+    {
+        "id": "933b1523-6cc2-7f40-8452-276d533f9c1e",
+        "name": "select_language",
+        "label": "Select CTA Language",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "choices": [
+            ["english", "English"],
+            ["german", "German"]
+        ],
+        "type": "choice",
+        "default": "english"
+    },
+    {
+        "id": "f329919f-2e09-e73e-90be-07bd8a519022",
+        "name": "resources",
+        "label": "Resources",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": null,
+            "max": null,
+            "sorting_label_field": null,
+            "default": 3
+        },
+        "children": [
+            {
+                "id": "5f0d88af-b8f3-2628-6931-7de03036c18a",
+                "name": "image_field",
+                "label": "Image",
+                "required": false,
+                "locked": false,
+                "responsive": true,
+                "resizable": false,
+                "show_loading": true,
+                "type": "image",
+                "default": {
+                    "src": "https://f.hubspotusercontent30.net/hubfs/8479636/ef42d3aafa1ee1de1e3c2d282365f371.png",
+                    "alt": "ef42d3aafa1ee1de1e3c2d282365f371",
+                    "width": 970,
+                    "height": 528,
+                    "max_width": 970,
+                    "max_height": 528,
+                    "loading": "lazy"
+                }
+            },
+            {
+                "id": "da09bab0-d9f0-4f89-6833-d33ebdd6b411",
+                "name": "title",
+                "label": "Title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "5 strategies to transform the electronics engineering industry"
+            },
+            {
+                "id": "53a96d4f-44fb-132e-2ed4-315581272a79",
+                "name": "url_field",
+                "label": "URL",
+                "required": false,
+                "locked": false,
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "url",
+                "default": {
+                    "type": "EXTERNAL",
+                    "href": "https://www.celus.io/",
+                    "content_id": null
+                }
+            },
+            {
+                "id": "73c790e3-aff7-a481-e994-665cff4b2aa3",
+                "name": "text_field",
+                "label": "Text",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "The electronics engineering industry is dealing with a lot of uncertainty and room for improvement. Find out how you can bring your business up to speed"
+            },
+            {
+                "id": "ab801c97-06b4-a732-5490-1afaba520104",
+                "name": "featured",
+                "label": "Featured",
+                "required": false,
+                "locked": false,
+                "display": "checkbox",
+                "type": "boolean",
+                "default": false
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": [
+            {
+                "image_field": {
+                    "src": "https://f.hubspotusercontent30.net/hubfs/8479636/ef42d3aafa1ee1de1e3c2d282365f371.png",
+                    "alt": "ef42d3aafa1ee1de1e3c2d282365f371",
+                    "width": 970,
+                    "height": 528,
+                    "max_width": 970,
+                    "max_height": 528,
+                    "loading": "lazy"
+                },
+                "title": "5 strategies to transform the electronics engineering industry",
+                "url_field": {
+                    "type": "EXTERNAL",
+                    "href": "https://www.celus.io/",
+                    "content_id": null
+                },
+                "text_field": "The electronics engineering industry is dealing with a lot of uncertainty and room for improvement. Find out how you can bring your business up to speed",
+                "featured": false
+            },
+            {
+                "image_field": {
+                    "src": "https://f.hubspotusercontent30.net/hubfs/8479636/ef42d3aafa1ee1de1e3c2d282365f371.png",
+                    "alt": "ef42d3aafa1ee1de1e3c2d282365f371",
+                    "width": 970,
+                    "height": 528,
+                    "max_width": 970,
+                    "max_height": 528,
+                    "loading": "lazy"
+                },
+                "title": "5 strategies to transform the electronics engineering industry",
+                "url_field": {
+                    "type": "EXTERNAL",
+                    "href": "https://www.celus.io/",
+                    "content_id": null
+                },
+                "text_field": "The electronics engineering industry is dealing with a lot of uncertainty and room for improvement. Find out how you can bring your business up to speed",
+                "featured": false
+            },
+            {
+                "image_field": {
+                    "src": "https://f.hubspotusercontent30.net/hubfs/8479636/ef42d3aafa1ee1de1e3c2d282365f371.png",
+                    "alt": "ef42d3aafa1ee1de1e3c2d282365f371",
+                    "width": 970,
+                    "height": 528,
+                    "max_width": 970,
+                    "max_height": 528,
+                    "loading": "lazy"
+                },
+                "title": "5 strategies to transform the electronics engineering industry",
+                "url_field": {
+                    "type": "EXTERNAL",
+                    "href": "https://www.celus.io/",
+                    "content_id": null
+                },
+                "text_field": "The electronics engineering industry is dealing with a lot of uncertainty and room for improvement. Find out how you can bring your business up to speed",
+                "featured": false
+            }
+        ]
+    }
+]

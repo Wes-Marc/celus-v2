@@ -1,0 +1,87 @@
+<section class="section-wrapper">
+    <div class="hero content-wrapper">
+        <div class="graphism">
+            {% include '../../images/icons/home-hero-dots-graphism.html' %}
+        </div>
+        <div class="main">
+            <div class="slider" uk-slider="autoplay: true" autoplay-interval="6000" pause-on-hover="true" center='true'>
+                <div class="uk-slider-items">
+                    {% for slide in module.slides%}
+                        <div class="slider-item">
+                            <div class="content">
+                                {% if loop.first %}
+                                    <h1 class="title">{{ slide.title }}</h1>
+                                {% else %}
+                                    <h2 class="title heading-1">{{ slide.title }}</h2>
+                                {% endif %}
+                                <p class="description light">{{ slide.description }}</p>
+                                <div class="ctas">
+                                    {% for group in slide.ctas %}
+                                        <div class="cta">
+                                            {% cta guid="{{ group.cta }}" %}
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="image">
+                                <img
+                                    src="{{ slide.image.src }}"
+                                    alt="{{ slide.image.alt }}"
+                                    title="{{ slide.image.title }}"
+                                    width="558px"
+                                    height="558px"
+                                    {{ slide.image.loading != 'disabled' ? 'loading="{{ slide.image.loading }}"' : '' }}
+                                />
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div uk-slider-item="previous" aria-label="Previous slide" class="slider-arrow prev">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="#08A39F" stroke-linecap="round" stroke-linejoin="round" d="M20.303 12h-16M11.303 18l-7-6 7-6"/></svg>
+                </div>
+                <div uk-slider-item="next" aria-label="Next slide" class="slider-arrow next">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="#08A39F" stroke-linecap="round" stroke-linejoin="round" d="M3.697 12h16M12.697 6l7 6-7 6"/></svg>
+                </div>
+                <ul class="uk-slider-nav uk-dotnav navigation"></ul>
+            </div>
+        </div>
+    </div>
+
+    {% if module.partners|length > 0 %}
+        <hr class="hr">
+        <div class="partners content-wrapper">
+            <div class="carousel-wrapper" uk-slider="easing: linear;">
+                <ul class="uk-slider-items">
+                    {% for partner in module.partners %}
+                    <li class="logo">
+                        {% if partner.logo_type == "image" %}
+                            <img src="{{ partner.img_logo.src }}" alt="{{ partner.img_logo.alt }}" height="32" width="114" {{ spartner.img_logo.loading != 'disabled' ? 'loading="{{ partner.img_logo.loading }}"' : '' }}>
+                        {% else %}
+                            <div class="vector">
+                                {{ partner.logo }}
+                            </div>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                <div class="uk-position-center-left-out partner-navigation previous" uk-slider-item="previous" aria-label="Previous slide"></div>
+                <div class="uk-position-center-right-out partner-navigation next" uk-slider-item="next" aria-label="Next slide"></div>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="bg-gradient">
+        <div class="content-wrapper">
+            {% if module.events.show %}
+                <div class="events">
+                    <p class="text">
+                        {{ module.events.text }}
+                    </p>
+                    <div class="cta">
+                        {% cta guid="{{ module.events.cta }}" %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

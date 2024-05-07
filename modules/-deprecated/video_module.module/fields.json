@@ -1,0 +1,33 @@
+[
+    {
+        "picker": "file",
+        "id": "500123ff-cea1-e3e8-fcc5-2bc8f080e719",
+        "name": "file_field",
+        "label": "File",
+        "required": false,
+        "locked": false,
+        "type": "file",
+        "default": "https://f.hubspotusercontent30.net/hubfs/8479636/videoplayback.mp4"
+    },
+    {
+        "id": "1fe63e98-fd77-ac4c-97a4-b0fa138a968a",
+        "name": "preview_image",
+        "label": "Preview image",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Video.png",
+            "alt": "Video",
+            "width": 1396,
+            "height": 785,
+            "max_width": 1396,
+            "max_height": 785,
+            "loading": "lazy"
+        }
+    }
+]

@@ -1,0 +1,8 @@
+{
+    "global": true,
+    "smart_type": "NOT_SMART",
+    "host_template_types": ["PAGE"],
+    "module_id": 36749900579,
+    "is_available_for_new_content": false,
+    "label": "[OLD DESIGN] [GLOBAL] Header - Landing Page"
+}

@@ -1,0 +1,195 @@
+.newsletter-form-section {
+    padding: 40px 0;
+    background: linear-gradient(270deg, #08a39f, #004c97);
+}
+
+.newsletter-form-section .content-wrapper {
+    max-width: 558px;
+}
+
+.newsletter-form-section .title,
+.newsletter-form-section .subtitle {
+    text-align: center;
+    font-weight: 300;
+}
+
+.newsletter-form-section .subtitle {
+    margin: 16px 0 24px;
+    font-size: 18px;
+}
+
+/* Email field */
+.newsletter-form-section .form .hs-email {
+    margin-bottom: 24px;
+}
+
+.newsletter-form-section .form .hs-email .hs-input {
+    font-size: 14px;
+    line-height: 22px;
+    border: none;
+    color: var(--text-main-color);
+    border: 2px solid transparent;
+    outline: #004c97;
+    transition: box-shadow 0.1s ease-in-out, border-color 0.1s ease-in-out;
+}
+
+.newsletter-form-section .form .hs-email .hs-input:focus,
+.newsletter-form-section .form .hs-email .hs-input:focus-within,
+.newsletter-form-section .form .hs-email .hs-input:focus-visible {
+    box-shadow: 0px 0px 4px #004c97;
+    border-color: #004c97;
+    outline: 0;
+}
+
+.newsletter-form-section .form .hs-email .hs-input.error {
+    border-color: #E06666;
+}
+
+.newsletter-form-section .form .hs-email .hs-input.error:focus {
+    box-shadow: 0px 0px 4px #E06666;
+}
+
+.newsletter-form-section .form .hs-error-msgs {
+    margin: 0;
+}
+
+.newsletter-form-section .form .hs-error-msgs li {
+    padding-left: 2px;
+}
+
+.newsletter-form-section .form .hs-error-msgs .hs-error-msg,
+.newsletter-form-section .form .no-list.hs-error-msgs.inputs-list .hs-main-font-element {
+    color: #E06666;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    flex-direction: row;
+    display: flex;
+}
+
+.newsletter-form-section .form .hs-error-msgs .hs-error-msg::before,
+.newsletter-form-section .form .no-list.hs-error-msgs.inputs-list .hs-main-font-element::before {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg data-name='Error Icon'%3E%3Cpath fill='none' d='M0 0h24v24H0z' data-name='Rectangle 4275'/%3E%3Cpath fill='%23e06666' d='M12 5a7 7 0 1 0 7 7 7 7 0 0 0-7-7Zm2.6 9.7h-1L12 12.8l-1.6 1.9h-1a.1.1 0 0 1-.1-.2l2-2.5-2-2.4a.1.1 0 0 1 .1-.2h1l1.6 1.9 1.6-1.9h1a.1.1 0 0 1 .1.1.1.1 0 0 1 0 .1l-2 2.4 2 2.5a.1.1 0 0 1-.1.2Z' data-name='Error icon'/%3E%3C/g%3E%3C/svg%3E");
+    min-width: 22px;
+    min-height: 22px;
+    width: 22px;
+    height: 22px;
+    margin-right: 5px;
+}
+
+/* GDPR checkbox*/
+.newsletter-form-section .form .legal-consent-container .inputs-list,
+.newsletter-form-section .form .legal-consent-container .hs-form-booleancheckbox,
+.newsletter-form-section .form .legal-consent-container .hs-form-booleancheckbox-display,
+.newsletter-form-section .form .legal-consent-container .hs-form-booleancheckbox-display > span,
+.newsletter-form-section .form .legal-consent-container .hs-form-booleancheckbox-display > span > p {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.newsletter-form-section .form .legal-consent-container .inputs-list {
+    max-width: unset;
+}
+
+.newsletter-form-section .form .legal-consent-container .hs-fieldtype-booleancheckbox {
+    margin-bottom: 16px;
+}
+
+.newsletter-form-section .form .legal-consent-container .hs-form-booleancheckbox-display {
+    display: flex;
+    align-items: flex-start;
+}
+
+.newsletter-form-section .form .legal-consent-container .input input[type="checkbox"] {
+    margin: 3px 12px 0 0;
+    padding: 8px;
+    border: none;
+}
+
+.newsletter-form-section .form .legal-consent-container .input input[type="checkbox"]:focus-visible {
+    outline: rgba(82, 168, 236, 0.8) auto 1px;
+}
+
+.newsletter-form-section .form .legal-consent-container .input input[type="checkbox"]:checked {
+    background-color: #08a39f !important;
+}
+
+.newsletter-form-section .form .legal-consent-container .input input[type="checkbox"]:checked:after {
+    border: 0;
+    border-bottom: 1px solid #fff;
+    border-left: 1px solid #fff;
+    width: 12px;
+    height: 6px;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    border-radius: 0;
+    top: 45%;
+}
+
+.newsletter-form-section .form .legal-consent-container .hs-form-booleancheckbox-display > span {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.newsletter-form-section .form .legal-consent-container .hs-form-booleancheckbox-display > span,
+.newsletter-form-section .form .legal-consent-container .hs-form-booleancheckbox-display > span > p {
+    line-height: 22px;
+    font-weight: 400;
+    color: var(--text-white-color);
+}
+
+.newsletter-form-section .form .legal-consent-container .hs-form-booleancheckbox-display > span .hs-form-required {
+    color: #E06666;
+    margin-right: 5px;
+}
+
+/* Text */
+.newsletter-form-section .form .legal-consent-container .hs-richtext {
+    margin-bottom: 0;
+}
+
+.newsletter-form-section .form a {
+    color: var(--text-white-color) !important;
+}
+
+.newsletter-form-section .form .legal-consent-container .hs-richtext p {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--text-white-color);
+    margin-bottom: 16px;
+}
+
+.newsletter-form-section .form .legal-consent-container .hs-richtext:last-of-type p {
+    margin-bottom: 24px;
+}
+
+/* Submit button*/
+.newsletter-form-section .form .hs-submit .actions .hs-button {
+    background-color: transparent !important;
+    border: 1px solid #fff !important;
+    color: #fff;
+    font-size: 16px;
+    line-height: 24px;
+    padding: 10px 0;
+}
+
+.newsletter-form-section .form .hs-submit .actions .hs-button:hover,
+.newsletter-form-section .form .hs-submit .actions .hs-button:focus {
+    background-color: #fff !important;
+    color: #3370ac !important;
+    box-shadow: 0px 0px 4px 1px #ffffff;
+}
+
+.newsletter-form-section .form .submitted-message {
+    text-align: center;
+    color: #fff;
+}
+
+@media (min-width: 1200px) {
+    .newsletter-form-section {
+        padding: 72px 0;
+    }
+
+    .newsletter-form-section .subtitle {
+        margin-bottom: 40px;
+    }
+}

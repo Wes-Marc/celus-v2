@@ -1,0 +1,80 @@
+[
+    {
+        "name": "socialmedia",
+        "label": "Social Media",
+        "required": true,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": 1
+        },
+        "children": [
+            {
+                "name": "link",
+                "label": "Link field",
+                "required": false,
+                "locked": false,
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "link",
+                "inline_help_text": "",
+                "help_text": "Link for social media",
+                "default": {
+                    "url": {
+                        "content_id": null,
+                        "type": "EXTERNAL",
+                        "href": ""
+                    },
+                    "open_in_new_tab": true,
+                    "no_follow": false
+                }
+            },
+            {
+                "name": "image",
+                "label": "Image field",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "Optimal size: 64x64",
+                "responsive": true,
+                "resizable": true,
+                "show_loading": false,
+                "type": "image",
+                "default": {
+                    "size_type": "exact",
+                    "width": 32,
+                    "height": 32,
+                    "src": "https://7288952.fs1.hubspotusercontent-na1.net/hubfs/7288952/Icon%20IN@2x.png",
+                    "alt": null,
+                    "loading": "lazy"
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+            {
+                "name": "image",
+                "label": "Image field",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "Optimal size: 64x64",
+                "responsive": true,
+                "resizable": true,
+                "show_loading": false,
+                "type": "image",
+                "default": {
+                    "size_type": "exact",
+                    "width": 32,
+                    "height": 32,
+                    "src": "https://7288952.fs1.hubspotusercontent-na1.net/hubfs/7288952/Icon%20IN@2x.png",
+                    "alt": null,
+                    "loading": "lazy"
+                }
+            }
+        ]
+    }
+]

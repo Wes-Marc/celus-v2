@@ -1,0 +1,64 @@
+[
+    {
+        "id": "f4b8da9b-6d23-dbf8-74b0-e5663864b262",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<h3>Functional requirements</h3>"
+    },
+    {
+        "id": "b4dcfa8d-7bfe-9948-5b45-e3ee12469803",
+        "name": "text_field",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Describe your electronics design using block diagrams, connections and parameters. With our interface you can create a high-level design that can be understood by anyone working on the project."
+    },
+    {
+        "id": "b76da032-c9d6-262f-d064-30266d261d1d",
+        "name": "image_field",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Functional%20requirements.png",
+            "alt": "Functional requirements",
+            "width": 686,
+            "height": 380,
+            "max_width": 686,
+            "max_height": 380,
+            "loading": "lazy"
+        }
+    },
+    {
+        "id": "24d01f1e-5b2d-500b-f966-7acb92bd5e46",
+        "name": "reverse",
+        "label": "Reverse",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": false
+    },
+    {
+        "id": "3a51a7e0-1e60-88c7-a71d-cc7d7a2aa6f9",
+        "name": "space_top",
+        "label": "Space top",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": true
+    }
+]

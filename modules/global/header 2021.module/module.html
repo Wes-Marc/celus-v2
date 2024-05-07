@@ -1,0 +1,200 @@
+{% set requestPath = request.path %}
+{% set currentLanguage = group.language %}
+{% if requestPath is string_containing '/blog/tag' %}
+    {% set requestTag = request.path | split('/tag/') | last | split('/') | first %}
+    {% if currentLanguage == 'de' %}
+        {% set translatedTags = {
+            'tech-artikel': 'tech-articles',
+            'produkt': 'product',
+            'neuigkeiten': 'news',
+            'team': 'team',
+            'events': 'events'
+        } %}
+    {% else %}
+        {% set translatedTags = {
+            'tech-articles': 'tech-artikel',
+            'product': 'produkt',
+            'news': 'neuigkeiten',
+            'team': 'team',
+            'events': 'events'
+        } %}
+    {% endif %}
+
+    {% if requestTag in translatedTags %}
+        {% set languageRedirectTag = translatedTags[requestTag] %}
+    {% else %}
+        {% set languageRedirectTag = false %}
+    {% endif %}
+
+    {% if currentLanguage == 'de' %}
+        {% set enTagSlug = languageRedirectTag %}
+        {% set deTagSlug = requestTag %}
+    {% else %}
+        {% set enTagSlug = requestTag %}
+        {% set deTagSlug = languageRedirectTag %}
+    {% endif %}
+
+{% elif requestPath is string_containing '/blog/author' %}
+    {% set authorURL = request.path | split('/author/') | last %}
+
+    {% if currentLanguage == 'de' %}
+        {% set enAuthorSlug = requestPath | split("/page/") | first | replace('/de/','/en/',1) %}
+        {% set deAuthorSlug = requestPath %}
+    {% else %}
+        {% set enAuthorSlug = requestPath %}
+        {% set deAuthorSlug = requestPath | split("/page/") | first | replace('/en/','/de/',1) %}
+    {% endif %}
+
+{% endif %}
+
+{% macro language_switcher() %}
+    <div class="language-switcher">
+        <div class="option {% if content.language.languageTag == 'en' || language  == 'en' %} active {% endif %}">
+            {% if request.path == '/blog' ||  request.path == '/de/blog' ||  request.path == '/en/blog' || request.path is string_containing '/de/blog/page' || request.path is string_containing '/en/blog/page' %}
+                <a data-language="en" href="https://{{request.domain}}/en/blog?hsLang=en">EN</a>
+            {% elif pathTag == 'tag' %}
+                {% if enTagSlug %}
+                    <a data-language="en" href="https://{{request.domain}}/en/blog/tag/{{ enTagSlug }}">EN</a>
+                {% else %}
+                    <a data-language="en" href="https://{{request.domain}}/en/blog/">EN</a>
+                {% endif %}
+            {% elif pathTag == 'author' %}
+                {% if enAuthorSlug %}
+                    <a data-language="en" href="https://{{request.domain}}{{ enAuthorSlug }}">EN</a>
+                {% else %}
+                    <a data-language="en" href="https://{{request.domain}}/en/blog/">EN</a>
+                {% endif %}
+            {% else %}
+                <a data-language="en" href="https://{{request.domain}}/{{ content.translated_content['en'].slug || content.slug }}?hsLang=en">EN</a>
+            {% endif %}
+        </div>
+        <div class="language-divider"></div>
+        <div class="option {% if content.language.languageTag == 'de' || language  == 'de' %} active {% endif %}">
+            {% if request.path == '/blog' || request.path == '/en/blog' || request.path is string_containing '/en/blog/page' || request.path == '/de/blog' || request.path is string_containing '/de/blog/page' %}
+                <a data-language="de" href="https://{{request.domain}}/de/blog?hsLang=de">DE</a>
+            {% elif pathTag == 'tag' %}
+                {% if deTagSlug %}
+                    <a data-language="de" href="https://{{request.domain}}/de/blog/tag/{{ deTagSlug }}">DE</a>
+                {% else %}
+                    <a data-language="de" href="https://{{request.domain}}/de/blog/">DE</a>
+                {% endif %}
+            {% elif pathTag == 'author' %}
+                {% if deAuthorSlug %}
+                    <a data-language="de" href="https://{{request.domain}}{{ deAuthorSlug }}">DE</a>
+                {% else %}
+                    <a data-language="de" href="https://{{request.domain}}/en/blog/">DE</a>
+                {% endif %}
+            {% else %}
+                <span
+                    {% if content.slug is not string_containing "de/" %}
+                        {% if content.translated_content['de'].currentState.draft or content.translated_content['de'] is undefined %}
+                            class="inactive-cursor"
+                            title="Page only available in EN"
+                        {% endif %}
+                    {% endif %}
+                >
+                    <a
+                        {% if content.slug is not string_containing "de/" %}
+                            {% if content.translated_content['de'].currentState.draft or content.translated_content['de'] is undefined %}
+                                class="inactive-link"
+                            {% endif %}
+                        {% endif %}
+                        data-language="de"
+                        href="https://{{request.domain}}/{{ content.translated_content['de'].slug || content.slug }}?hsLang=de"
+                    >
+                        DE
+                    </a>
+                </span>
+            {% endif %}
+        </div>
+    </div>
+{% endmacro %}
+
+<header class="header">
+    <div class="content-wrapper header-content">
+        <div class="left">
+            <a class="logo" href="{{ module.home_url.href }}" aria-label="Homepage">
+                <div class="vector">
+                    {% include '/celus-redesign-2020/themes/celus-theme/images/icons/logo-header.html' %}
+                </div>
+            </a>
+        </div>
+
+        <div class="middle" id="mobile-menu">
+            <nav class="navigation">
+                <ul class="navigation-items">
+                    {% for item in module.navigation %}
+                        <li>
+                            {% if item.mega_menu_active%}
+                                <a class="navigation-title collapsible" href="{{ item.url.href }}">
+                                    <span>{{ item.nav_name }}</span>
+                                    <button class="toggle" aria-label="Toggle collapsed content"></button>
+                                </a>
+                                <ul class="content">
+                                    {% if item.mega_menu_type == 'table' %}
+                                        <li class="table">
+                                            <span class="navigation-subtitle">
+                                                {{ item.column_one_name }}
+                                            </span>
+                                            <ul class="table-content">
+                                                {% for subItem in item.column_one %}
+                                                    <li>
+                                                        <a class="link" href="{{subItem.url.href}}">
+                                                            {{subItem.menu_name}} 
+                                                        </a>
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        </li>
+                                        <li class="table">
+                                            <span class="navigation-subtitle">
+                                                {{ item.column_two_name }}
+                                            </span>
+                                            <ul class="table-content">
+                                                {% for subItem in item.column_two %}
+                                                    <li>
+                                                        <a class="link" href="{{subItem.url.href}}">
+                                                            {{subItem.menu_name}} 
+                                                        </a>
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        </li>
+                                    {% else %}
+                                        {% for subItem in item.mega_menu %}
+                                            <li>
+                                                <a class="link" href="{{ subItem.url.href }}">
+                                                    {{ subItem.menu_name }}
+                                                </a>
+                                            </li>
+                                        {% endfor %}
+                                    {% endif %}
+                                </ul>
+                            {% else %}
+                                <a class="navigation-title" href="{{ item.url.href }}">
+                                    {{ item.nav_name }}
+                                </a>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </nav>
+            {{ language_switcher() }}
+        </div>
+
+        <div class="right">
+            <a class="login" href="{{ module.login_url.href }}" aria-label="Login">
+                <div class="vector">
+                    {% include '/celus-redesign-2020/themes/celus-theme/images/icons/Icon User.html' %}
+                </div>
+            </a>
+            <button class="hamburger" id="menu-toggle" aria-label="Open mobile nav menu">
+                <div></div>
+                <div></div>
+                <div></div>
+            </button>
+            {{ language_switcher() }}
+        </div>
+
+    </div>
+</header>

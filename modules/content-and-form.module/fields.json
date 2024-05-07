@@ -1,0 +1,273 @@
+[
+    {
+        "name": "content_group",
+        "label": "Content",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "title",
+                "label": "Title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "validation_error_message": "",
+                "allow_new_line": true,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "description",
+                "label": "Description",
+                "required": false,
+                "locked": false,
+                "type": "richtext",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "add_bottom_txt",
+                "label": "Add more text at the bottom",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "bottom_txt",
+                "label": "",
+                "required": false,
+                "locked": false,
+                "type": "richtext",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null,
+                "visibility": {
+                    "controlling_field_path": "content_group.add_bottom_txt",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                }
+            },
+            {
+                "name": "add_icon",
+                "label": "Add an icon",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "The icon must be 50x50",
+                "help_text": "",
+                "default": false,
+                "visibility": {
+                    "controlling_field_path": "content_group.add_bottom_txt",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                }
+            },
+            {
+                "name": "icon_type",
+                "label": "",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                    ["image", "Image"],
+                    ["svg", "Svg"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": null,
+                "visibility_rules": "ADVANCED",
+                "advanced_visibility": {
+                    "boolean_operator": "AND",
+                    "criteria": [
+                        {
+                            "controlling_field_path": "content_group.add_bottom_txt",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        },
+                        {
+                            "controlling_field_path": "content_group.add_icon",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "image",
+                "label": "",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": true,
+                "resizable": false,
+                "show_loading": true,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "disabled"
+                },
+                "visibility_rules": "ADVANCED",
+                "advanced_visibility": {
+                    "boolean_operator": "AND",
+                    "criteria": [
+                        {
+                            "controlling_field_path": "content_group.add_bottom_txt",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        },
+                        {
+                            "controlling_field_path": "content_group.add_icon",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        },
+                        {
+                            "controlling_field_path": "content_group.icon_type",
+                            "controlling_value_regex": "image",
+                            "property": "choices",
+                            "operator": "EQUAL"
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "svg",
+                "label": "",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "validation_error_message": "",
+                "allow_new_line": true,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "Paste the svg code here",
+                "help_text": "",
+                "default": null,
+                "visibility_rules": "ADVANCED",
+                "advanced_visibility": {
+                    "boolean_operator": "AND",
+                    "criteria": [
+                        {
+                            "controlling_field_path": "content_group.add_bottom_txt",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        },
+                        {
+                            "controlling_field_path": "content_group.add_icon",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        },
+                        {
+                            "controlling_field_path": "content_group.icon_type",
+                            "controlling_value_regex": "svg",
+                            "property": "choices",
+                            "operator": "EQUAL"
+                        }
+                    ]
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    },
+    {
+        "name": "form_group",
+        "label": "Form",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "form",
+                "label": "",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "form",
+                "default": {
+                    "response_type": "inline",
+                    "message": "Thanks for submitting the form."
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    },
+    {
+        "name": "styles",
+        "label": "Styles",
+        "children": [
+            {
+                "name": "background",
+                "label": "Background",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "image",
+                        "label": "",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "backgroundimage"
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "section_padding",
+                "label": "Section padding",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "padding",
+                        "label": "",
+                        "required": false,
+                        "locked": false,
+                        "type": "spacing",
+                        "inline_help_text": "Only works for top and bottom padding",
+                        "help_text": "",
+                        "limits": {
+                            "padding": {
+                                "top": { "min": 72, "units": ["px"] }
+                            }
+                        },
+                        "visibility": {
+                            "hidden_subfields": {
+                                "margin": true
+                            }
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            }
+        ],
+        "type": "group",
+        "tab": "STYLE"
+    }
+]

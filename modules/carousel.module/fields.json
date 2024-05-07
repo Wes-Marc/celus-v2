@@ -1,0 +1,460 @@
+[
+    {
+        "id": "carousel_choice",
+        "name": "carousel_type",
+        "label": "Choose the carousel type:",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+            ["full_width", "Full width"],
+            ["cards_img", "Cards w/ image"],
+            ["cards_video", "Cards w/ video"]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": null
+    },
+    {
+        "name": "section_desc",
+        "label": "Carousel name:",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "(e.g.) Recent tutorial videos",
+        "inline_help_text": "Make sure the name describes the carousel's purpose!",
+        "help_text": "",
+        "default": null
+    },
+    {
+        "name": "cards",
+        "label": "Cards",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": 3
+        },
+        "children": [
+            {
+                "name": "image_group",
+                "label": "Image Settings:",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "image",
+                        "label": "Thumbnail:",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "responsive": true,
+                        "resizable": true,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "../../images/grayscale-mountain.png",
+                            "alt": "This is a decorative image",
+                            "loading": "disabled"
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "content_group",
+                "label": "Content Settings:",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "category",
+                        "label": "Category:",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": "Category"
+                    },
+                    {
+                        "name": "title",
+                        "label": "Title:",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": "Title"
+                    },
+                    {
+                        "name": "description",
+                        "label": "Description:",
+                        "required": false,
+                        "locked": false,
+                        "type": "richtext",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": "<p>Add your own description here...</p>"
+                    },
+                    {
+                        "id": "show_card_cta",
+                        "name": "show_card_cta",
+                        "label": "Add a cta?",
+                        "required": false,
+                        "locked": false,
+                        "display": "toggle",
+                        "type": "boolean",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": false,
+                        "visibility": {
+                            "controlling_field": "carousel_choice",
+                            "controlling_value_regex": "cards_img",
+                            "property": "choices",
+                            "operator": "EQUAL"
+                        }
+                    },
+                    {
+                        "name": "cta",
+                        "label": "Cta:",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "cta",
+                        "default": null,
+                        "visibility": {
+                            "controlling_field": "show_card_cta",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "card_links",
+                "label": "Card Links:",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "category_link",
+                        "label": "Category:",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                        "type": "url",
+                        "default": {
+                            "content_id": null,
+                            "href": "#",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "name": "title_link",
+                        "label": "Title:",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "This link will also be applied to the thumbnail!",
+                        "help_text": "",
+                        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                        "type": "url",
+                        "default": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [],
+        "visibility_rules": "ADVANCED",
+        "advanced_visibility": {
+            "boolean_operator": "OR",
+            "criteria": [
+                {
+                    "controlling_field": "carousel_choice",
+                    "controlling_value_regex": "cards_img",
+                    "property": "choices",
+                    "operator": "EQUAL"
+                },
+                {
+                    "controlling_field": "carousel_choice",
+                    "controlling_value_regex": "cards_video",
+                    "property": "choices",
+                    "operator": "EQUAL"
+                }
+            ]
+        }
+    },
+    {
+        "name": "slides",
+        "label": "Slides",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": 1
+        },
+        "children": [
+            {
+                "name": "slide_content",
+                "label": "Content",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "title",
+                        "label": "Title",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": null
+                    },
+                    {
+                        "name": "description",
+                        "label": "Description",
+                        "required": false,
+                        "locked": false,
+                        "type": "richtext",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": null
+                    },
+                    {
+                        "id": "add_cta",
+                        "name": "add_cta",
+                        "label": "Add cta?",
+                        "required": false,
+                        "locked": false,
+                        "display": "toggle",
+                        "type": "boolean",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": false
+                    },
+                    {
+                        "name": "cta",
+                        "label": "CTA",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "cta",
+                        "default": null,
+                        "visibility": {
+                            "controlling_field": "add_cta",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "slide_media",
+                "label": "Media",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "image",
+                        "label": "Image",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "responsive": true,
+                        "resizable": true,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "../../images/grayscale-mountain.png",
+                            "alt": "This is a decorative image",
+                            "loading": "disabled"
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [],
+        "visibility": {
+            "controlling_field": "carousel_choice",
+            "controlling_value_regex": "full_width",
+            "property": "choices",
+            "operator": "EQUAL"
+        }
+    },
+    {
+        "name": "events",
+        "label": "Events",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "show_event",
+                "name": "show_event",
+                "label": "Add upcoming event?",
+                "required": false,
+                "locked": false,
+                "display": "toggle",
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "event_name",
+                "label": "Event name",
+                "required": false,
+                "locked": false,
+                "type": "richtext",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "<p>Add an upcoming event here...</p>",
+                "visibility": {
+                    "controlling_field": "show_event",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                }
+            },
+            {
+                "name": "event_cta",
+                "label": "Event cta",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "cta",
+                "default": null,
+                "visibility": {
+                    "controlling_field": "show_event",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {},
+        "visibility": {
+            "controlling_field": "carousel_choice",
+            "controlling_value_regex": "full_width",
+            "property": "choices",
+            "operator": "EQUAL"
+        }
+    },
+    {
+        "name": "styles",
+        "label": "Styles",
+        "children": [
+            {
+                "name": "category_style",
+                "label": "Category:",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "category_color",
+                        "label": "Color:",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "color",
+                        "default": {
+                            "color": "#172335",
+                            "opacity": 100
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "title_style",
+                "label": "Title:",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "title_color",
+                        "label": "Color:",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "color",
+                        "default": {
+                            "color": "#172335",
+                            "opacity": 100
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            }
+        ],
+        "type": "group",
+        "tab": "STYLE"
+    }
+]

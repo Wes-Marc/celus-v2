@@ -1,0 +1,25 @@
+<div class="small-title-section-header content-wrapper {{module.text_align}}">
+    <div class="small-title-text-wrap">
+        {% if module.small_title %}
+            <span class="small-title blue">
+                {{ module.small_title }}
+            </span>
+        {% endif %}
+
+        {% if module.h1 %}
+            <h1 class="small-title-title heading-2">
+                {{ module.title }}
+            </h1>
+        {% else %}
+            <h2 class="title heading-2">
+                {{ module.title }}
+            </h2>
+        {% endif %}
+
+        {% if module.description %}
+            <p class="small-title-description heading-4">
+                {{ module.description }}
+            </p>
+        {% endif %}
+    </div>
+</div>

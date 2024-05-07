@@ -1,0 +1,50 @@
+{% set releaseNotesLatestThree = module.data_query.data.HUBDB.releasenotes_collection.items %}
+
+<section class="accordion accordion--grid-2col content-wrapper">
+    {% for column in releaseNotesLatestThree %}
+        {% if loop.first %}
+            <h3 class="accordion__header release-{{ loop.index }}">
+                <button
+                    id="accordion-header-{{ loop.index }}"
+                    class="accordion__item"
+                    aria-controls="accordion-panel-{{ loop.index }}"
+                    aria-expanded="true"
+                    disabled
+                >
+                    {{ column.question }}
+                    <svg class="accordion__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#004C97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </h3>
+            <div
+                id="accordion-panel-{{ loop.index }}"
+                class="accordion__panel"
+                aria-labelledby="accordion-header-{{ loop.index }}"
+            >
+                <article class="accordion__text">{{ column.answer }}</article>
+            </div>
+        {% else %}
+            <h3 class="accordion__header release-{{ loop.index }}">
+                <button
+                    id="accordion-header-{{ loop.index }}"
+                    class="accordion__item"
+                    aria-controls="accordion-panel-{{ loop.index }}"
+                    aria-expanded="false"
+                >
+                    {{ column.question }}
+                    <svg class="accordion__icon" aria-hidden="true" hidden xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#004C97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </h3>
+            <div
+                id="accordion-panel-{{ loop.index }}"
+                class="accordion__panel"
+                aria-labelledby="accordion-header-{{ loop.index }}"
+                hidden
+            >
+                <article class="accordion__text">{{ column.answer }}</article>
+            </div>
+        {% endif %}
+    {% endfor %}
+    <div class="accordion__cta">
+        {% cta guid="{{ module.cta }}" %}
+    </div>
+</section>

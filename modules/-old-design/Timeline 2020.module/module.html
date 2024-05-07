@@ -1,0 +1,43 @@
+{% require_css %}
+<style>
+	.active{
+	width: 24px;
+    height: 24px;
+    background: #87d8b3;
+    border-radius: 50%;
+	}
+</style>
+{% end_require_css %}
+<div class="custom-company-history-group timeline-group no-lr-space-md">
+  <div class="page-center">
+    {% if module.title or module.subtitle %}
+    <div class="section-intro {{ module.subtitle_setting.size }}">
+      {% if module.title %}
+      <h2  {% if module.module_settings.animation %}data-w-id="8eba1c1c-1e32-a439-6f85-30ad876d6ba0"{% endif %} style="margin: 0;">{{ module.title }}</h2>
+      <hr {% if module.module_settings.animation %}data-w-id="8eba1c1c-1e32-a439-6f85-30ad876d6ba0"{% endif %} style="border-color: rgba(0, 76, 151);">
+      {% endif %}
+      {% if module.subtitle_setting.size == 'medium'%}
+      {% if module.subtitle %}<p {% if module.module_settings.animation %}data-w-id="8eba1c1c-1e32-a439-6f85-30ad876d6ba0"{% endif %} class="animate-item text-grey-center">{{ module.subtitle }}</p>{% endif %}
+      {% else %}
+      {% endif %}
+    </div>
+    {% endif %}
+    <div class="custom-company-history-wrap">
+      {% for item in module.item %}
+      <div class="process-step {{ item.content_alignment }}">
+        <div class="animate-item process-step-info {{ item.content_alignment }}">
+          {% if item.titles %}<h3  data-w-id="96c526dc-2375-8378-645f-2a581bab169a" class="place-top animate-item">{{ item.titles }}</h3>{% endif %}
+          <p data-w-id="96c526dc-2375-8378-645f-2a581bab169e" class="text-grey place-top animate-item">{{ item.content }}</p>
+          
+        </div>
+        <div data-w-id="96c526dc-2375-8378-645f-2a581bab16a2" class="process-icon">
+          <div class="animate-point">
+            
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      <div class="process-line"></div>
+    </div>
+  </div>
+</div>

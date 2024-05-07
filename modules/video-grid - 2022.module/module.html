@@ -1,0 +1,300 @@
+{# Translations #}
+{% if content.language.languageTag == 'de' %}
+    {% set search = 'Suche' %}
+    {% set watchNow = 'Jetzt ansehen' %}
+    {% set searchResultsFor = 'Suchergebnis für' %}
+    {% set noResultsTitle = 'Oh nein, leider nichts gefunden.' %}
+    {% set noResultsText = 'Falls Sie weiter Informationen benötigen, <a href="https://www.celus.io/de/contact">kontaktieren Sie uns </a> jederzeit.'%}
+{% else %}
+    {% set search = 'Search' %}
+    {% set watchNow = 'Watch now' %}
+    {% set searchResultsFor = 'Search results for' %}
+    {% set noResultsTitle = 'Oh no, nothing found here.'%}
+    {% set noResultsText = 'If you require any further information, feel free to <a href="https://www.celus.io/en/contact">contact us.</a>'%}
+{% endif %}
+
+{# Get types availible at the hubdb table. #}
+{% set table = hubdb_table(module.hubdb_video_table) %}
+{% set columns = table.columns %}
+{% set typesObj = {} %}
+{% for column in columns %}
+    {% if column.name == 'type' %}
+        {% do typesObj.update({types: column.options}) %}
+    {% endif %}
+{% endfor %}
+{% set types = typesObj.types %}
+
+{# Perform hubdb table query according to given (or not given) filters #}
+{% set filter_params = [] %}
+{% do filter_params.append("orderBy=order") %}
+{% if request.query_dict.type and request.query_dict.type>0 %}
+    {% do filter_params.append("type__in=" ~ request.query_dict.type) %}
+{% endif %}
+{% if request.query_dict.q %}
+    {% do filter_params.append("title__icontains=" ~ request.query_dict.q) %}
+{% endif %}
+{% set filter = filter_params|join("&") %}
+{% set videos = hubdb_table_rows(module.hubdb_video_table,filter) %}
+
+{# takes the timestamp that is in minutes and converts it into seconds so it can be used by the vidyard seek function #}
+{% macro minutesToSeconds(seconds) %}
+    {% set s = seconds|split(':') %}
+    {% set min = s[0]|int %}
+    {% set sec = s[1]|int %}
+    {% if min > 0%}
+        {% set sec = sec + (min * 60) %}
+    {% endif %}
+    {{ sec }}
+{% endmacro %}
+
+<section class="video-grid-section">
+    {% if types %}
+        {# navigation and search #}
+        <div class="video-grid-navigation">
+            <div class="tags">
+                <ul class="tags-list">
+                    <li>
+                        <a href="{{ request.path }}?type=0" class="tag {% if request.query_dict.type == 0 or (not request.query_dict.type and not request.query_dict.q) %}active{% endif %}"><h1 class="title">{{ module.page_title }}</h1></a>
+                    </li>
+                    {% for type in types %}
+                        <li>
+                            <a href="{{ request.path }}?type={{ type.id }}" class="tag {% if request.query_dict.type == type.id %}active{% endif %}">{{ type.name }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="search">
+                <form class="search-form" id="search-form">
+                    <input type="text" class="search-bar" name="q" autocomplete="off" placeholder="{{ search }}" aria-label="{{ search }}">
+                    <input type="submit" class="search-button" value="" alt="{{ search }}">
+                </form>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="content-wrapper">
+        {% if request.query_dict.q %}
+            {% if videos|length > 0 %}
+                {# Search results #}
+                <div class="videos">
+                    <h2 class="search-title">
+                        {{ searchResultsFor }} "{{ request.query_dict.q }}"
+                    </h2>
+                    <div class="video-grid">
+                        {% for video in videos %}
+                            {% if module.multiple %}
+                                {% set video_id = module.section_name+"_video_"+loop.index %}
+                            {% else %}
+                                {% set video_id = "video_"+loop.index %}
+                            {% endif %}
+                            <div class="video">
+                                {# Add the option to choose between open a modal or a page #}
+                                {% if video.click_action.name == 'Modal' %}
+                                    <button class="image-wrapper video-toggle" video-id="{{ video_id }}" tabindex="0" aria-label="Open video modal"> 
+                                        <img width="714" height="437" src="{{ video.cover_image.url }}" alt="{{ video.title }}" loading="lazy" class="video-image">
+                                        <div class="video-play-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 58 58"><path stroke="#004C97" stroke-linecap="round" stroke-linejoin="round" d="M57 29a28 28 0 1 1-56 0 28 28 0 0 1 56 0Z"/><path stroke="#004C97" stroke-linecap="round" stroke-linejoin="round" d="m21.5 15.2 20 14-20 14v-28Z"/></svg>
+                                        </div>
+                                    </button>
+                                    <div class="video-content-wrapper">
+                                        <span class="video-type"">{{ video.type.name }}</span>
+                                        <h2 class="video-title heading-6 video-toggle" video-id="{{ video_id }}">{{ video.title }}</h2>
+                                        <div class="video-description">
+                                            {{ video.description }}
+                                        </div>    
+                                    </div>
+                                {% else %}
+                                    <a class="image-wrapper" href="{{video.page_link}}" video-id="{{ video_id }}" tabindex="0"> 
+                                        <img width="714" height="437" src="{{ video.cover_image.url }}" alt="{{ video.title }}" loading="lazy" class="video-image">
+                                        <div class="video-play-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 58 58"><path stroke="#004C97" stroke-linecap="round" stroke-linejoin="round" d="M57 29a28 28 0 1 1-56 0 28 28 0 0 1 56 0Z"/><path stroke="#004C97" stroke-linecap="round" stroke-linejoin="round" d="m21.5 15.2 20 14-20 14v-28Z"/></svg>
+                                        </div>
+                                    </a>
+                                    <div class="video-content-wrapper">
+                                        <span class="video-type">{{ video.type.name }}</span>
+                                        <a href="{{video.page_link}}">
+                                            <h2 class="video-title heading-6" video-id="{{ video_id }}">{{ video.title }}</h2>
+                                        </a>
+                                        <div class="video-description">
+                                            {{ video.description }}
+                                        </div>    
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% else %}
+                {# No search results found #}
+                <div class="videos">
+                    <div class="not-found">
+                        <h2 class="title">{{ noResultsTitle }}</h2>
+                        <div class="description">{{ noResultsText }}</div>
+                    </div>
+                </div>
+            {% endif %}
+        {% elif videos|length > 0 %}
+            <div class="videos">
+                {% for video in videos %}
+                    {% if module.multiple %}
+                        {% set video_id = module.section_name+"_video_"+loop.index %}
+                    {% else %}
+                        {% set video_id = "video_"+loop.index %}
+                    {% endif %}
+
+                    {% if loop.first %}
+                        {# Latest video #}
+                        <div class="latest-video video">
+                            <div class="graphism">
+                                <svg width="100%" height="100%" class="hero__graphism">
+                                    <pattern
+                                        id="pattern-circles" 
+                                        x="0" 
+                                        y="0" 
+                                        width="20" 
+                                        height="20" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse"
+                                    >
+                                        <circle id="pattern-circle" cx="1.5" cy="1.5" r="1.5" fill= "#e4e4e4" />
+                                    </pattern>
+                                    
+                                    <rect id="rect" x="0" y="0" width="100%" height="100%" fill="url(#pattern-circles)" />
+                                    
+                                </svg>
+                            </div>
+                            {# Add the option to choose between open a modal or a page #}
+                            {% if video.click_action.name == 'Modal' %}
+                                <button class="image-wrapper video-toggle" video-id="{{ video_id }}" aria-label="Open Video modal"> 
+                                    <img width="714" height="437" src="{{ video.cover_image.url }}" alt="{{ video.title }}" loading="lazy" class="video-image">
+                                    <div class="video-play-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 58 58"><path stroke="#004C97" stroke-linecap="round" stroke-linejoin="round" d="M57 29a28 28 0 1 1-56 0 28 28 0 0 1 56 0Z"/><path stroke="#004C97" stroke-linecap="round" stroke-linejoin="round" d="m21.5 15.2 20 14-20 14v-28Z"/></svg>
+                                    </div>
+                                </button>
+                                <div class="video-content-wrapper">
+                                    <span class="video-type small-title">{{ video.type.name }}</span>
+                                    <h2 class="video-title video-toggle heading-4" video-id="{{ video_id }}">{{ video.title }}</h2>
+                                    <div class="video-description heading-6">
+                                        {{ video.description }}
+                                    </div>
+                                    <div video-id="{{ video_id }}" class="latest-video-link" tabindex="0">
+                                        {% cta guid={{ module.latest_video_cta }} %}
+                                    </div>       
+                                </div>
+                            {% else %}
+                                <a class="image-wrapper" href="{{video.page_link}}" video-id="{{ video_id }}"> 
+                                    <img width="714" height="437" src="{{ video.cover_image.url }}" alt="{{ video.title }}" loading="lazy" class="video-image">
+                                    <div class="video-play-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 58 58"><path stroke="#004C97" stroke-linecap="round" stroke-linejoin="round" d="M57 29a28 28 0 1 1-56 0 28 28 0 0 1 56 0Z"/><path stroke="#004C97" stroke-linecap="round" stroke-linejoin="round" d="m21.5 15.2 20 14-20 14v-28Z"/></svg>
+                                    </div>
+                                </a>
+                                <div class="video-content-wrapper">
+                                    <span class="video-type small-title">{{ video.type.name }}</span>
+                                    <a class="video-link" href="{{video.page_link}}">
+                                        <h2 class="video-title heading-4" video-id="{{ video_id }}">{{ video.title }}</h2>
+                                    </a>
+                                    <div class="video-description heading-6">
+                                        {{ video.description }}
+                                    </div>
+                                    <div video-id="{{ video_id }}" class="latest-video-link" tabindex="0">
+                                        {% cta guid={{ module.latest_video_cta }} %}
+                                    </div>      
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        {% if loop.length > 1 %}
+                            {# Separator (only shown if there is more than one video) #}
+                            <hr class="separator-line hr">
+                        {% endif %}
+
+                        <div class="video-grid">
+                    {% else %}
+                            {# Other videos #}
+                            <div class="video">
+                                {# Add the option to choose between open a modal or a page #}
+                                {% if video.click_action.name == 'Modal' %}
+                                    <button class="image-wrapper video-toggle" video-id="{{ video_id }}" tabindex="0" aria-label="Open video modal"> 
+                                        <img width="714" height="437" src="{{ video.cover_image.url }}" alt="{{ video.title }}" loading="lazy" class="video-image">
+                                        <div class="video-play-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 58 58"><path stroke="#004C97" stroke-linecap="round" stroke-linejoin="round" d="M57 29a28 28 0 1 1-56 0 28 28 0 0 1 56 0Z"/><path stroke="#004C97" stroke-linecap="round" stroke-linejoin="round" d="m21.5 15.2 20 14-20 14v-28Z"/></svg>
+                                        </div>
+                                    </button>
+                                    <div class="video-content-wrapper">
+                                        <span class="video-type">{{ video.type.name }}</span>
+                                        <h2 class="video-title heading-6 video-toggle" video-id="{{ video_id }}">{{ video.title }}</h2>
+                                        <div class="video-description">
+                                            {{ video.description }}
+                                        </div>    
+                                    </div>
+                                {% else %}
+                                    <a class="image-wrapper" href="{{video.page_link}}" video-id="{{ video_id }}" tabindex="0"> 
+                                        <img width="714" height="437" src="{{ video.cover_image.url }}" alt="{{ video.title }}" loading="lazy" class="video-image">
+                                        <div class="video-play-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 58 58"><path stroke="#004C97" stroke-linecap="round" stroke-linejoin="round" d="M57 29a28 28 0 1 1-56 0 28 28 0 0 1 56 0Z"/><path stroke="#004C97" stroke-linecap="round" stroke-linejoin="round" d="m21.5 15.2 20 14-20 14v-28Z"/></svg>
+                                        </div>
+                                    </a>
+                                    <div class="video-content-wrapper">
+                                        <span class="video-type">{{ video.type.name }}</span>
+                                        <a class="video-link" href="{{video.page_link}}">
+                                            <h2 class="video-title heading-6" video-id="{{ video_id }}">{{ video.title }}</h2>
+                                        </a>
+                                        <div class="video-description">
+                                            {{ video.description }}
+                                        </div>    
+                                    </div>
+                                {% endif %}
+                            </div>
+                    {% endif %}
+
+                    {% if loop.last %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% else %}
+        <div class="videos">
+            <div class="not-found">
+                <h2 class="title">{{ module.no_videos_title }}</h2>
+                <div class="description">{{ module.no_videos_description }}</div>
+            </div>
+        </div>
+
+        {% endif %}
+    </div>
+
+    <div class="video-modals">
+        {# video player modals #}
+        {% for video in videos %}
+            {% if module.multiple %}
+                {% set video_id = module.section_name+"_video_"+loop.index %}
+            {% else %}
+                {% set video_id = "video_"+loop.index %}
+            {% endif %}
+    
+            <div id="{{ video_id }}" class="modal {{ module.modal_background }}"">
+                <button class="close-modal" type="button" aria-label="Close modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" data-svg="close-icon" viewBox="0 0 14 14"><path fill="none" stroke="#fff" stroke-width="1.1" d="m1 1 12 12M13 1 1 13"/></svg>
+                </button>
+                {% video_player "embed_player" player_id="{{ video.video }}" %}
+
+                {# {% if video.add_chapters %}
+                    <div class="chapters-wrapper">
+                        <div class="open-chapters-btn">
+                            <p class="btn-text">{{ module.chapters }}</p>
+                        </div>
+                        {% set chaptersList = video.chapters|split(';') %}
+                        <div class="chapters-list">
+                            {% for chapter in chaptersList %}
+                                {% set c = chapter|split('=')%}
+                                {% set minutes =  c[1] %}
+                                {% set seconds = (minutesToSeconds(minutes))|trim %}
+                                    <p class="chapter" data-seek-time="{{ seconds }}">
+                                        {{loop.index}}. {{ c[0] }} <span>{{ minutes }}</span>
+                                    </p>
+                            {% endfor%}
+                        </div>
+                    </div>
+                {% endif %} #}
+            </div>
+        {% endfor %}
+    </div>
+</section>

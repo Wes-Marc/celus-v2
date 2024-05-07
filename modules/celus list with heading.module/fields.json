@@ -1,0 +1,10 @@
+[
+    {
+        "id": "e61dad53-6523-a604-61c2-e61764dd62bb",
+        "name": "celus_list_center",
+        "label": "celus_list_center",
+        "required": false,
+        "locked": false,
+        "type": "richtext"
+    }
+]

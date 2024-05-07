@@ -1,0 +1,616 @@
+[
+    {
+        "name": "image_position",
+        "label": "Image Position",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+            ["left", "Left"],
+            ["right", "Right"]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "left"
+    },
+    {
+        "name": "media",
+        "label": "Media",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "image",
+                "label": "Image",
+                "required": true,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "Optimal size: 558x552",
+                "responsive": true,
+                "resizable": true,
+                "show_loading": true,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "../../images/grayscale-mountain.png",
+                    "alt": null,
+                    "loading": "lazy"
+                }
+            },
+            {
+                "name": "add_img_link",
+                "label": "Add a link to the image",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "image_url",
+                "label": "Image URL",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "url",
+                "default": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                },
+                "visibility": {
+                    "controlling_field_path": "media.add_img_link",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                }
+            },
+            {
+                "name": "object_fit",
+                "label": "Object fit",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "'Cover' = the image will cover the entire espace of the square. It may cut the image | 'Contain' = the image will be scaled down to fit entirely inside the square.",
+                "help_text": "",
+                "choices": [
+                    ["none", "None"],
+                    ["cover", "Cover"],
+                    ["contain", "Contain"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "none"
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    },
+    {
+        "name": "content",
+        "label": "Content",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "small_title",
+                "label": "Small title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Celus Orbit"
+            },
+            {
+                "name": "title",
+                "label": "Title",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "CELUS Orbit is an intelligent data management system"
+            },
+            {
+                "name": "description",
+                "label": "Description",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "richtext",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "In Orbit, you can import your know-how in form of reusable modules, projects, components, templates, design rules, specifications, and so on. Centralized, this knowledge can be made available to the relevant stakeholders and improve design processes and knowledge sharing among departments & locations."
+            },
+            {
+                "id": "title_link",
+                "name": "title_link",
+                "label": "Add clickable link to the title",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "title_url",
+                "label": "Title Url",
+                "required": true,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "url",
+                "default": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                },
+                "visibility": {
+                    "controlling_field": "title_link",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    },
+    {
+        "name": "ctas",
+        "label": "Ctas",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "add_custom_cta",
+                "label": "Add a custom cta",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "Access the 'Style' tab to modify the visual design of the button",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "custom_cta_text",
+                "label": "Text",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "validation_error_message": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "Add a descriptive text",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null,
+                "visibility": {
+                    "controlling_field_path": "ctas.add_custom_cta",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                }
+            },
+            {
+                "name": "custom_cta_link",
+                "label": "Link to:",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "validation_error_message": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "Add a url or a section id",
+                "help_text": "",
+                "default": null,
+                "visibility": {
+                    "controlling_field_path": "ctas.add_custom_cta",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                }
+            },
+            {
+                "name": "cta",
+                "label": "First CTA",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "cta",
+                "default": null,
+                "visibility": {
+                    "controlling_field_path": "ctas.add_custom_cta",
+                    "controlling_value_regex": "false",
+                    "operator": "EQUAL"
+                }
+            },
+            {
+                "name": "second_cta",
+                "label": "Second CTA",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "cta",
+                "default": null,
+                "visibility": {
+                    "controlling_field_path": "ctas.add_custom_cta",
+                    "controlling_value_regex": "false",
+                    "operator": "EQUAL"
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    },
+    {
+        "name": "show_graphism",
+        "label": "Show graphism",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": true
+    },
+    {
+        "name": "hr",
+        "label": "Show Horizontal line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Show horizontal rule at the end of the module",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "styles",
+        "label": "Custom styles",
+        "children": [
+            {
+                "name": "custom_cta_style",
+                "label": "Custom CTA",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "cta_color",
+                        "label": "Color",
+                        "required": false,
+                        "locked": false,
+                        "children": [
+                            {
+                                "name": "background",
+                                "label": "",
+                                "required": false,
+                                "locked": false,
+                                "inline_help_text": "Set the background color of the button",
+                                "help_text": "",
+                                "type": "color",
+                                "default": {
+                                    "color": "#ffffff",
+                                    "opacity": 100
+                                }
+                            },
+                            {
+                                "name": "text",
+                                "label": "",
+                                "required": false,
+                                "locked": false,
+                                "inline_help_text": "Set the text color of the button",
+                                "help_text": "",
+                                "type": "color",
+                                "default": {
+                                    "color": "#ffffff",
+                                    "opacity": 100
+                                }
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": {}
+                    },
+                    {
+                        "name": "cta_size",
+                        "label": "Size",
+                        "required": false,
+                        "locked": false,
+                        "children": [
+                            {
+                                "name": "padding",
+                                "label": "",
+                                "required": false,
+                                "locked": false,
+                                "type": "spacing",
+                                "inline_help_text": "Adjust the size of the button by modifying the padding (max: 24px)",
+                                "help_text": "",
+                                "limits": {
+                                    "padding": {
+                                        "top": { "max": 24, "min": 1, "units": ["px"] },
+                                        "bottom": { "max": 24, "min": 1, "units": ["px"] },
+                                        "left": { "max": 24, "min": 1, "units": ["px"] },
+                                        "right": { "max": 24, "min": 1, "units": ["px"] }
+                                    }
+                                },
+                                "visibility": {
+                                    "hidden_subfields": {
+                                        "margin": true
+                                    }
+                                }
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": {}
+                    },
+                    {
+                        "name": "cta_border",
+                        "label": "Border",
+                        "required": false,
+                        "locked": false,
+                        "children": [
+                            {
+                                "name": "border",
+                                "label": "",
+                                "required": false,
+                                "locked": false,
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "type": "border",
+                                "allow_custom_border_sides": true
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": {}
+                    },
+                    {
+                        "name": "cta_radius",
+                        "label": "Radius",
+                        "required": false,
+                        "locked": false,
+                        "children": [
+                            {
+                                "name": "radius",
+                                "label": "",
+                                "required": false,
+                                "locked": false,
+                                "display": "text",
+                                "step": 1,
+                                "type": "number",
+                                "min": 0,
+                                "max": 100,
+                                "suffix": "px",
+                                "inline_help_text": "Set the border-radius of the button (max: 100px)",
+                                "help_text": "",
+                                "default": null
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": {}
+                    },
+                    {
+                        "name": "cta_settings",
+                        "label": "Settings",
+                        "required": false,
+                        "locked": false,
+                        "children": [
+                            {
+                                "name": "hover",
+                                "label": "Hover",
+                                "required": false,
+                                "locked": false,
+                                "children": [
+                                    {
+                                        "name": "color",
+                                        "label": "Change the button color when hover",
+                                        "required": false,
+                                        "locked": false,
+                                        "inline_help_text": "",
+                                        "help_text": "",
+                                        "type": "color",
+                                        "default": {
+                                            "color": "#ffffff",
+                                            "opacity": 100
+                                        }
+                                    },
+                                    {
+                                        "name": "change_txt_color",
+                                        "label": "Change the text color when hover",
+                                        "required": false,
+                                        "locked": false,
+                                        "type": "boolean",
+                                        "inline_help_text": "",
+                                        "help_text": "",
+                                        "default": false
+                                    },
+                                    {
+                                        "name": "txt_color",
+                                        "label": "",
+                                        "required": false,
+                                        "locked": false,
+                                        "inline_help_text": "",
+                                        "help_text": "",
+                                        "type": "color",
+                                        "default": {
+                                            "color": "#ffffff",
+                                            "opacity": 100
+                                        },
+                                        "visibility": {
+                                            "controlling_field_path": "styles.custom_cta_style.cta_settings.hover.change_txt_color",
+                                            "controlling_value_regex": "true",
+                                            "operator": "EQUAL"
+                                        }
+                                    },
+                                    {
+                                        "name": "change_border",
+                                        "label": "Change the border when hover",
+                                        "required": false,
+                                        "locked": false,
+                                        "type": "boolean",
+                                        "inline_help_text": "",
+                                        "help_text": "",
+                                        "default": false
+                                    },
+                                    {
+                                        "name": "border",
+                                        "label": "",
+                                        "required": false,
+                                        "locked": false,
+                                        "inline_help_text": "",
+                                        "help_text": "",
+                                        "type": "border",
+                                        "allow_custom_border_sides": true,
+                                        "visibility": {
+                                            "controlling_field_path": "styles.custom_cta_style.cta_settings.hover.change_border",
+                                            "controlling_value_regex": "true",
+                                            "operator": "EQUAL"
+                                        }
+                                    }
+                                ],
+                                "type": "group",
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "default": {}
+                            },
+                            {
+                                "name": "click",
+                                "label": "Click",
+                                "required": false,
+                                "locked": false,
+                                "children": [
+                                    {
+                                        "name": "change_color",
+                                        "label": "Change the button color when clicked",
+                                        "required": false,
+                                        "locked": false,
+                                        "type": "boolean",
+                                        "inline_help_text": "",
+                                        "help_text": "",
+                                        "default": false
+                                    },
+                                    {
+                                        "name": "color",
+                                        "label": "",
+                                        "required": false,
+                                        "locked": false,
+                                        "inline_help_text": "",
+                                        "help_text": "",
+                                        "type": "color",
+                                        "default": {
+                                            "color": "#ffffff",
+                                            "opacity": 100
+                                        },
+                                        "visibility": {
+                                            "controlling_field_path": "styles.custom_cta_style.cta_settings.click.change_color",
+                                            "controlling_value_regex": "true",
+                                            "operator": "EQUAL"
+                                        }
+                                    },
+                                    {
+                                        "name": "change_txt_color",
+                                        "label": "Change the text color when clicked",
+                                        "required": false,
+                                        "locked": false,
+                                        "type": "boolean",
+                                        "inline_help_text": "",
+                                        "help_text": "",
+                                        "default": false
+                                    },
+                                    {
+                                        "name": "txt_color",
+                                        "label": "",
+                                        "required": false,
+                                        "locked": false,
+                                        "inline_help_text": "",
+                                        "help_text": "",
+                                        "type": "color",
+                                        "default": {
+                                            "color": "#ffffff",
+                                            "opacity": 100
+                                        },
+                                        "visibility": {
+                                            "controlling_field_path": "styles.custom_cta_style.cta_settings.click.change_txt_color",
+                                            "controlling_value_regex": "true",
+                                            "operator": "EQUAL"
+                                        }
+                                    },
+                                    {
+                                        "name": "change_border",
+                                        "label": "Change the border when clicked",
+                                        "required": false,
+                                        "locked": false,
+                                        "type": "boolean",
+                                        "inline_help_text": "",
+                                        "help_text": "",
+                                        "default": false
+                                    },
+                                    {
+                                        "name": "border",
+                                        "label": "",
+                                        "required": false,
+                                        "locked": false,
+                                        "inline_help_text": "",
+                                        "help_text": "",
+                                        "type": "border",
+                                        "allow_custom_border_sides": true,
+                                        "visibility": {
+                                            "controlling_field_path": "styles.custom_cta_style.cta_settings.click.change_border",
+                                            "controlling_value_regex": "true",
+                                            "operator": "EQUAL"
+                                        }
+                                    }
+                                ],
+                                "type": "group",
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "default": {}
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "Adjust the button state (hover, click, etc)",
+                        "help_text": "",
+                        "default": {}
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            }
+        ],
+        "type": "group",
+        "tab": "STYLE"
+    }
+]

@@ -1,0 +1,59 @@
+[
+    {
+        "id": "5beed477-a4eb-983f-0921-6d0c4f9fd4f6",
+        "name": "image",
+        "label": "Company Logo",
+        "required": false,
+        "locked": false,
+        "responsive": false,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "exact",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    },
+    {
+        "id": "a551a160-9d40-ae25-5c71-407f45898406",
+        "name": "company_name",
+        "label": "Company Name",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text"
+    },
+    {
+        "id": "682f3bd5-687c-2b7a-1a0a-b3392350c881",
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text"
+    },
+    {
+        "id": "f94caee4-5ee4-ec75-1ed4-9245e99fc506",
+        "name": "link",
+        "label": "Link",
+        "required": false,
+        "locked": false,
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+        "type": "link",
+        "default": {
+            "url": {
+                "content_id": null,
+                "type": "EXTERNAL",
+                "href": ""
+            },
+            "open_in_new_tab": false,
+            "no_follow": false
+        }
+    }
+]

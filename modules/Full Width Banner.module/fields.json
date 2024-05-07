@@ -1,0 +1,140 @@
+[
+    {
+        "id": "c51470fa-9f82-4118-5462-10488e65dba9",
+        "name": "background_image",
+        "label": "Background Image",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Background%20Photo%20Celus%20orbit.png",
+            "alt": "Background Photo Celus orbit",
+            "width": 1920,
+            "height": 1080,
+            "max_width": 1920,
+            "max_height": 1080
+        }
+    },
+    {
+        "id": "47497a8b-b901-d26d-25a3-1cd265d6627a",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Get early access to CELUS Orbit"
+    },
+    {
+        "id": "84dec2c1-2537-3ae3-093d-0ef87cfb4a5d",
+        "name": "text",
+        "label": "text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>The CELUS Engineering Platform is designed to fully integrate in your existing electronics engineering environment and boost your efficiency. Tackle your challenges and learn in which areas CELUS can help you increase your performance.</p>"
+    },
+    {
+        "id": "a65e4917-9d0d-d6ea-c2e1-0f8b8796b625",
+        "name": "form_or_cta",
+        "label": "Form or CTA",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+            ["form", "Form"],
+            ["cta", "HS CTA"],
+            ["none", "None"]
+        ],
+        "type": "choice"
+    },
+    {
+        "id": "816c0552-8754-7af5-721d-512feb3ab743",
+        "name": "form_field",
+        "label": "Form",
+        "required": false,
+        "locked": false,
+        "visibility": {
+            "controlling_field": "a65e4917-9d0d-d6ea-c2e1-0f8b8796b625",
+            "controlling_value_regex": "form",
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "type": "form",
+        "default": {
+            "form_id": "75a4d783-2f1f-409c-84f6-513e44b3738b",
+            "response_type": "inline",
+            "message": "Thanks for submitting the form.",
+            "gotowebinar_webinar_key": null,
+            "form_type": "HUBSPOT"
+        }
+    },
+    {
+        "id": "1c450d2c-0145-279f-952f-942789f68739",
+        "name": "cta_first",
+        "label": "cta first",
+        "required": false,
+        "locked": false,
+        "visibility": {
+            "controlling_field": "a65e4917-9d0d-d6ea-c2e1-0f8b8796b625",
+            "controlling_value_regex": "cta",
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "type": "cta",
+        "default": "9712fb09-86c5-4e11-86a3-605c5fd01cce"
+    },
+    {
+        "id": "61b6690e-566b-4552-97c3-9f450f1bf778",
+        "name": "cta_second",
+        "label": "cta second",
+        "required": false,
+        "locked": false,
+        "visibility": {
+            "controlling_field": "a65e4917-9d0d-d6ea-c2e1-0f8b8796b625",
+            "controlling_value_regex": "cta",
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "type": "cta",
+        "default": "2db45d09-2cdc-48a3-ba7c-5feb50797db2"
+    },
+    {
+        "id": "5aed1ea3-f3cf-cafb-a31c-0bb0d16813d7",
+        "name": "title_optional",
+        "label": "Title (optional)",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "visibility": {
+            "controlling_field": "f502f6af-a82c-3a72-da05-66f2faf66d4b",
+            "controlling_value_regex": "true",
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "CELUS Orbit"
+    },
+    {
+        "id": "f502f6af-a82c-3a72-da05-66f2faf66d4b",
+        "name": "optional_title",
+        "label": "Optional Title",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": false
+    }
+]

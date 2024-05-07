@@ -1,0 +1,8 @@
+{
+    "name": "celus-redesign-2020",
+    "version": "0.0.1",
+    "devDependencies": {
+        "@hubspot/cli": "^3.0.12",
+        "js-yaml": "^3.13.1"
+    }
+}

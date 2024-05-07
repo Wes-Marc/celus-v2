@@ -1,0 +1,46 @@
+[
+    {
+        "name": "menu",
+        "label": "Menu field",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "menu",
+        "placeholder": "",
+        "default": "breadcrumbs-menu"
+    },
+    {
+        "name": "turn_on_off",
+        "label": "Turn breadcrumbs off",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "toggle",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "light_mode",
+        "label": "Make breadcrumbs text color light?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "toggle",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "set_under",
+        "label": "Set breadcrumbs underneath category",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "toggle",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    }
+]

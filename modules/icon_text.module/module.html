@@ -1,0 +1,35 @@
+<div class="celus-image_text uk-margin-medium-top" style="max-width:1100px; margin: 0 auto;">
+  <div class=" uk-width-1-1 uk-flex uk-flex-center uk-flex-middle uk-flex-wrap {% if module.reverse %} uk-flex-row-reverse {% endif %}">
+    <div class="uk-flex uk-flex-center image_container uk-width-1-3@m uk-width-1-2@s uk-width-1-1">
+      <img width="200" height="70" {{ module.image_field.loading != 'disabled' ? 'loading="{{ module.image_field.loading }}"' : '' }} src="{{ module.image_field.src }}" alt="{{ module.image_field.alt }}" style="width: 200px;">
+    </div>
+    <div class="uk-flex text-block uk-width-2-3@m uk-width-1-2@s uk-width-1-1{% if module.reverse %} text-reverse {% else %} text {% endif %}" style="{% if module.reverse %} text-align: right; {% else %} text-align: left; {% endif %}">
+      <p style="font-size: 16px;">
+        {% inline_rich_text field="text" value="{{ module.text }}" %}
+      </p>
+    </div>
+  </div>
+  <style>
+    @media screen and (min-width: 960px) {
+      .celus-image_text .text {
+        padding-left: 0px;
+				margin-left: 0px;
+				text-align:center !important;
+      }
+      .celus-image_text .text-reverse {
+        padding-right: 0px;
+				margin-right: 0px
+      }
+    }
+       @media screen and (max-width: 320px) {
+      .celus-image_text .text, .image_container {
+        padding:0;
+				margin:0
+      }
+      .celus-image_text .text-reverse, .image_container {
+        padding:0;
+				margin:0;
+      }
+    }
+  </style>
+</div>

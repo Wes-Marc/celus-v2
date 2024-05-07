@@ -1,0 +1,129 @@
+.uk-sticky-placeholder {
+    display: none;
+}
+
+.navigation_title {
+    text-transform: none !important;
+}
+
+.header_navbar {
+    border-bottom: 1px solid #cbd6e8;
+}
+
+#header {
+    width: 100% !important;
+    background: transparent;
+    background-size: 100% 200%;
+    background-image: linear-gradient(to bottom, transparent 50%, #004c97 50%);
+    transition: background-position 0.2s ease-in-out, color 0.2s ease-in-out;
+    z-index: 999;
+}
+
+#header.uk-sticky.uk-active {
+    background-position: 0 100%;
+    color: #004c97;
+    border-bottom: 1px solid #cbd6e8;
+}
+
+.header-active-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #004c97;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    display: none;
+}
+
+.uk-open .header-active-background {
+    display: initial;
+}
+
+.uk-navbar-dropdown {
+    left: 0 !important;
+}
+
+#header.background-primary-blue {
+    background-color: #004c97;
+}
+
+.uk-navbar-dropbar-slide {
+    height: auto !important;
+}
+
+.nav_element {
+    padding-right: 32px;
+}
+
+.nav_element .nav_border {
+    transition: all 0.2s ease;
+    opacity: 0;
+    position: absolute;
+    bottom: -25px;
+    left: 0;
+    width: 100%;
+    background: #87d8b3;
+    height: 10px;
+}
+
+.nav_element:hover .nav_border {
+    opacity: 1;
+}
+
+.nav_element:hover .nav_item {
+    transition: all 0.2s ease;
+    margin-top: -5px;
+}
+
+/* Mobile styling */
+
+.header-mobile button {
+    background: none;
+    border: none;
+}
+
+.header-mobile .uk-offcanvas-close {
+    padding: 0;
+}
+
+.header-mobile .uk-offcanvas-bar {
+    width: 100%;
+    left: -100%;
+    background: #fff;
+}
+
+.header-mobile .uk-offcanvas-flip .uk-offcanvas-bar {
+    right: -100%;
+}
+
+.header-mobile .uk-navbar-item,
+.header-mobile .uk-navbar-nav > li > a,
+.header-mobile .uk-navbar-toggle {
+    padding: 0;
+}
+
+.header-mobile .uk-nav-sub .submenu-item {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.header-mobile .mobile-menu-button {
+    width: 100%;
+    text-align: center;
+    color: #fff !important;
+    vertical-align: middle;
+    padding: 15px 0;
+    border-radius: 2px;
+    font-size: 16px;
+}
+
+.cta_header_desktop span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 80px;
+    padding: 0 15px;
+    font-size: 0.875rem;
+}

@@ -1,0 +1,71 @@
+[
+    {
+        "label": "Images",
+        "locked": false,
+        "name": "image",
+        "required": false,
+        "type": "group",
+        "children": [
+            {
+                "name": "image_mobile",
+                "label": "Mobile Image",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": true,
+                "resizable": true,
+                "show_loading": true,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "lazy"
+                }
+            },
+            {
+                "name": "image_desktop",
+                "label": "Desktop Image",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": true,
+                "resizable": true,
+                "show_loading": true,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "lazy"
+                }
+            }
+        ]
+    },
+    {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+    },
+    {
+        "name": "show_arrow",
+        "label": "Show arrow?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "If selected, shows a downward pointing arrow/triangle ",
+        "help_text": "",
+        "default": false
+    }
+]

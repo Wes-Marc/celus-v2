@@ -1,0 +1,265 @@
+<style>
+  .header-mobile .uk-nav-parent-icon>.uk-parent>a::after {
+    background-image: url(https://f.hubspotusercontent30.net/hubfs/8479636/chevron-right-solid.svg) !important;
+    font-size: 10px;
+    margin-top: 3px;
+  }
+  .header-mobile .uk-nav-parent-icon>.uk-parent.uk-open>a::after {
+    background-image: url(https://f.hubspotusercontent30.net/hubfs/8479636/chevron-down-solid.svg) !important;
+    font-size: 10px;
+    margin-top: 3px;
+  }
+  {% set slugs = request.path|split('/', 4) %}
+  {% if slugs is containing 'contact' or slugs is containing 'demo' or slugs is containing 'ty_white_paper_standardisierung_mithilfe_von_modularisierung' %}
+  .header__container {
+    background: #004c97 !important;
+  }
+  {% endif %}
+  {% if slugs is containing 'blog' %}
+  .lang_switcher, .swicher_divider, .switcher_mobile {
+/*     display: none; */
+
+  }
+  {% endif %}
+
+</style>
+<script>
+  console.log("header is just working fone ???")
+</script>
+<header  class="uk-position-relative">
+  <div class="header__container " style="background: transparent;">
+    <div class="content-wrapper">
+      <div class="uk-visible@m">
+        <nav class="uk-navbar-container uk-navbar-transparent" uk-navbar="dropbar: true; boundary-align:true; duration:0;" style="position: initial;">
+          <div class="uk-navbar-left">
+            <a href="{{ module.home_url.href }}">
+              <img width="175" height="30" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/Logo Design White.svg') }}" alt="Celus logo"> 
+            </a>
+          </div>
+          <div class="uk-navbar-right">
+            <ul class="uk-navbar-nav">
+              {% for item in module.navigation%}
+              <li style="position: relative;">
+                <a 
+                   {% if item.mega_menu_active%}
+                   href="#"
+                   {% else %}
+                   href="{{ item.url.href }}"
+                   {% endif %}
+                   style="font-size: 15px;"
+                   class="navigation_title color-white"
+
+                   >
+                  {{item.nav_name|title }}
+                  {% if item.mega_menu_active%}
+                  <span uk-icon="chevron-right"></span>
+                  {% endif %}
+                  </a>
+                {% if item.mega_menu_active %}
+                <div class="uk-navbar-dropdown uk-navbar-dropdown-boundary uk-navbar-dropdown-dropbar header_navbar background-primary-white nav-{{item.mega_menu_type}} {% if item.featured_content == true %} mega-menu{% endif %}"  style="{% if item.featured_content == true %}min-width:577px{% endif %}" >
+                  <div class="uk-width-1-1 uk-flex-center {% if item.featured_content == true %}uk-flex uk-child-width-1-2 {% endif %}">
+                    <ul class="uk-nav uk-navbar-dropdown-nav uk-flex uk-flex-column uk-flex-start uk-flex-middle">
+                      {% if item.mega_menu_type == 'mega' %}
+                      {% for menu in item.mega_menu%}
+                      <li class="nav_element uk-position-relative uk-text-center" style="{% if item.featured_content == true && loop.last %}border: none;{% endif %}">
+                        <a href="{{menu.url.href}}" style="text-decoration: none;"> 
+                          <div class="uk-flex uk-flex-column nav_item">
+                            <p class="color-primary-blue text" >{{menu.menu_name}} </p>
+                          </div>
+                        </a>
+                      </li>
+                      {% endfor %}
+                      {% endif %}
+                      {% if item.mega_menu_type == 'table' %}
+                      <li class="nav_element uk-position-relative uk-text-center" style="{% if item.featured_content == true && loop.last %}border: none;{% endif %}">
+                        
+                          <div class="uk-flex uk-flex-row nav_item">
+                            <div class="nav-table-column nav-column-one">
+                            {% for menu in item.column_one %}
+                            {% if loop.index <= 1 %}
+                            <div class="label">
+                            {{menu.menu_name}}
+                            </div>
+                            {% endif %}
+                            {% if loop.index > 1 %}
+                            <a href="{{menu.url.href}}" style="text-decoration: none;">
+                            <div class="uk-flex uk-flex-column nav_item">
+                              <p class="color-primary-blue text" >{{menu.menu_name}} </p>
+                            </div>
+                            </a>
+                            {% endif %}
+                            {% endfor %}
+                            
+                            </div>
+                            <div class="nav-table-column nav-column-two">
+                            {% for menu in item.column_two %}
+                            {% if loop.index <= 1 %}
+                            <div class="label">
+                            {{menu.menu_name}}
+                            </div>
+                            {% endif %}
+                            {% if loop.index > 1 %}
+                            <a href="{{menu.url.href}}" style="text-decoration: none;">
+                            <div class="uk-flex uk-flex-column nav_item">
+                              <p class="color-primary-blue text" >{{menu.menu_name}} </p>
+                            </div>
+                            </a>
+                            {% endif %}
+                            {% endfor %}
+                            </div>
+                          </div>
+                        
+                      </li>
+                      {% endif %}
+                      
+                    </ul>
+                    {% if item.featured_content == true %}
+                    <div class="nav-featured-element uk-flex uk-flex-column uk-flex-center">
+                      <div class="uk-width-1-1 uk-text-center">
+                        <img class="uk-border-rounded" style="border-radius: 2px;" src="{{item.featured_content_group.image.src}}" alt="{{item.featured_content_group.image.alt}}" loading="lazy"/>
+                      </div>                         
+                       <div class="uk-width-1-1 uk-text-center" style="margin-top:15px; margin-bottom: 15px;">
+                          <p style="color: #444; font-size: 15px; font-weight: bold; line-height:1.333; "  class="uk-margin-remove">{/page/1{i  class="uk-margin-remove">{/page/2{i  class="uk-margin-remove">{/page/3{item.featured_content_group.description}} </p>
+                        </div>
+                      <div class="uk-text-center mega-menu-cta">
+                        {% cta guid="{{ item.featured_content_group.cta_field }}" %} 
+                      </div>
+                    </div>
+                    {% endif %}                   
+                  </div>
+                </div>
+                {% endif %}							
+              </li>
+              {% endfor %}
+								{% set path = request.path|split('/', 0) %}
+								{% set pathTag = path[2] %}
+							
+              <li class="cta_header_desktop"> <span>{% cta guid="{{ module.cta_header_desktop }}" %} </span></li>
+              <li class="{% if content.language.languageTag == 'en' || language  == 'en' %} switcher_active {% else %} lang_switcher {% endif %}">{% if request.path == '/blog' || request.path == '/en/blog' || request.path == '/en/blog/page/1' || request.path == '/en/blog/page/2' || request.path == '/en/blog/page/3'|| request.path == '/en/blog/page/4' || request.path == '/de/blog' || request.path == '/de/blog/page/1' || request.path == '/de/blog/page/2' || request.path == '/de/blog/page/3' || pathTag == 'tag' %}<a href="https://www.celus.io/en/blog?hsLang=en"style="padding-right: 5px;">EN</a>{% else %}<a href="https://{{request.domain}}/{{ content.translated_content['en'].slug || content.slug }}?hsLang=en" style="padding-right: 5px;">EN</a>{% endif %}</li>
+              <li class="swicher_divider"><p style="margin: 0; display: flex;justify-content: center;align-items: center;box-sizing: border-box;min-height: 80px;font-size: .875rem;color: #fff;">|</p></li>
+              <li class="{% if content.language.languageTag == 'de' || language  == 'de' %} switcher_active {% else %} lang_switcher {% endif %}">
+               {% if request.path == '/blog' || request.path == '/en/blog' || request.path == '/de/blog' || pathTag == 'tag' %}
+                    <a data-language="de" href="https://www.celus.io/de/blog?hsLang=de"style="padding-left: 5px;">DE</a>
+               {% else %}<a  data-language="de" href="https://{{request.domain}}/{{ content.translated_content['de'].slug || content.slug }}?hsLang=de" style="padding-left: 5px;">DE</a>
+               {% endif %}
+              </li>
+       
+						</ul> 
+          </div>
+        </nav>
+      </div>
+      <div class="uk-hidden@m header-mobile">
+        <nav class="uk-navbar-container uk-navbar-transparent uk-navbar" uk-navbar="">
+          <div class="uk-navbar-left">
+            <a href="{{ module.home_url.href }}">
+              <img width="175" height="30" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/Logo Design White.svg') }}" alt="Celus logo"> 
+            </a>
+          </div>
+          <div class="uk-navbar-right">
+            <a class="uk-navbar-toggle uk-icon uk-navbar-toggle-icon" uk-toggle="target: #offcanvas-nav" href="#"><img width="40" height="40" class="" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/Icon Burger.svg') }}" alt="Menu icon"></a>
+            <div id="offcanvas-nav" uk-offcanvas="overlay: true; flip: true;">
+              <div class="uk-offcanvas-bar">
+                <button class="uk-offcanvas-close" type="button"><img class="uk-preserve" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/Icon X.svg') }}" alt="Close icon"></button>
+                <a href="/home">
+                  <img width="175" height="30" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/Logo.svg') }}" alt="Celus logo"> 
+                </a>
+                <ul class="uk-nav uk-nav-default uk-margin-medium-top uk-nav-parent-icon" uk-nav>
+                  {% for item in module.navigation %}
+                  {% if item.mega_menu_active %}
+                  
+                  <li class="uk-parent">
+                    <a style="color: #000 !important; font-size: 16px;" href="{{ item.url.href }}">{{ item.nav_name }}</a>
+
+                    <ul class="uk-nav-sub nav-{{item.mega_menu_type}}">
+                      
+                      {% if item.mega_menu_type == 'table' %}
+                      <li class="nav_element uk-position-relative uk-text-center" style="{% if item.featured_content == true && loop.last %}border: none;{% endif %}">
+                        
+                          <div class="uk-flex uk-flex-column nav_item">
+                            <div class="nav-table-column nav-column-one">
+                            {% for menu in item.column_one %}
+                            {% if loop.index <= 1 %}
+                            <div class="label">
+                            {{menu.menu_name}}
+                            </div>
+                            {% endif %}
+                            {% if loop.index > 1 %}
+                            <a href="{{menu.url.href}}">
+                            <div class="uk-flex uk-flex-column nav_item">
+                              <p class="color-primary-blue text" >{{menu.menu_name}} </p>
+                            </div>
+                            </a>
+                            {% endif %}
+                            {% endfor %}
+                            
+                            </div>
+                            <div class="nav-table-column nav-column-two">
+                            {% for menu in item.column_two %}
+                            {% if loop.index <= 1 %}
+                            <div class="label">
+                            {{menu.menu_name}}
+                            </div>
+                            {% endif %}
+                            {% if loop.index > 1 %}
+                            <a href="{{menu.url.href}}">
+                            <div class="uk-flex uk-flex-column nav_item">
+                              <p class="color-primary-blue text" >{{menu.menu_name}} </p>
+                            </div>
+                            </a>
+                            {% endif %}
+                            {% endfor %}
+                            </div>
+                          </div>
+                        
+                      </li>
+                      {% endif %}
+                      {% if item.mega_menu_type == 'mega' %}
+                      {% for row in item.mega_menu %}
+                      <li class="submenu-item"><a style="color: #000 !important;" href="{{ row.url.href }}">{{ row.menu_name }}</a></li>
+                      {% endfor %}
+                      {% endif %}
+                      
+                        {% if item.featured_content == true %}
+                        <li class="submenu-item">
+                          <div class="nav-featured-mobile">
+                            <div class="uk-width-1-1 uk-text-left">
+                              <img class="uk-border-rounded" style="border-radius: 2px;" src="{{item.featured_content_group.image.src}}" alt="{{item.featured_content_group.image.alt}}"/>
+                            </div>                         
+                             <div class="uk-width-1-1 uk-text-left" style="margin-top:15px; margin-bottom: 15px;">
+                                <p style="color: #000;" class="uk-margin-remove">{{item.featured_content_group.description}} </p>
+                              </div>
+                            <div class="uk-text-left mega-menu-cta">
+                              {% cta guid="{{ item.featured_content_group.cta_field }}" %} 
+                            </div>
+                          </div>
+                          </li>
+                        {% endif %}
+                      
+                    </ul>
+                  </li>
+                  {% else %}
+                  <li>
+                    <a style="color: #000 !important; font-size: 16px;" href="{{ item.url.href }}">{{ item.nav_name }}</a>
+                  </li>
+                  {% endif %}
+                  <hr style="border-bottom: 2px solid #cbd6e8; width: 100% !important; margin-top: 10px; margin-bottom: 10px;">
+                  {% endfor %}
+                  <li style="margin-top: 20px;" class="uk-flex uk-flex-center uk-margin-auto">{% cta guid="{{ module.cta_header_mobile }}" %}</li>
+                  <li style="color: #004C98 !important;font-size: 16px;" class="uk-margin-top uk-text-center switcher_mobile">
+                    <a href="https://{{request.domain}}/{{ content.translated_content['en'].slug || content.slug }}?hsLang=en"
+                       style="color: #000 !important; font-size: 16px; display: inline-block; padding-right: 5px;{% if content.language.languageTag == 'de' %} opacity: 0.3 {% endif %}"
+                       >EN</a>
+                    |
+                    <a data-language="de" href="https://{{request.domain}}/{{ content.translated_content['de'].slug || content.slug }}?hsLang=de"
+                       style="color: #000 !important; font-size: 16px; display: inline-block; padding-left: 5px; {% if content.language.languageTag == 'en' %} opacity: 0.3 {% endif %}"
+                       >DE</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>

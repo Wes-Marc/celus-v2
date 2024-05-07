@@ -1,0 +1,74 @@
+{# HubDB query #}
+{% set query = 'type='~module.resources_type~'&orderBy=-featured_on_resource_page&orderBy=-date_published'%}
+{% set resources = hubdb_table_rows(module.resources_table, query) %}
+
+{# Translation #}
+{% if group.language == 'de' %}
+    {% set seeMore = 'Mehr erfahren' %}
+    {% set exploreMore = 'Mehr erfahren' %}
+{% else %}
+    {% set seeMore = 'See more' %}
+    {% set exploreMore = 'Explore more' %}
+{% endif %}
+
+
+<div class="content-wrapper">
+    <section class="resources">
+        {% for resource in resources %}
+            {% if loop.first %}
+                {# Latest or featured resource #}
+                <div class="latest-resource resource">
+                    <div class="image-wrapper">
+                        <img width="714" height="437" src="{{ resource.image.url }}" alt="{{ resource.title }}" loading="lazy" class="resource-image">
+                    </div>
+                    <div class="resource-content-wrapper">
+                        <a class="resource-title" href="{{ resource.link }}">
+                            <h2>{{ resource.title }}</h2>
+                        </a>
+                        <p class="resource-description">
+                            {{ resource.description|truncatehtml(155) }}
+                        </p>
+                        <a href="{{ resource.link }}" class="resource-button">
+                            {{ seeMore }}
+                        </a>       
+                    </div>
+                </div>
+
+                {% if loop.length > 1 %}
+                    {# Separator (only shown if there is more than one resource) #}
+                    <div class="separator"> 
+                        <p class="separator-text">
+                            {{ exploreMore }}
+                        </p>
+                        <hr class="separator-line">
+                        <a class="separator-link" href="#resource-grid">
+                            <div></div>
+                        </a>
+                    </div>
+                    <span class="anchor" id="resource-grid"></span>
+                {% endif %}
+
+                <div class="resource-grid">
+            {% else %}
+                    {# Other resources #}
+                    <div class="resource">
+                        <div class="image-wrapper">
+                            <img width="714" height="437" src="{{ resource.image.url }}" alt="{{ resource.title }}" loading="lazy" class="resource-image">
+                        </div>
+                        <div class="resource-content-wrapper">
+                            <a class="resource-title" href="{{ resource.link }}">
+                                <h2>{{ resource.title }}</h2>
+                            </a>
+                            <p class="resource-description">
+                                {{ resource.description|truncatehtml(155) }}
+                            </p>    
+                        </div>
+                    </div>
+            {% endif %}
+
+            {% if loop.last %}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </section>
+</div>

@@ -1,0 +1,95 @@
+<div class="webinar-hero" style="background-color:{{ module.webinar_bg_color.color }}">
+    <div class="webinar-cnt">
+        <div class="webinar-text">
+            {% inline_rich_text field="hero_text" value="{{ module.hero_text }}" %}  
+        </div>
+        <div class="webinar-photo" style="background-image: url('{{ module.hero_image.src }}')">
+    <!--         <img src="{{ module.hero_image.src }}" alt="{{ module.hero_image.alt }}" {{ loadingAttr }} {{ sizeAttrs }}> -->
+            {% if module.badge_visibility %}
+        <!-- HTML to show when checked -->
+            <div class="name-badge">
+                <span style="font-size:20px">Hosted by {{ module.webinar_host_name }}</span><br />
+                <span style="font-size:15px">{{ module.webinar_host_title }}</span>
+            </div>
+            {% endif %}  
+            
+        </div>
+    </div>
+</div>
+
+
+{% if module.blue_band.blue_bar_visibility %}
+	<!-- HTML to show when checked -->
+<div class="webinar-band">
+    <div class="webinar-band-cnt">
+        <div class="webinar-info-cnt">
+            <img width="45" height="50" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Webinars/Date%20Icon.svg" alt="Calendar icon">
+            <span>{{ module.blue_band.webinar_date }}</span>
+        </div>
+        <div class="webinar-info-cnt">
+            <img width="50" height="50" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Webinars/Time%20Icon.svg" alt="Clock icon">
+            <span>{{ module.blue_band.webinar_time }}</span>
+        </div>
+        <div class="webinar-info-cnt">
+            <img width="40" height="45" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Webinars/Person%20Icon.svg" alt="Person icon">
+            <span>{{ module.blue_band.webinar_host }}</span>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if module.structured_data != "disabled" %}
+    {% set title = module.hero_text|split("\n")|first|striptags %}
+    {% set description = module.hero_text|split("\n",2)|last|striptags %}
+{% endif %}
+
+{% if module.structured_data == "article" %}
+    {% require_js position="head" %}
+        <script type="application/ld+json">
+            {
+                "@context": "http://schema.org",
+                "@type": "Article",
+                "mainEntityOfPage":{
+                    "@type":"WebPage",
+                    "@id":"{{ request.full_url }}"
+                },
+                "headline": "{{ title }}",
+                "image": {
+                    "@type": "ImageObject",
+                    "url": "{{ module.hero_image.src }}"
+                },
+                "author": {
+                    "@type": "Organization",
+                    "name": "CELUS",
+                    "url": "https://www.celus.io/en/blog/author/celus-team"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "CELUS",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://7288952.fs1.hubspotusercontent-na1.net/hubfs/7288952/celus_logo_2021/celus_logo.png"
+                    },
+                    "sameAs": "https://www.celus.io"
+                },
+                "description": "{{ description }}"
+            }
+        </script>
+    {% end_require_js %}
+{% elif module.structured_data == "course" %}
+    {% require_js position="head" %}
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Course",
+                "name": "{{ title }}",
+                "description": "{{ description }}",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "CELUS",
+                    "sameAs": "https://www.celus.io"
+                }
+            }
+        </script>
+    {% end_require_js %}
+{% endif %}

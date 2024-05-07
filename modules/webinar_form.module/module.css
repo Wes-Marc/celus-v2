@@ -1,0 +1,82 @@
+.webinar_form form .hs_position {
+    width: 48%;
+    float: left;
+}
+
+.webinar_form form .hs_company {
+    width: 100%;
+    float: right;
+}
+
+.webinar_form form .hs_availability {
+    clear: both;
+}
+
+.webinar_form form .legal-consent-container .input .inputs-list {
+    margin: 0;
+    max-width: unset;
+}
+
+.webinar_form form .legal-consent-container .hs-form-booleancheckbox {
+    padding-left: 0;
+}
+
+.webinar_form form .hs_availability .hs-dateinput input {
+    width: 100%;
+    clear: both;
+}
+
+.webinar_form form .hs_availability .hs-dateinput:before {
+    content: none;
+}
+
+.webinar_form form .hs_language_preference {
+    width: 48%;
+    float: left;
+}
+
+.webinar_form form .hs_language_preference .input ul {
+    display: flex;
+}
+
+.webinar_form form .hs_submit .actions input {
+    width: 100%;
+    background-color: rgb(0, 76, 151) !important;
+    border-color: rgb(0, 76, 151) !important;
+}
+
+.webinar_form form .hs_submit .actions input:hover {
+    background-color: rgb(78, 195, 247) !important;
+    border-color: rgb(78, 195, 247) !important;
+    color: rgb(255, 255, 255) !important;
+}
+
+.webinar_form form .hs_country_dropdown {
+    width: 50%;
+    float: right;
+}
+
+.webinar_form form .input select,
+.webinar_form form .input textarea {
+    border-radius: 2px;
+}
+
+.webinar_form form .input input[type="email"] {
+    clear: both;
+}
+
+
+hr.full-width {
+    border-top: 2px solid #cbd6e8;
+    width: 100%;
+    border-radius: 2px;
+    margin: 30px auto;
+}
+
+.webinar_form_left h3 {
+    font-size: 56px;
+}
+
+.webinar_form_left p {
+    font-size: 20px;
+}

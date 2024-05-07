@@ -1,0 +1,77 @@
+.uk-sticky-placeholder {
+    display: none;
+}
+
+#header {
+    --gradient-white: #ffffff00;
+    width: 100% !important;
+    background-size: 100% 200%;
+    background-image: linear-gradient(to bottom, var(--gradient-white) 50%, #002850 50%);
+    transition: background-position 0.4s ease-in-out, color 0.4s ease-in-out;
+    z-index: 999;
+}
+
+#header.uk-sticky.uk-active {
+    --gradient-white: #fff;
+    background-position: 0 100%;
+}
+
+#header.uk-sticky.menu-active,
+#header.uk-sticky.uk-active.menu-active {
+    --gradient-white: #fff;
+    background-position: 0 0;
+}
+
+.header-content {
+    --background-color: #fff;
+    --content-color: #172335;
+    --header-height: 72px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    height: var(--header-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #172335;
+    overflow: hidden;
+}
+
+#header.uk-sticky.uk-active .header-content {
+    --background-color: #002850;
+    --content-color: #fff;
+}
+
+#header.uk-sticky.uk-active.menu-active .header-content {
+    --background-color: #fff;
+    --content-color: #172335;
+}
+
+.header-content .left .logo .vector {
+    width: 140px;
+    height: 40px;
+}
+
+.header-content .left .logo .vector svg {
+    width: 140px;
+    height: 40px;
+}
+
+.header-content .left .logo .vector svg .logo-b,
+.header-content .left .logo .vector svg .logo-d {
+    transition: fill 0.2s ease-in-out;
+}
+
+#header.uk-sticky.uk-active:not(.menu-active) .left .logo .vector svg .logo-b,
+#header.uk-sticky.uk-active:not(.menu-active) .left .logo .vector svg .logo-d {
+    fill: var(--content-color);
+}
+
+@media (min-width: 1200px) {
+    .header-content {
+        justify-content: flex-start;
+    }
+
+    .header-content .left {
+        margin-right: 48px;
+    }
+}

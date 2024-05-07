@@ -1,0 +1,104 @@
+{# Macros #}
+{% macro typeName(type) %}{{ type.name|split(';')|first }}{% endmacro %}
+
+{% macro typeId(type) %}{{ type.name|split(';')|last }}{% endmacro %}
+
+{# Get types availible at the hubdb table. #}
+{% set table = hubdb_table(module.hubdb_faq_table) %}
+{% set columns = table.columns %}
+{% set typesObj = {} %}
+{% for column in columns %}
+    {% if column.name == 'type' %}
+        {% do typesObj.update({types: column.options}) %}
+    {% endif %}
+{% endfor %}
+{% set types = typesObj.types %}
+
+{% if content.language.languageTag == 'de' %}
+    {% set locales = {
+        'search': 'Suche',
+        'search_results': 'Suchergebnis für '
+    } %}
+{% else %}
+    {% set locales = {
+        'search': 'Search',
+        'search_results': 'Search results for '
+    } %}
+{% endif %}
+
+<section class="faq">
+    <div class="top">
+        <div class="type-selector">
+            {% for type in types %}
+                <a href="#{{typeId(type)}}" class="selector">{{ typeName(type) }}</a>
+            {% endfor %}
+        </div>
+        <form class="search-form" id="search">
+            <input class="search-input" placeholder="{{ locales.search }}">
+            <button type="submit" class="search-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#004C97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </form>
+    </div>
+    <div class="bottom">
+        <div class="categories">
+            <h2 class="search-title">{{ locales.search_results }} “<span id="search-query"></span>”</h2>
+            <div class="no-results-message">
+                <h2 class="title">{{ module.no_results_title }}</h2>
+                <div class="description">{{ module.no_results_text }}</div>
+                <img src="{{ get_asset_url('../../images/no-results.png') }}" loading="lazy" class="image" alt="Illustration for no results found">
+            </div>
+            {% for type in types %}
+                <div class="category">
+                    <div id="{{ typeId(type) }}" class="section-anchor"></div>
+                    <h2 class="title">{{ typeName(type) }}</h2>
+                    <div class="questions">
+                        {% set questions = hubdb_table_rows(module.hubdb_faq_table,"type__in=" ~ type.id) %}
+                        {% for question in questions %}
+                            <div class="question-card visible">
+                                <div class="question">
+                                    <h3 class="question-text">{{ question.question }}</h3>
+                                    <div class="question-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004C97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>                                </div>
+                                    </div>
+                                <div class="answer">{{ question.answer }}</div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% set is_first = 0 %}
+{% set schema_questions = hubdb_table_rows(module.hubdb_faq_table, '') %}
+{% require_js position="head" %}
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {% for item in schema_questions %} 
+                    {% if is_first == 0 %} 
+                        {% set is_first = 1 %} 
+                    {% else %}
+                        , 
+                    {% endif %} 
+                    {
+                        "@type": "Question",
+                        "name": "{{ item.question }}",
+                        "acceptedAnswer": 
+                        {
+                            "@type": "Answer",
+                            "text": "{{ item.answer|escape|striptags }}"
+                        }
+                    }   
+                {% endfor %}
+            ]
+        }
+    </script>
+{% end_require_js %}

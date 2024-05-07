@@ -1,0 +1,33 @@
+<section class="two-column-download content-wrapper">
+    <div class="main-content">
+        <div class="text-content">
+            <h3 class="small-title"> {{ module.smalltitle }} </h3>
+            {% if module.h1 %}
+                <h1 class="title heading-2"> {{ module.title }} </h1>
+            {% else %}
+                <h2 class="title heading-2"> {{ module.title }} </h2>
+            {% endif %}
+            <div class="description">
+                {{ module.description }}
+            </div>
+            <div class="cta"> {% cta guid={{ module.cta }}}%} </div>
+        </div>
+        <div class="download-column">
+            {% for card in module.cards %}
+            <a href="{{ card.downloadtype_link.url.href }}" target="_blank">
+                <div class="download-card">
+                    <span class="card-title"> {{ card.cardtitle }} </span>
+                    <span class="card-subtitle"> {{ card.cardsubtitle}} </span>
+                    <h4> {{ card.downloadtype }} </h4>
+                    <span class="card-description"> {{ card.carddescription }} </span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if module.show_line %}
+    <hr class="hr">
+    {% endif %}
+
+</section>

@@ -1,0 +1,54 @@
+{% require_css %}
+    <style>
+        {% scope_css %}
+            
+            {# Section hr #}
+
+            {% if module.show_hr %}
+                .post-w-featured {
+                    border-bottom: 1px solid var(--grey-200);
+                    padding-bottom: 1.5rem;
+                }
+            {% endif %}
+        {% end_scope_css %}
+    </style>
+{% end_require_css %}
+
+<section class="post-w-featured content-wrapper">
+    {% for post in module.posts %}
+        {% set data = content_by_id(post.post_url.url.content_id) %}
+        <div class="post-w-featured__card">
+            <div class="post-w-featured__media">
+                <a href="{{ data.absolute_url }}" class="post-w-featured__media-link">
+                    <img
+                        class="post-w-featured__image"
+                        src=" {{ data.featured_image }}"
+                        alt="{{ data.title }}"
+                        srcset="
+                            {{ resize_image_url(data.featured_image, 0, 0, 500) }} 425w,
+                            {{ resize_image_url(data.featured_image, 0, 0, 700) }} 546w,
+                        "
+                        sizes="
+                            (max-width: 425px) 425px,
+                            546px,
+                        "
+                        width="546"
+                        height="364"
+                    />
+                </a>
+            </div>
+            <div class="post-w-featured__post">
+                <time class="post-w-featured__date" datetime="{{ data.publish_date|format_datetime('YYYY-MM-dd') }}">{{ data.publish_date|format_datetime("MMMM dd, yyyy") }}</time>
+                <h3 class="post-w-featured__title">
+                    <a class="post-w-featured__title-link" href="{{ data.absolute_url }}">
+                        {{ data.title }}
+                    </a>
+                </h3>
+                <p class="post-w-featured__description">{{ data.meta_description }}</p>
+                {% if post.add_cta %}
+                    <div class="post-w-featured__cta"> {{ cta(post.post_cta) }} </div>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</section>

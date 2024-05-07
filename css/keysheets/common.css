@@ -1,0 +1,8 @@
+/* General elements used over mutliple modules */
+
+.hr {
+    max-width: 1140px;
+    border-top: 1px solid;
+    color: #cdd6e8;
+    border-radius: 0;
+}

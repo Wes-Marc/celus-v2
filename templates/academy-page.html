@@ -1,0 +1,18 @@
+<!--
+templateType: page
+isAvailableForNewContent: true
+label: Academy page
+screenshotPath: ../images/template-previews/academy.png
+-->
+{% extends "./layouts/base.html" %}
+{% set header_background = 'blue' %}
+{% block body %}
+    <div class="body-container-wrapper">
+        {% dnd_area 'dnd_area' class='body-container body-container--home', label='Main section' %}
+            {% dnd_section full_width=true,  padding={'top':88 , 'bottom':56,'left':0,'right':0}   %}
+                    {% dnd_module  path="/celus-redesign-2020/themes/celus-theme/modules/video-grid - 2022" %}
+                    {% end_dnd_module %}
+            {% end_dnd_section %}
+        {% end_dnd_area %}
+    </div>
+{% endblock body %}

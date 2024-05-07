@@ -1,0 +1,38 @@
+.corners-top {
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+}
+
+.corners-bottom {
+    border-bottom-right-radius: 2px;
+    border-bottom-left-radius: 2px;
+}
+
+.hr-bottom {
+    margin-right: 0 !important;
+    margin-left: auto !important;
+}
+
+.hr-top {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+}
+
+.background-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    object-fit: cover;
+}
+
+.corners-top .background-image {
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+}
+
+.corners-bottom .background-image {
+    left: 0;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+}

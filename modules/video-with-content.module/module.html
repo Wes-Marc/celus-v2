@@ -1,0 +1,30 @@
+<div class="celus-video-text" style="padding-top: {{module.settings.padding_top}}rem; padding-bottom: {{module.settings.padding_bottom}}rem;">
+    <div class="uk-grid-medium uk-child-width-1-2@l uk-child-width-1-2@m uk-grid uk-flex-center {% if module.settings.reverse %} uk-flex-row-reverse {% endif %}" uk-grid>
+        <div class="video_container {% if module.rounded_corners %} rounded_corners {% endif %}">
+            {% video_player "embed_player" player_id="{{ module.video.player_id }}" %}
+        </div>
+        <div class="content-block uk-flex uk-flex-column uk-flex-center uk-flex-middle">
+            <div class="uk-text-center {% if module.settings.reverse %} uk-text-right@s text-reverse {% else %}uk-text-left@s text {% endif %}" style="{% if module.settings.reverse %} text-align: right; {% else %} text-align: left; {% endif %}">
+                <div>
+                    {{ module.title }}
+                </div>
+                <p style="color: {{ module.text_color.color }};">
+                    {{ module.text_field }}
+                </p>
+            </div>
+            {% if module.small_icon.src %}
+            <div class="celus-video-text__logo uk-text-center uk-grid uk-flex-middle {% if module.settings.reverse %} uk-flex-row-reverse {% endif %}" uk-grid>
+                <div class="uk-width-expand">
+                    <div class="uk-card" style="width:100%; background:{{module.line_color.color}}; height: 1px;"></div>
+                </div>
+                <div class="uk-width-auto">
+                    <div class="uk-card ">
+                        {% set loadingAttr = module.small_icon.loading != 'disabled' ? 'loading="{{ module.small_icon.loading }}"' : '' %}
+                        <img width="150" height="35" {{loadingAttr}} src="{{module.small_icon.src}}" alt="{{module.small_icon.alt}}" style="max-width: 150px; max-height: 35px;">
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>

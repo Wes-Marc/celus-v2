@@ -1,0 +1,23 @@
+.section-header {
+    width: 65%;
+}
+
+.celus .section-header h1 {
+    font-size: 40px;
+    font-weight: 500;
+}
+
+.celus .section-header h1 ~ h2 {
+    font-size: 24px;
+    font-weight: 400;
+}
+
+@media (max-width: 600px) {
+    .celus .section-header h1 {
+        font-size: 24px;
+    }
+
+    .celus .section-header h1 ~ h2 {
+        font-size: 20px;
+    }
+}

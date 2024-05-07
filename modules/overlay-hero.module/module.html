@@ -1,0 +1,12 @@
+<section class="overlay-module hero">
+    <div class="background-img">
+        <img src="{{ module.background_image.src }}" alt="{{ module.background_image.alt }}" width="1140" height="560" {{ module.background_image.loading != 'disabled' ? 'loading="{{ module.background_image.loading }}"' : '' }}/>
+    </div>
+    <div class="overlay-banner"></div>
+    <div class="content-wrapper">
+        <span class="small-title"> {{ module.small_title }}</span>
+        <h1 class="title"> {{ module.title }} </h1>
+        <p class="description heading-6">{{ module.description }}</p>
+    </div>
+    <div class="bg-gradient"></div>
+</section>

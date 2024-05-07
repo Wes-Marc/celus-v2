@@ -1,0 +1,182 @@
+[
+    {
+        "name": "texts",
+        "label": "Titles",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "small_title",
+                "label": "Small title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "title",
+                "label": "Title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": true,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    },
+    {
+        "name": "carousel",
+        "label": "Carousel",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "slides",
+                "label": "Slides",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": 1,
+                    "max": null,
+                    "sorting_label_field": null,
+                    "default": 1
+                },
+                "children": [
+                    {
+                        "name": "slide_type",
+                        "label": "Choose a slide type:",
+                        "required": false,
+                        "locked": false,
+                        "display": "select",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "choices": [
+                            ["icons", "Icons"],
+                            ["text", "Texts"]
+                        ],
+                        "type": "choice",
+                        "placeholder": "",
+                        "default": null
+                    },
+                    {
+                        "name": "icons",
+                        "label": "Icons",
+                        "required": false,
+                        "locked": false,
+                        "occurrence": {
+                            "min": 1,
+                            "max": null,
+                            "sorting_label_field": null,
+                            "default": 1
+                        },
+                        "children": [
+                            {
+                                "name": "icon_img",
+                                "label": "Image",
+                                "required": false,
+                                "locked": false,
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "responsive": true,
+                                "resizable": true,
+                                "show_loading": true,
+                                "type": "image",
+                                "default": {
+                                    "size_type": "auto",
+                                    "src": "../../images/grayscale-mountain-icon.png",
+                                    "alt": null,
+                                    "loading": "disabled"
+                                }
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": [],
+                        "visibility": {
+                            "controlling_field_path": "carousel.slides.slide_type",
+                            "controlling_value_regex": "icons",
+                            "operator": "EQUAL"
+                        }
+                    },
+                    {
+                        "name": "testimonial",
+                        "label": "Testimonial",
+                        "required": false,
+                        "locked": false,
+                        "type": "richtext",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": null,
+                        "visibility": {
+                            "controlling_field_path": "carousel.slides.slide_type",
+                            "controlling_value_regex": "text",
+                            "operator": "EQUAL"
+                        }
+                    },
+                    {
+                        "name": "author",
+                        "label": "Author",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": null,
+                        "visibility": {
+                            "controlling_field_path": "carousel.slides.slide_type",
+                            "controlling_value_regex": "text",
+                            "operator": "EQUAL"
+                        }
+                    },
+                    {
+                        "name": "job_title",
+                        "label": "Author's job title",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": null,
+                        "visibility": {
+                            "controlling_field_path": "carousel.slides.slide_type",
+                            "controlling_value_regex": "text",
+                            "operator": "EQUAL"
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": []
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    }
+]

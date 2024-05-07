@@ -1,0 +1,87 @@
+[
+    {
+        "name": "hubdb_video_table",
+        "label": "HubDB Video table",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "hubdbtable",
+        "placeholder": "",
+        "default": null
+    },
+    {
+        "name": "all",
+        "label": "\"All\" text",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "The word for \"all\" in the page's language. Used for the type selection.",
+        "type": "text",
+        "placeholder": "",
+        "default": "All"
+    },
+    {
+        "name": "no_videos_title",
+        "label": "No videos on category title",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "The title text used when there are no videos in the selected type.",
+        "type": "text",
+        "placeholder": "",
+        "default": "No videos found"
+    },
+    {
+        "name": "no_videos_description",
+        "label": "No videos on category description",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "The description text used when there are no videos in the selected type.",
+        "type": "richtext",
+        "enabled_features": ["link"],
+        "placeholder": "",
+        "default": "Unfortunately, there are no videos currently availible in this category. Try another category."
+    },
+    {
+        "name": "multiple",
+        "label": "Use this module more than once in this page?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "To use this module more than once in this page, it needs to have a unique name",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "section_name",
+        "label": "Section name",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "Only one word, no spaces",
+        "help_text": "",
+        "default": null,
+        "visibility": {
+            "controlling_field": "multiple",
+            "controlling_value_regex": "true",
+            "operator": "MATCHES_REGEX"
+        }
+    },
+    {
+        "name": "chapters",
+        "label": "Chapters button text",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "The text used when there are chapters in a video.",
+        "type": "text",
+        "placeholder": "",
+        "default": "Chapters"
+    }
+]

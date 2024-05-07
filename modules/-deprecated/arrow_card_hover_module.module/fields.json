@@ -1,0 +1,87 @@
+[
+    {
+        "id": "1158cd4f-5c63-a3ed-b6bc-46ece4880115",
+        "name": "first_text",
+        "label": "First Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "  Requirements specification"
+    },
+    {
+        "id": "fc6e41ed-48c3-9067-274c-84eeca2e3fa9",
+        "name": "process_cards",
+        "label": "Arrow Cards",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": null,
+            "max": 5,
+            "sorting_label_field": "36a2aff1-58df-959a-b891-cfe8afc5851e",
+            "default": 5
+        },
+        "children": [
+            {
+                "id": "a917fe51-61c1-58d3-ce2f-91a2c7cdd336",
+                "name": "title",
+                "label": "Title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Function specification"
+            },
+            {
+                "id": "925dc5d6-9653-d2e4-19fa-654b796f169f",
+                "name": "text",
+                "label": "Text",
+                "required": false,
+                "locked": false,
+                "type": "richtext",
+                "default": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": [
+            {
+                "title": "Function specification",
+                "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            },
+            {
+                "title": "Function specification",
+                "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            },
+            {
+                "title": "Function specification",
+                "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            },
+            {
+                "title": "Function specification",
+                "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            },
+            {
+                "title": "Function specification",
+                "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            }
+        ]
+    },
+    {
+        "id": "9db11a6f-58cb-3b05-4c33-4f32f3239ac5",
+        "name": "last_text",
+        "label": "Last Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Production"
+    }
+]

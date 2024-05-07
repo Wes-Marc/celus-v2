@@ -1,0 +1,111 @@
+[
+    {
+        "name": "cards",
+        "label": "Cards",
+        "required": true,
+        "locked": false,
+        "occurrence": {
+            "min": 2,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "title",
+                "label": "Title",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Be curious"
+            },
+            {
+                "name": "description",
+                "label": "Description",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "We learn and explore new solutions on a daily basis, to drive growth and success."
+            },
+            {
+                "name": "icon_type",
+                "label": "Icon type",
+                "id": "icon_type",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                    ["svg", "SVG"],
+                    ["image", "Image"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "svg"
+            },
+            {
+                "name": "icon",
+                "label": "Icon SVG code",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "visibility": {
+                    "controlling_field": "icon_type",
+                    "controlling_value_regex": "svg",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                },
+                "default": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"a\" x1=\".5\" x2=\".5\" y2=\"1\" gradientUnits=\"objectBoundingBox\"><stop offset=\"0\" stop-color=\"#08a39f\"/><stop offset=\"1\" stop-color=\"#004c97\"/></linearGradient></defs><g data-name=\"Icon Be curious\"><g data-name=\"Group 29101\"><path data-name=\"Ellipse 12999\" d=\"M32 1a31.008 31.008 0 0 0-12.066 59.564A31.008 31.008 0 0 0 44.066 3.436 30.805 30.805 0 0 0 32 1m0-1A32 32 0 1 1 0 32 32 32 0 0 1 32 0Z\" transform=\"rotate(90 32 32)\" fill=\"url(#a)\"/></g><g data-name=\"Group 29104\"><g data-name=\"Group 29103\" stroke=\"#172335\"><g data-name=\"Group 2238\" fill=\"none\" stroke-linecap=\"round\"><path data-name=\"Path 5999\" d=\"M34.743 12a14.514 14.514 0 0 1 14.5 14.5 1.129 1.129 0 0 0 .118.5l2.466 4.931a1.642 1.642 0 0 1-1.469 2.377h0a1.115 1.115 0 0 0-1.118 1.113v5.576a2.23 2.23 0 0 1-2.23 2.23h-5.576a1.115 1.115 0 0 0-1.115 1.115\"/><path data-name=\"Path 6000\" d=\"M24.707 52c0-6.033-1.248-9.433-2.455-13.942-1.032-3.855-2.006-7.495-2.006-11.561a14.514 14.514 0 0 1 14.5-14.5\"/></g><g data-name=\"Ellipse 13042\" transform=\"translate(12 15.146)\" fill=\"#fff\"><circle cx=\"10\" cy=\"10\" stroke=\"none\" r=\"10\"/><circle cx=\"10\" cy=\"10\" fill=\"none\" r=\"9.5\"/></g></g><path data-name=\"Icon open-question-mark\" d=\"M21.743 19.45a3.2 3.2 0 0 0-2.436.929 3.2 3.2 0 0 0-.764 1.803l1.3.183a1.779 1.779 0 0 1 .4-.972 1.837 1.837 0 0 1 1.5-.535 2.163 2.163 0 0 1 1.58.479 1.228 1.228 0 0 1 .363.929 2.423 2.423 0 0 1-1.089 2.113 4.118 4.118 0 0 0-1.502 3.171v.352h1.3v-.352a2.4 2.4 0 0 1 1.048-2.115 4.136 4.136 0 0 0 1.538-3.169 2.829 2.829 0 0 0-.765-1.985 3.394 3.394 0 0 0-2.473-.831Zm-.648 9.857v1.408h1.3v-1.408Z\" fill=\"#172335\"/></g></g></svg>"
+            },
+            {
+                "name": "img_icon",
+                "label": "Icon",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "Optimal size: 64x64",
+                "responsive": true,
+                "resizable": true,
+                "show_loading": true,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading" : "lazy"
+                },
+                "visibility": {
+                    "controlling_field": "icon_type",
+                    "controlling_value_regex": "image",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    }
+]

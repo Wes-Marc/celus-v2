@@ -1,0 +1,57 @@
+[
+    {
+        "name": "image",
+        "label": "Background Image",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Contact Us"
+    },
+    {
+        "name": "subtitle",
+        "label": "Subtitle",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "We’re here to help and answer any questions you might have. We look forward to hearing from you."
+    },
+    {
+        "name": "form",
+        "label": "Form",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "form",
+        "default": {
+            "response_type": "inline",
+            "message": "Thanks for submitting the form."
+        }
+    }
+]

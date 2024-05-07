@@ -1,0 +1,35 @@
+<div class="full-width-photo-grid">
+    <div class="section-header">
+        {% if module.h1 %}
+            <h1 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                {{ module.title }}
+            </h1>
+        {% else %}
+            <h2 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                {{ module.title }}
+            </h2>
+        {% endif %}
+        <hr style="border-color:rgba({{ module.divider_color.color |convert_rgb }})">
+        {% if module.enable_text %}
+            {% if module.h1 %}
+                <h2 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                    {{ module.text_field }}
+                </h2>
+            {% else %}
+                <h3 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                    {{ module.text_field }}
+                </h3>
+            {% endif %}
+        {% endif %}
+    </div>
+    <div class="photo-grid">
+        {% for photo in module.photos %}
+            <div class="image-wrapper">
+                <img class="image" src="{{ photo.photo.src }}" alt="{{ photo.photo.alt }}" {% if !module.h1 %} loading="lazy" {% endif %} width="375" height="200">
+                {% if !loop.first %}
+                    <div class="shadow"></div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>

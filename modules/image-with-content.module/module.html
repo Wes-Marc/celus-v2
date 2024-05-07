@@ -1,0 +1,147 @@
+{% if module.image_position == 'right' %}
+    {% set invertPos= 'img-w-content--invert-pos' %}
+{% endif %}
+{% unless module.media.object_fit is equalto 'none' %}
+    {% set objectFit = 'img-w-content__image--' ~ module.media.object_fit ~ '-fit' %}
+{% endunless %}
+
+{# Custom CTA Settings #}
+
+{% require_css %}
+    <style>
+        {% scope_css %}
+            .img-w-content__custom-cta {
+                background-color: rgba({{ module.styles.custom_cta_style.cta_color.background.color|convert_rgb }}, {{ module.styles.custom_cta_style.cta_color.background.opacity / 100 }});
+                border-radius: {{ module.styles.custom_cta_style.cta_radius.radius ~ "px" }};
+                {{ module.styles.custom_cta_style.cta_border.border.css }}
+                color: rgba({{ module.styles.custom_cta_style.cta_color.text.color|convert_rgb }}, {{ module.styles.custom_cta_style.cta_color.text.opacity / 100 }});
+                display: inline-block;
+                padding-top: {{ module.styles.custom_cta_style.cta_size.padding.padding.top.value / 16 ~ "rem" }};
+                padding-right: {{ module.styles.custom_cta_style.cta_size.padding.padding.right.value / 16 ~ "rem" }};
+                padding-bottom: {{ module.styles.custom_cta_style.cta_size.padding.padding.bottom.value / 16 ~ "rem" }};
+                padding-left: {{ module.styles.custom_cta_style.cta_size.padding.padding.left.value / 16 ~ "rem" }};
+                text-decoration: none;
+            }
+
+            .img-w-content__custom-cta:hover,
+            .img-w-content__custom-cta:focus {
+                background-color: rgba({{ module.styles.custom_cta_style.cta_settings.hover.color.color|convert_rgb }}, {{ module.styles.custom_cta_style.cta_settings.hover.color.opacity / 100 }});
+                {% if module.styles.custom_cta_style.cta_settings.hover.change_border %}
+                    {{ module.styles.custom_cta_style.cta_settings.hover.border.css }}
+                {% endif %}
+                {% if module.styles.custom_cta_style.cta_settings.hover.change_txt_color %}
+                    color: rgba({{ module.styles.custom_cta_style.cta_settings.hover.txt_color.color|convert_rgb }}, {{ module.styles.custom_cta_style.cta_settings.hover.txt_color.opacity / 100 }});
+                {% endif %}
+            }
+
+            .img-w-content__custom-cta:active {
+                {% if module.styles.custom_cta_style.cta_settings.click.change_color %}
+                    background-color: rgba({{ module.styles.custom_cta_style.cta_settings.click.color.color|convert_rgb }}, {{ module.styles.custom_cta_style.cta_settings.click.color.opacity / 100 }});
+                {% endif %}
+                {% if module.styles.custom_cta_style.cta_settings.click.change_border %}
+                    {{ module.styles.custom_cta_style.cta_settings.click.border.css }}
+                {% endif %}
+                {% if module.styles.custom_cta_style.cta_settings.click.change_txt_color %}
+                    color: rgba({{ module.styles.custom_cta_style.cta_settings.click.txt_color.color|convert_rgb }}, {{ module.styles.custom_cta_style.cta_settings.click.txt_color.opacity / 100 }});
+                {% endif %}
+            }
+        {% end_scope_css %}
+    </style>
+{% end_require_css %}
+
+<section class="img-w-content content-wrapper {{ invertPos }}">
+    {% if module.show_graphism %}
+        <div class="img-w-content__graphism">
+            <svg width="100%" height="100%">
+                <pattern
+                    id="pattern-circles" 
+                    x="0" 
+                    y="0" 
+                    width="20" 
+                    height="20" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse"
+                >
+                    <circle id="pattern-circle" cx="1.5" cy="1.5" r="1.5" fill= "#e4e4e4" />
+                </pattern>
+                
+                <rect id="rect" x="0" y="0" width="100%" height="100%" fill="url(#pattern-circles)" />
+                
+            </svg>
+        </div>
+    {% endif %}
+    <div class="img-w-content__media">
+        {% if module.media.add_img_link %}
+            <a href="{{ module.media.image_url.href }}">
+                <img
+                    class="img-w-content__image {{ objectFit }}"
+                    src="{{ resize_image_url(module.media.image.src, 558) }}"
+                    {{ module.media.image.alt is equalto 'Decorative' ? 'alt=""' : 'alt="{{ module.media.image.alt }}"' }}
+                    height="558"
+                    width="558"
+                    {{ module.media.image.loading != 'disabled' ? 'loading="{{ module.media.image.loading }}"' : '' }}
+                >
+            </a>
+        {% else %}
+            <img
+                class="img-w-content__image {{ objectFit }}"
+                src="{{ resize_image_url(module.media.image.src, 558) }}"
+                {{ module.media.image.alt is equalto 'Decorative' ? 'alt=""' : 'alt="{{ module.media.image.alt }}"' }}
+                height="558"
+                width="558"
+                {{ module.media.image.loading != 'disabled' ? 'loading="{{ module.media.image.loading }}"' : '' }}
+            >
+        {% endif %}
+    </div>
+
+    <div class="img-w-content__content">
+        {% if module.content.small_title %}
+            <p class="img-w-content__small-title">{{ module.content.small_title }}</p>
+        {% endif %}
+
+        {% if module.content.title_link && module.content.title_url.href %}
+            <a class="img-w-content__title-link" href="{{ module.content.title_url.href }}">
+                <h2 class="img-w-content__title">
+                    {{ module.content.title }}
+                </h2>
+            </a>
+        {% else %}
+            <h2 class="img-w-content__title">
+                {{ module.content.title }}
+            </h2>
+        {% endif %}
+
+        {% if module.content.description %}
+            <div class="img-w-content__description">
+                {{ module.content.description }}
+            </div>
+        {% endif %}
+
+        {% if module.ctas.cta or module.ctas.second_cta or module.ctas.add_custom_cta %}
+            <div class="img-w-content__ctas">
+                {% if module.ctas.add_custom_cta %}
+                    <div class="img-w-content__cta">
+                        <a
+                            href="{{ module.ctas.custom_cta_link }}"
+                            class="img-w-content__custom-cta"
+                        >
+                            {{ module.ctas.custom_cta_text }}
+                        </a>
+                    </div>
+                {% endif %}
+                {% if module.ctas.cta %}
+                    <div class="img-w-content__cta">
+                        {% cta guid="{{ module.ctas.cta }}" %}
+                    </div>
+                {% endif %}
+                {% if module.ctas.second_cta %}
+                    <div class="img-w-content__cta">
+                        {% cta guid="{{ module.ctas.second_cta }}" %}
+                    </div>
+                {% endif %}    
+            </div>
+        {% endif %}
+    </div>
+
+    {% if module.hr %}
+        <hr class="img-w-content__hr">
+    {% endif %}
+</section>

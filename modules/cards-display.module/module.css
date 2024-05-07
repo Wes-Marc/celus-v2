@@ -1,0 +1,57 @@
+.cards-display {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+    max-width: 1140px;
+}
+
+.cards-display .card {
+    padding: 8px;
+    background-color: #fff;
+    display: grid;
+    grid-template-columns: 64px auto;
+    column-gap: 8px;
+    width: min(100%, 557px);
+    margin: 0 auto;
+}
+
+.cards-display .card .left .icon,
+.cards-display .card .left .icon svg,
+.cards-display .card .left .icon img {
+    width: 64px;
+    height: 64px;
+}
+
+.cards-display .card .left .icon img {
+    object-fit: contain;
+}
+
+.cards-display .card .right .title {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 500;
+}
+
+.cards-display .card .right .description {
+    margin: 8px 0 0;
+    font-weight: 300;
+}
+
+@media (min-width: 768px) {
+    .cards-display .card {
+        padding: 24px 16px;
+        column-gap: 16px;
+        width: 557px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .cards-display {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 26px;
+    }
+
+    .cards-display .card:last-child:nth-child(odd) {
+        grid-column: span 2;
+    }
+}

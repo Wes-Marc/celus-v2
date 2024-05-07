@@ -1,0 +1,24 @@
+<div class="mediakit-md">
+  {% set href = module.link.url.href %}
+  {% if module.link.url.type is equalto "EMAIL_ADDRESS" %}
+  {% set href = "mailto:" + href %}
+  {% endif %}
+  {% if module.image.src %}
+  <a class="mediakit-logo" href="{{ href }}"
+     {% if module.link.open_in_new_tab %}target="_blank"{% endif %}
+     {% if module.link.no_follow %}rel="nofollow"{% endif %}
+     >
+    {% if module.image.src %}
+    {% set loadingAttr = module.image.loading != 'disabled' ? 'loading="{{ module.image.loading }}"' : '' %}
+    <img {{loadingAttr}} src="{{ module.image.src }}" alt="{{ module.image.alt }}" >
+    {% endif %}
+  </a>
+  {% endif %}
+
+  {% if module.description or module.company_name %}
+  <a class="mediakit-logo-des" href="{{ href }}"
+     {% if module.link.open_in_new_tab %}target="_blank"{% endif %}
+     {% if module.link.no_follow %}rel="nofollow"{% endif %}
+     >{{ module.description }}{% if module.company_name %} | <strong>{{ module.company_name }}</strong>{% endif %}</a>
+  {% endif %}
+</div>

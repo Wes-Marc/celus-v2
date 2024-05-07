@@ -1,0 +1,187 @@
+.content-carousel {
+    gap: 1.5rem;
+}
+
+.content-carousel__content {
+    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.content-carousel__title--sm {
+    color: var(--blue-brand);
+    margin: 0;
+}
+
+.content-carousel__title {
+    margin: 0;
+}
+
+.content-carousel__description {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--grey-600);
+    margin: 0;
+}
+
+.content-carousel__description p {
+    font-size: inherit;
+    margin: inherit;
+}
+
+.content-carousel__carousel {
+    align-items: center;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-areas: 
+        "carousel"
+        "footer";
+    grid-template-columns: auto;
+    grid-template-rows: auto minmax(2.625rem, auto);
+}
+
+@media screen and (min-width: 768px) {
+    .content-carousel__carousel {
+        grid-template-areas: 
+            "ctrl-l carousel ctrl-r"
+            ". footer .";
+        grid-template-columns: 2.5rem auto 2.5rem;
+        grid-template-rows: auto minmax(1.75rem, auto);
+    }
+}
+
+.content-carousel__panel {
+    display: flex;
+    gap: 1rem;
+    grid-area: carousel;
+    list-style: none;
+    margin: 0;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    padding: 0;
+    scroll-snap-type: x mandatory;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.content-carousel__panel::-webkit-scrollbar {
+    display: none;
+}
+
+.content-carousel__slide {
+    aspect-ratio: 4 / 3;
+    flex: 1 0 100%;
+    max-width: 100%;
+    scroll-snap-align: start;
+}
+
+.content-carousel__slide--hidden {
+    visibility: hidden;
+}
+
+.content-carousel__slide:focus-visible {
+    outline: 2px solid var(--blue-brand);
+    outline-offset: -2px;
+}
+
+.content-carousel__slide img {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+}
+
+.content-carousel__controls {
+    display: none;
+}
+
+@media screen and (min-width: 768px) {
+    .content-carousel__controls {
+        display: initial;
+        background: #fff;
+        border-radius: 50%;
+        border: none;
+        box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        height: 2.5rem;
+        padding: 0;
+        width: 2.5rem;
+    }
+}
+
+.content-carousel__controls:hover,
+.content-carousel__controls:focus {
+    background: #fff;
+}
+
+button[aria-label="Previous slide"] {
+    grid-area: ctrl-l;
+}
+
+button[aria-label="Next slide"] {
+    grid-area: ctrl-r;
+}
+
+.content-carousel__carousel-footer {
+    display: flex;
+    grid-area: footer;
+    justify-content: space-between;
+}
+
+.content-carousel__slide-caption {
+    color: var(--grey-600);
+    font-size: 0.875rem;
+    line-height: 0.875rem;
+    overflow: hidden;
+}
+
+.content-carousel__caption {
+    display: none;
+}
+
+.content-carousel__caption--visible {
+    display: block;
+}
+
+.content-carousel__slide-caption p {
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+}
+
+.content-carousel__carousel-navigation {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.content-carousel__btn-nav {
+    align-items: center;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    width: 100%;
+}
+
+.content-carousel__btn-nav:hover,
+.content-carousel__btn-nav:focus {
+    background: #fff;
+}
+
+.content-carousel__nav-icon {
+    display: inline-block;
+    border-radius: 0.625rem;
+    height: 0.625rem;
+    outline: 1px solid var(--green-brand);
+    width: 0.625rem;
+}
+
+.content-carousel__btn-nav[aria-selected="true"] .content-carousel__nav-icon {
+    background: var(--green-brand);
+}

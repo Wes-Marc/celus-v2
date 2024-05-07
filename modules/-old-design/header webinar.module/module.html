@@ -1,0 +1,28 @@
+<header  class="uk-position-relative">
+    <div class="header__container " style="background: transparent;">
+        <div class="content-wrapper">
+            <div class="uk-visible@sOUT">
+                <nav class="uk-navbar-container uk-navbar-transparent" uk-navbar="dropbar: true; boundary-align:true; duration:0;" style="position: initial;">
+                <div class="uk-navbar-left">
+                    <a class="logo-active" href="https://www.celus.io/">
+                    {% if module.logo_color == '0' %}
+                        <img loading="lazy" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/logo-header.svg') }}" alt="Celus logo">
+                    {% endif %}
+                    {% if module.logo_color == '1' %}
+                        <img loading="lazy" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/Logo Design White.svg') }}" alt="Celus logo"> 
+                    {% endif %}
+                    </a>
+                    <a class="logo-scrolled" href="https://www.celus.io/">
+                        <img src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/icons/Logo Design White.svg') }}" alt="Celus logo">             
+                    </a>
+                </div>
+                <div class="uk-navbar-right">
+                    <ul class="uk-navbar-nav">          
+                        <li style="height:80px;" class="cta_header_desktop"></li>
+                    </ul>
+                </div>
+                </nav>
+            </div>  
+        </div>
+    </div>
+</header>

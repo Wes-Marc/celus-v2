@@ -1,0 +1,48 @@
+<section class="image-with-content-with-icon {{module.image_position}} {{ module.icon.icon_position }}">
+    <div class="content-wrapper">
+        <div class="image-wrapper {{ module.object_fit }}">
+            <img class="image" src="{{ module.image.src }}" alt="{{ module.image.alt }}" height="558" width="558" {{ module.image.loading != 'disabled' ? 'loading="{{ module.image.loading }}"' : '' }}>
+        </div>
+
+        <div class="content">
+            {% if module.title_link && module.title_url.href %}
+                <a class="link" href="{{ module.title_url.href }}">
+                    <h2 class="title heading-4">
+                        {{ module.title }}
+                    </h2>
+                </a>
+            {% else %}
+                <h2 class="title heading-4">
+                    {{ module.title }}
+                </h2>
+            {% endif %}
+
+            {% if module.text_field %}
+                <div class="text">{{ module.text_field}}</div>
+            {% endif %}
+
+            {% if module.show_icon %}
+                <div class="bottom">
+                    {% if module.icon.icon_line %}
+                        <hr class="icon-line" style="color: {{ module.icon.line_color.color }}">
+                    {% endif %}
+
+                    <div class="icon-wrapper">
+                        {% if module.icon.icon_type == "image" %}
+                            <img src="{{ module.icon.img_icon.src }}" alt="{{ module.icon.img_icon.alt }}" width="150" height="35" {{ module.icon.img_icon.loading != 'disabled' ? 'loading="{{ module.icon.img_icon.loading }}"' : '' }}>
+                        {% else %}
+                            {{ module.icon.icon }}
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if module.hr %}
+        <hr class="hr">
+    {% endif %}
+</section>
+
+
+

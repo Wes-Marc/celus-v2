@@ -1,0 +1,42 @@
+<div class="celus-frame_rectangle">
+  <div class="rectangle_top" style="background: {{ module.top_section.color_field.color }}">
+    <div class="uk-child-width-1-2@l  uk-text-left@m uk-text-center uk-width-1-1 uk-grid-medium" uk-grid>
+      {% for item in module.top_section.items_column %}
+      <div class="rectangle_content_con">
+        <div class="uk-flex uk-grid-medium rectangle_content_wrapper" uk-grid>
+          <div class="rectangle_content uk-width-expand">
+            <h3 class="color-grayscale-white">
+              {{ item.title }}
+            </h3>
+            <p class="color-grayscale-white">{{ item.text_field }}</p>
+          </div>
+          <div class="uk-width-auto uk-margin-auto uk-flex-first">
+            <img width="96" height="96" {{ item.icon.loading != 'disabled' ? 'loading="{{ item.icon.loading }}"' : '' }} src="{{ item.icon.src }}" alt="{{ item.icon.alt }}" class="celus-icon color-grayscale-white">
+          </div>
+        </div>
+					<hr style="border-color:white; width:100%;">
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="rectangle_bottom" style="background: {{ module.bottom_section.color_field.color }}">
+    <div class="uk-child-width-1-2@l uk-text-left@m uk-text-center uk-width-1-1 uk-grid-medium" uk-grid>
+      {% for item in module.bottom_section.items_column %}
+      <div class="rectangle_content_con">
+        <div class="uk-flex uk-grid-medium rectangle_content_wrapper" uk-grid>
+          <div class="rectangle_content uk-width-expand">
+            <h4 class="color-grayscale-white">
+              {{ item.title }}
+            </h4>
+            <p class="color-grayscale-white">{{ item.text_field }}</p>
+          </div>
+          <div class="uk-width-auto uk-flex-first uk-margin-auto">
+            <img width="96" height="96" {{ item.icon.loading != 'disabled' ? 'loading="{{ item.icon.loading }}"' : '' }} src="{{ item.icon.src }}" alt="{{ item.icon.alt }}" class="celus-icon color-grayscale-white">
+          </div>
+        </div>
+				<hr style="border-color:white; width:100%;" >
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

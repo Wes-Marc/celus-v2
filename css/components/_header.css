@@ -1,0 +1,25 @@
+.uk-icon[uk-icon="chevron-right"] svg{
+	transition: all .2s ease;
+}
+.uk-icon[uk-icon="chevron-right"]:hover svg {
+  transform: rotate(90deg);
+}
+
+.uk-navbar-dropbar{
+  background-color:{{var.colors.primary_blue}};
+}
+.header_navbar{
+  left:0;
+
+}
+
+.test{
+  background:#004C97 !important;
+}
+.show_only_when_hover{
+display:none;
+}
+
+.nav_element:hover + .show_only_when_hover{
+  display:block;
+}

@@ -1,0 +1,209 @@
+/* #region Accessibility */
+.acc__link-description,
+.acc__section-description,
+.acc__visually-hidden {
+    position:absolute;
+    left:-10000px;
+    top:auto;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+}
+
+/* #endregion */
+
+.cli-testimonial {
+    row-gap: 2.5rem;
+    display: grid;
+    grid-template-columns: minmax(18rem, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "top""bottom";
+    margin: 0 auto;
+    max-width: 73.25rem;
+    overflow: hidden;
+    padding: 0 1rem;
+}
+
+.left-sd-content {
+    grid-area: top;
+}
+
+.right-sd-content {
+    display: grid;
+    flex-grow: 1;
+    grid-area: bottom;
+    grid-template-columns: auto;
+    grid-template-rows: auto 2.5rem;
+    grid-template-areas: "carousel""ctrls";
+    row-gap: 1.5rem;
+}
+
+.cli-testimonial__small-title {
+    color: #004C97;
+    font-size: 0.875rem;
+    letter-spacing: 0.1925rem;
+    line-height: 1rem;
+    text-transform: uppercase;
+}
+
+.cli-testimonial__title {
+    margin: 0;
+}
+
+.cli-testimonial__carousel {
+    display: flex;
+    gap: 1.875rem;
+    grid-area: carousel;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.cli-testimonial__carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.cli-testimonial__carousel-item {
+    flex-shrink: 0;
+    list-style: none;
+    scroll-snap-align: start;
+    width: 100%;
+}
+
+.cli-testimonial__carousel-item-icon {
+    aspect-ratio: 3 / 1;
+    display: inline-block;
+    width: 128px;
+    
+}
+
+.cli-testimonial__carousel-item-icon img {
+    height: 100%;
+    object-fit: contain;
+    width: 100%;
+}
+
+.cli-testimonial__carousel-item-testimonial {
+    color: #5a626d;
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+    padding-bottom: 1rem;
+}
+
+.cli-testimonial__carousel-item-testimonial p {
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+}
+
+.cli-testimonial__carousel-item-author {
+    font-size: 1.25rem;
+    font-weight: bold;
+    line-height: 1.75rem;
+    padding-bottom: 0.5rem;
+}
+
+.cli-testimonial__carousel-item-job {
+    color: #5a626d;
+    font-size: 1.125rem;
+    font-weight: 300;
+    margin: 0;
+}
+
+.cli-testimonial--flex-rw-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 1.5rem;
+    justify-content: space-between;
+}
+
+.cli-testimonial--flex-cl-wrapper {
+    align-items: baseline;
+    display: flex;
+    flex-direction: column;
+}
+
+.cli-testimonial__carousel-ctrls {
+    display: flex;
+    gap: 1rem;
+    grid-area: ctrls;
+    justify-self: end;
+}
+
+.cli-testimonial__control {
+    align-items: center;
+    align-self: center;
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.25);
+    display: flex;
+    height: 2.5rem;
+    justify-content: center;
+    padding: 0;
+    width: 2.5rem;
+}
+
+.cli-testimonial__control:hover, .cli-testimonial__control:focus {
+    background: #fff;
+}
+
+.cli-testimonial--hidden {
+    visibility: hidden;
+}
+
+.cli-testimonial--visible {
+    visibility: visible;
+}
+
+@media screen and (min-width: 1024px) {
+    .cli-testimonial {
+        column-gap: 7.5625rem;
+        grid-template-columns: minmax(20rem, 1fr) minmax(20rem, 1.5fr);
+        grid-template-rows: auto;
+        grid-template-areas: "left right";
+    }
+
+    .cli-testimonial__carousel {
+        padding: 0.25rem;
+    }
+
+    .left-sd-content {
+        grid-area: left;
+    }
+
+    .right-sd-content {
+        grid-area: right;
+        padding: 1rem 0;
+        position: relative;
+    }
+
+    .right-sd-content::before {
+        background: #cdd6e6;
+        content: '';
+        height: 100%;
+        left: -0.75rem;
+        position: absolute;
+        top: 0;
+        width: 1px;
+    }
+
+    .cli-testimonial__carousel-item:focus {
+        outline: 2px dashed #004c97;
+        outline-offset: -1px;
+    }
+
+    .cli-testimonial__carousel-item-icon {
+        width: 132.75px;
+    }
+
+    .cli-testimonial--flex-rw-wrapper {
+        gap: 2rem 1.5rem;
+        justify-content: initial;
+    }
+}

@@ -1,0 +1,159 @@
+[
+    {
+        "id": "a8c01ce3-f24f-b6b3-6d12-a5062a32d3e5",
+        "name": "hero_text",
+        "label": "Hero text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<h1>This should be the name of the webinar</h1>\n<p>Identifizieren Sie ihr Verbesserungspotenzial und lösen vermeiden Sie unnötige, zeitaufwendige Schritte im Entwicklungsprozess mit CELUS. Optimieren Sie Ihren Designprozess!</p>\n<p>{{cta('6d878d2d-0611-43ab-8870-b8f580397c84')}}</p>"
+    },
+    {
+        "id": "a3c21302-82cc-28ea-1d7b-7bfee6a32dcf",
+        "name": "hero_image",
+        "label": "Hero-Image",
+        "required": true,
+        "locked": false,
+        "responsive": true,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_August2020/Images/5e4eddaa21858d5e9bc51e36_Andre.jpg",
+            "alt": "5e4eddaa21858d5e9bc51e36_Andre",
+            "loading": "lazy",
+            "width": 764,
+            "height": 1018,
+            "max_width": 764,
+            "max_height": 1018
+        }
+    },
+    {
+        "id": "22e9fcec-c596-4864-89ad-0a490d92ece1",
+        "name": "badge_visibility",
+        "label": "Badge visibility",
+        "required": false,
+        "locked": false,
+        "display": "toggle",
+        "type": "boolean",
+        "default": true
+    },
+    {
+        "id": "405a35d9-58c0-9408-fc45-b94930701226",
+        "name": "webinar_host_name",
+        "label": "Webinar host name",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "André Alcalde"
+    },
+    {
+        "id": "ffac4904-5d33-9775-472e-c76abec01899",
+        "name": "webinar_host_title",
+        "label": "Webinar host title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "CHIEF PRODUCT OFFICER @ CELUS"
+    },
+    {
+        "id": "25e5d223-d347-c9b1-525c-29febb510f6b",
+        "name": "webinar_bg_color",
+        "label": "Background color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "default": {
+            "color": "#eeeeee",
+            "opacity": 100
+        }
+    },
+    {
+        "id": "78aed87e-0782-a7c8-f84c-8595b3f7aa4b",
+        "name": "blue_band",
+        "label": "Blue_bar",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "81b2c6ad-548f-f7bf-19a1-c835d21c99cd",
+                "name": "blue_bar_visibility",
+                "label": "Blue bar visibility",
+                "required": false,
+                "locked": false,
+                "display": "toggle",
+                "type": "boolean",
+                "default": true
+            },
+            {
+                "id": "6b5c22f4-055a-d162-35d9-9cf2fca7dac3",
+                "name": "webinar_date",
+                "label": "Webinar-date",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "25th January"
+            },
+            {
+                "id": "9d5af2e2-f863-97f7-0ed8-801fa0601fdc",
+                "name": "webinar_time",
+                "label": "Webinar-time",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "12:00 PM"
+            },
+            {
+                "id": "cecaf19b-0b48-836f-8a2c-fc131ad00b51",
+                "name": "webinar_host",
+                "label": "Webinar-host",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "by André Alcalde"
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": true,
+        "type": "group",
+        "default": {
+            "blue_bar_visibility": true,
+            "webinar_date": "25th January",
+            "webinar_time": "12:00 PM",
+            "webinar_host": "by André Alcalde"
+        }
+    },
+    {
+        "name": "structured_data",
+        "label": "Structured Data type",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "The first line in the Hero text field will be considered the title, and the remaining lines in the field will be considered the description.",
+        "choices": [
+            ["disabled", "Disabled"],
+            ["article", "Article"],
+            ["course", "Course"]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "disabled"
+    }
+]

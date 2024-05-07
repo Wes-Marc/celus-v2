@@ -1,0 +1,51 @@
+<!--
+  templateType: "none"
+  isAvailableForNewContent: false
+-->
+<!doctype html>
+<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+	<head>
+		<meta charset="utf-8">
+		<title>{{ page_meta.html_title }}</title>
+		{% if site_settings.favicon_src %}
+            <link rel="shortcut icon" href="{{ site_settings.favicon_src }}" />
+        {% endif %}
+		<meta name="description" content="{{ page_meta.meta_description }}">
+        <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="9e864dd4-6193-4c34-a1b9-c7a56656b9a0" data-blockingmode="auto" type="text/javascript"></script>
+		{{ require_css(get_asset_url('../../css/theme-overrides.css')) }}
+		{{ require_js(get_asset_url('../../libs/uikit/uikit.js')) }}
+		{{ require_js(get_asset_url('../../libs/uikit/uikit-icons.js')) }}
+		{{ require_js(get_asset_url('../../js/main.js')) }}
+		{{ require_css(get_asset_url('../../libs/uikit/uikit.css')) }}
+		{{ require_css(get_asset_url('../../css/main.css')) }}
+		{{ standard_header_includes }}
+	</head>
+    <style>
+        .body-container .hs_cos_wrapper_type_rich_text li{
+        list-style: none;
+        }
+        .body-container .hs_cos_wrapper_type_rich_text li::before{
+        content: '';
+        display: inline-block;
+        height: 22px;
+        width: 22px;
+        margin-right: 20px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='23' height='23' viewBox='0 0 23 23' fill='none'%3E%3Cg clip-path='url(%23a)'%3E%3Cpath d='M20.554 11.027a9.526 9.526 0 1 1-19.053 0 9.526 9.526 0 0 1 19.053 0Z' stroke='%23004C97' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11 17a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z' fill='%2387D8B3'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='a'%3E%3Cpath fill='%23fff' d='M0 0h22.054v22.054H0z'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E");
+        }
+    </style>
+	<body>
+		<div class="body-wrapper celus {{ builtin_body_classes }}">
+			{% block header %}
+			<div uk-sticky id="header" class=" uk-width-1-1 {% if request.path is containing 'blog' or header_background == 'blue' %} background-primary-blue {% endif %}" style="width: 100% !important;"> 
+				{% module "module_16038948566559" path='/celus-redesign-2020/themes/celus-theme/modules/webinar-header-2022', label="header webinar" %}
+			</div>
+			{% endblock header %}
+			{% block body %}
+			{% endblock body %}
+			{% block footer %}
+                {% module "module_160148566817969" path="/celus-redesign-2020/themes/celus-theme/modules/global/footer", label="footer" %}	
+            {% endblock footer %}
+		</div>
+		{{ standard_footer_includes }}
+	</body>
+</html>

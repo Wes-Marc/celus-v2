@@ -1,0 +1,69 @@
+<!--
+    templateType: search_results_page
+    isAvailableForNewContent: true
+    label: Search results
+-->
+
+{% extends '../layouts/base.html' %}
+
+{% set header_background = 'blue' %}
+
+{% from "../macros/getReadingMinutes.html" import getReadingMinutes %}
+
+{% set query = request.query|split('&') %}
+{% set language = query[2]|split('=') %}
+{% set language = language[1] %} 
+{% set term = request.query_dict.term|escape %}
+
+{% if language == 'de' %}
+    {% set locales = {
+        'search_results': 'Suchergebnis für ',
+        'allWord': 'Alle',
+        'search': 'Suche'
+    } %}
+{% else %}
+    {% set locales = {
+        'search_results': 'Search results for ',
+        'allWord': 'All',
+        'search': 'Search'
+    } %}
+{% endif %}
+
+
+{% block body %}
+<div class="body-container-wrapper">
+    <section>
+        <div>
+            <div class="title-wrapper">
+                <h1 class="title">Blog</h1>
+            </div>
+            <div class="blog-navigation">
+                <div class="tags">
+                    <ul class="tags-list">
+                        <li>
+                            <a class="tag" href="{{ blog_all_posts_url('default') }}">{{ locales.allWord }}</a>
+                        </li>
+                        {% for tag in blog_tags('default') %}
+                            <li>
+                                <a class="tag" href="{{ blog_tag_url(group.id, tag.slug) }}">{{ tag }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="search">
+                    <form class="search-form" action="/{{ site_settings.content_search_results_page_path }}">
+                        <input type="text" class="search-bar" name="term" autocomplete="off" placeholder="{{ term }}" aria-label="{{ search }}" value="{{ term }}">
+                        <input type="hidden" name="type" value="BLOG_POST">
+                        <input type="hidden" name="language" value="{{ language }}">
+                        <input type="submit" class="search-button" value="" alt="{{ search }}">
+                    </form>
+                </div>
+            </div>
+            <div class="content-wrapper">
+                <h2 class="search-title">{{ locales.search_results }} "{{ term }}"</h2>
+            </div>
+            {% module "search_results" path="/celus-redesign-2020/themes/celus-theme/modules/search_results", label="search_results" %}
+        </div>
+    </section>
+</div>
+{% endblock body %}

@@ -1,0 +1,131 @@
+.start {
+    max-width: 1440px !important;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: center;
+}
+
+.start_title {
+    line-height: 1.3;
+}
+
+.start-right {
+    letter-spacing: 0.19px;
+}
+
+.start .second-cta {
+    padding-left: 24px;
+}
+
+.start a.cta_button {
+    display: block;
+}
+
+@media screen and (min-width: 321px) and (max-width: 1440px) {
+    .start .first_button {
+        margin-right: 10px;
+    }
+}
+
+.start .start-right {
+    font-size: 20px !important;
+    font-weight: 600;
+}
+
+@media screen and (max-width: 600px) {
+    .start .start-right {
+        font-size: 15px !important;
+        font-weight: 400;
+    }
+}
+
+@media screen and (max-width: 960px) {
+    .start {
+        margin-top: 0;
+        margin-bottom: 20;
+        padding-top: 40px;
+    }
+
+    .start .second-cta {
+        padding-left: 0px;
+    }
+}
+
+@media (max-width: 450px) {
+    .start .heading_wrapper {
+        margin-top: 30px;
+    }
+
+    .start .heading_wrapper h3 {
+        margin-bottom: 0;
+    }
+
+    .start .heading_wrapper hr {
+        margin: 15px auto;
+    }
+}
+
+@media (max-width: 345px) {
+    .start .second-cta {
+        padding-top: 15px;
+    }
+}
+
+.blurred_section {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+}
+
+@media screen and (max-height: 700px) {
+    .blurred_section {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
+
+/* Bottom image  */
+.margin-with-image {
+    padding-top: 60px;
+    margin-top: 60px;
+    margin-bottom: 45px;
+}
+
+.hero-bottom-image {
+    margin-bottom: 20px;
+    width: 170px;
+    height: 161px;
+}
+
+@media (min-height: 630px) and (min-width: 600px) {
+    .margin-with-image {
+        margin-top: auto;
+        margin-bottom: 60px;
+    }
+}
+
+@media (min-height: 900px) {
+    .margin-with-image {
+        margin-bottom: 125px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .hero-bottom-image {
+        width: 316px;
+        height: 300px;
+    }
+}
+
+@media (max-height: 700px) and (min-width: 600px) {
+    .hero-bottom-image {
+        margin-bottom: 30px;
+        width: 243px;
+        height: 230px;
+    }
+}
+
+@media (min-height: 1100px) {
+    .margin-with-image {
+        margin-bottom: auto;
+    }
+}

@@ -1,0 +1,98 @@
+[
+    {
+        "id": "26c92cf5-49cc-9699-a773-0c5bdd69ce33",
+        "name": "module_settings",
+        "label": "Module Settings",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "6b870628-3bf6-1c8a-59da-5ba5e410d4a4",
+                "name": "animation",
+                "label": "Animation",
+                "required": false,
+                "locked": false,
+                "display": "checkbox",
+                "type": "boolean",
+                "default": false
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "animation": false
+        }
+    },
+    {
+        "id": "b128b1e3-1344-767e-f5d9-6ab85f094d34",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Title"
+    },
+    {
+        "id": "b1d5c1ff-8d04-640f-98b4-d3090bdd6d8a",
+        "name": "item",
+        "label": "Item",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": "a9495bac-9317-5877-82c3-fa2f65663144",
+            "default": 1
+        },
+        "children": [
+            {
+                "id": "a8b5a222-1edb-9c67-b65c-cf04c2eb0134",
+                "name": "content_alignment",
+                "label": "Content Alignment",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "choices": [
+                    ["left", "Left"],
+                    ["right", "Right"]
+                ],
+                "type": "choice",
+                "default": "left"
+            },
+            {
+                "id": "a9495bac-9317-5877-82c3-fa2f65663144",
+                "name": "titles",
+                "label": "Title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text"
+            },
+            {
+                "id": "e37b3982-0cc5-db26-3bb0-af5a71376008",
+                "name": "content",
+                "label": "Content",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text"
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": [
+            {
+                "content_alignment": "left"
+            }
+        ]
+    }
+]

@@ -1,0 +1,572 @@
+[
+    {
+        "name": "title",
+        "label": "Title",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Electronics engineering automation"
+    },
+    {
+        "name": "description",
+        "label": "Description",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "The AI-supported CELUS Engineering Platform generates schematics, PCB-Layout and embedded software at the touch of a button. By automating all manual steps in the engineering process, we reduce development times by up to 90%"
+    },
+    {
+        "name": "image",
+        "label": "Image",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "Optimal size: 558x574",
+        "responsive": false,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    },
+    {
+        "name": "cta_group",
+        "label": "Cta options:",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "personalized_cta",
+                "name": "personalized_cta",
+                "label": "Add personalized cta?",
+                "required": false,
+                "locked": false,
+                "display": "toggle",
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "btn_text",
+                "label": "Button text:",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "visibility": {
+                    "controlling_field": "personalized_cta",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                },
+                "default": null
+            },
+            {
+                "name": "btn_link",
+                "label": "Cta link:",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "To link to a section add '#' and the section id (i.e #form)",
+                "help_text": "",
+                "visibility": {
+                    "controlling_field": "personalized_cta",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                },
+                "default": null
+            },
+            {
+                "name": "ctas",
+                "label": "CTAs",
+                "required": true,
+                "locked": false,
+                "occurrence": {
+                    "min": 1,
+                    "max": 2,
+                    "sorting_label_field": null,
+                    "default": null
+                },
+                "children": [
+                    {
+                        "name": "cta",
+                        "label": "CTA",
+                        "required": true,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "cta",
+                        "default": null
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "visibility": {
+                    "controlling_field": "personalized_cta",
+                    "controlling_value_regex": "false",
+                    "operator": "EQUAL"
+                },
+                "default": []
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    },
+    {
+        "name": "partners",
+        "label": "Partners",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 0,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "id": "logo_type",
+                "name": "logo_type",
+                "label": "Logoo type",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                    ["svg", "SVG"],
+                    ["image", "Image"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "svg"
+            },
+            {
+                "name": "logo",
+                "label": "Logo SVG",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null,
+                "visibility": {
+                    "controlling_field": "logo_type",
+                    "controlling_value_regex": "svg",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            },
+            {
+                "name": "img_logo",
+                "label": "Logo",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "Optimal size: 120x32",
+                "responsive": true,
+                "resizable": true,
+                "show_loading": false,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "lazy"
+                },
+                "visibility": {
+                    "controlling_field": "logo_type",
+                    "controlling_value_regex": "image",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    },
+    {
+        "name": "events",
+        "label": "Upcoming Events",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "show",
+                "label": "Show Upcoming Events section",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "text",
+                "label": "Event Text",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "This is the place where we can announce upcoming events"
+            },
+            {
+                "name": "cta",
+                "label": "Event CTA",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "cta",
+                "default": null
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    },
+    {
+        "name": "styles",
+        "label": "Style options:",
+        "children": [
+            {
+                "name": "personalized_cta_styles",
+                "label": "Personalized cta styles:",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "background",
+                        "label": "Background color:",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "color",
+                        "default": {
+                            "color": "#ffffff",
+                            "opacity": 100
+                        }
+                    },
+                    {
+                        "name": "text_color",
+                        "label": "Text color:",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "color",
+                        "default": {
+                            "color": "#172335",
+                            "opacity": 100
+                        }
+                    },
+                    {
+                        "id": "btn_add_border",
+                        "name": "add_border",
+                        "label": "Add border?",
+                        "display": "toggle",
+                        "required": false,
+                        "locked": false,
+                        "type": "boolean",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": false
+                    },
+                    {
+                        "name": "btn_border",
+                        "label": "Border:",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "border",
+                        "visibility": {
+                            "controlling_field": "btn_add_border",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        },
+                        "allow_custom_border_sides": false
+                    },
+                    {
+                        "name": "spacing_controls",
+                        "label": "Size:",
+                        "required": false,
+                        "locked": false,
+                        "children": [
+                            {
+                                "name": "spacing",
+                                "label": "Padding settings:",
+                                "required": false,
+                                "locked": false,
+                                "type": "spacing",
+                                "inline_help_text": "Use these settings to change button size",
+                                "help_text": "",
+                                "visibility": {
+                                    "hidden_subfields": {
+                                        "margin": true
+                                    }
+                                }
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": {}
+                    },
+                    {
+                        "name": "hover",
+                        "label": "Hover settings:",
+                        "required": false,
+                        "locked": false,
+                        "children": [
+                            {
+                                "id": "btn_background_hover",
+                                "name": "add_background_hover",
+                                "label": "Add background hover color?",
+                                "display": "toggle",
+                                "required": false,
+                                "locked": false,
+                                "type": "boolean",
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "default": false
+                            },
+                            {
+                                "name": "add_background_hover_color",
+                                "label": "Background hover color:",
+                                "required": false,
+                                "locked": false,
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "type": "color",
+                                "visibility": {
+                                    "controlling_field": "btn_background_hover",
+                                    "controlling_value_regex": "true",
+                                    "operator": "EQUAL"
+                                },
+                                "default": {
+                                    "color": "#ffffff",
+                                    "opacity": 100
+                                }
+                            },
+                            {
+                                "id": "btn_txt_hover",
+                                "name": "add_txt_hover",
+                                "label": "Add text hover color?",
+                                "display": "toggle",
+                                "required": false,
+                                "locked": false,
+                                "type": "boolean",
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "default": false
+                            },
+                            {
+                                "name": "add_txt_hover_color",
+                                "label": "Text hover color:",
+                                "required": false,
+                                "locked": false,
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "type": "color",
+                                "visibility": {
+                                    "controlling_field": "btn_txt_hover",
+                                    "controlling_value_regex": "true",
+                                    "operator": "EQUAL"
+                                },
+                                "default": {
+                                    "color": "#3370AC",
+                                    "opacity": 100
+                                }
+                            },
+                            {
+                                "id": "btn_border_hover",
+                                "name": "add_border_hover",
+                                "label": "Add border when hover?",
+                                "display": "toggle",
+                                "required": false,
+                                "locked": false,
+                                "type": "boolean",
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "default": false
+                            },
+                            {
+                                "name": "add_btn_border_hover",
+                                "label": "Border:",
+                                "required": false,
+                                "locked": false,
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "type": "border",
+                                "allow_custom_border_sides": false,
+                                "visibility": {
+                                    "controlling_field": "btn_border_hover",
+                                    "controlling_value_regex": "true",
+                                    "operator": "EQUAL"
+                                }
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": {}
+                    },
+                    {
+                        "name": "active",
+                        "label": "Click settings:",
+                        "required": false,
+                        "locked": false,
+                        "children": [
+                            {
+                                "id": "btn_background_click",
+                                "name": "btn_background_click",
+                                "label": "Add background when clicked?",
+                                "display": "toggle",
+                                "required": false,
+                                "locked": false,
+                                "type": "boolean",
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "default": false
+                            },
+                            {
+                                "name": "active_background",
+                                "label": "Background color:",
+                                "required": false,
+                                "locked": false,
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "type": "color",
+                                "visibility": {
+                                    "controlling_field": "btn_background_click",
+                                    "controlling_value_regex": "true",
+                                    "operator": "EQUAL"
+                                },
+                                "default": {
+                                    "color": "#ffffff",
+                                    "opacity": 100
+                                }
+                            },
+                            {
+                                "id": "btn_txt_click",
+                                "name": "btn_txt_click",
+                                "label": "Add text color when clicked?",
+                                "display": "toggle",
+                                "required": false,
+                                "locked": false,
+                                "type": "boolean",
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "default": false
+                            },
+                            {
+                                "name": "active_txt",
+                                "label": "Text color:",
+                                "required": false,
+                                "locked": false,
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "type": "color",
+                                "visibility": {
+                                    "controlling_field": "btn_txt_click",
+                                    "controlling_value_regex": "true",
+                                    "operator": "EQUAL"
+                                },
+                                "default": {
+                                    "color": "#ffffff",
+                                    "opacity": 100
+                                }
+                            },
+                            {
+                                "id": "btn_border_click",
+                                "name": "btn_border_click",
+                                "label": "Add border when clicked?",
+                                "display": "toggle",
+                                "required": false,
+                                "locked": false,
+                                "type": "boolean",
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "default": false
+                            },
+                            {
+                                "name": "active_border",
+                                "label": "Border:",
+                                "required": false,
+                                "locked": false,
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "type": "border",
+                                "allow_custom_border_sides": false,
+                                "visibility": {
+                                    "controlling_field": "btn_border_click",
+                                    "controlling_value_regex": "true",
+                                    "operator": "EQUAL"
+                                }
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": {}
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "visibility": {
+                    "controlling_field": "personalized_cta",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                },
+                "default": {}
+            }
+        ],
+        "type": "group",
+        "tab": "STYLE"
+    }
+]

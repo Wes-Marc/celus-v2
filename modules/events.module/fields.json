@@ -1,0 +1,317 @@
+[
+    {
+        "default": "Upcoming events",
+        "label": "Small title",
+        "locked": false,
+        "name": "small_title",
+        "required": false,
+        "type": "text",
+        "validation_regex": ""
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+    },
+    {
+        "name": "h1",
+        "label": "Should the title be the page's H1 tag?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Every page must have one and only one H1 tag for SEO purposes. Usually the H1 is contained in the page's first module. Avoid checking this field if you are not sure.",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "events",
+        "label": "Events",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": 1
+        },
+        "children": [
+            {
+                "name": "title",
+                "label": "Title",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Zuken Innovation World"
+            },
+            {
+                "name": "description",
+                "label": "Description",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "richtext",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "At the Zuken Innovation World 2022, we will present the innovative future of electronics."
+            },
+            {
+                "name": "link",
+                "label": "Link",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "url",
+                "default": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                }
+            },
+            {
+                "name": "date",
+                "label": "Date",
+                "required": true,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "first_line",
+                        "label": "First line",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": "03-04"
+                    },
+                    {
+                        "name": "second_line",
+                        "label": "Second Line",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": "May 2022"
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "structured_data",
+                "label": "Add structured data",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false,
+                "id": "structured_data"
+            },
+            {
+                "name": "info",
+                "label": "Informations for structured data",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "attendance_mode",
+                        "id": "attendance_mode",
+                        "label": "Attendance Mode",
+                        "required": true,
+                        "locked": false,
+                        "display": "select",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "choices": [
+                            ["online", "Online"],
+                            ["offline", "Offline"],
+                            ["mixed", "Mixed"]
+                        ],
+                        "type": "choice",
+                        "placeholder": "",
+                        "default": null
+                    },
+                    {
+                        "name": "online_location",
+                        "label": "Online Location URL",
+                        "required": true,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                        "type": "url",
+                        "default": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "visibility": {
+                            "controlling_field": "attendance_mode",
+                            "controlling_value_regex": "offline",
+                            "operator": "NOT_EQUAL",
+                            "access": null,
+                            "hidden_subfields": null
+                        }
+                    },
+                    {
+                        "name": "location",
+                        "label": "Location",
+                        "required": true,
+                        "locked": false,
+                        "children": [
+                            {
+                                "name": "location_name",
+                                "label": "Location name",
+                                "required": true,
+                                "locked": false,
+                                "validation_regex": "",
+                                "allow_new_line": false,
+                                "show_emoji_picker": false,
+                                "type": "text",
+                                "placeholder": "",
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "default": null
+                            },
+                            {
+                                "name": "street",
+                                "label": "Street Address",
+                                "required": true,
+                                "locked": false,
+                                "validation_regex": "",
+                                "allow_new_line": false,
+                                "show_emoji_picker": false,
+                                "type": "text",
+                                "placeholder": "",
+                                "inline_help_text": "ex: 100 West Snickerpark Dr",
+                                "help_text": "",
+                                "default": null
+                            },
+                            {
+                                "name": "city",
+                                "label": "City ",
+                                "required": true,
+                                "locked": false,
+                                "validation_regex": "",
+                                "allow_new_line": false,
+                                "show_emoji_picker": false,
+                                "type": "text",
+                                "placeholder": "",
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "default": null
+                            },
+                            {
+                                "name": "region",
+                                "label": "Region",
+                                "required": true,
+                                "locked": false,
+                                "validation_regex": "",
+                                "allow_new_line": false,
+                                "show_emoji_picker": false,
+                                "type": "text",
+                                "placeholder": "",
+                                "inline_help_text": "State/Province/Region",
+                                "help_text": "",
+                                "default": null
+                            },
+                            {
+                                "name": "country",
+                                "label": "Country",
+                                "required": true,
+                                "locked": false,
+                                "validation_regex": "",
+                                "allow_new_line": false,
+                                "show_emoji_picker": false,
+                                "type": "text",
+                                "placeholder": "",
+                                "inline_help_text": "",
+                                "help_text": "It can be the full name of the Country or the two-letter code",
+                                "default": null
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": {},
+                        "visibility": {
+                            "controlling_field": "attendance_mode",
+                            "controlling_value_regex": "online",
+                            "operator": "NOT_EQUAL",
+                            "access": null,
+                            "hidden_subfields": null
+                        }
+                    },
+                    {
+                        "name": "start_date",
+                        "label": "Start date",
+                        "required": true,
+                        "locked": false,
+                        "step": 30,
+                        "type": "date",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": null
+                    },
+                    {
+                        "name": "end_date",
+                        "label": "End date",
+                        "required": false,
+                        "locked": false,
+                        "step": 30,
+                        "type": "date",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": null
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {},
+                "visibility": {
+                    "controlling_field": "structured_data",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    }
+]

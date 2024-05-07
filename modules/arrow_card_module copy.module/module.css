@@ -1,0 +1,59 @@
+h1 {
+    color: #4badd4;
+    text-align: center;
+}
+
+.fat-arrow-rappa {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-width: 800px;
+}
+
+.fat-arrow {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 45px;
+    height: 176px;
+    position: relative;
+    background: #004c97;
+    margin-right: 21px;
+    color: white;
+    text-align: unset;
+    line-height: 15px;
+}
+
+.fat-arrow:hover {
+    flex: 10;
+    transition: 0.1s ease;
+}
+.fat-arrow:hover .fat-arrow .inner {
+    display: none;
+}
+.fat-arrow:after {
+    content: "";
+    position: absolute;
+    left: -16px;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 80px solid white;
+    border-top: 88px solid transparent;
+    transform: rotateY(53deg);
+    border-bottom: 88px solid transparent;
+}
+.fat-arrow:before {
+    content: "";
+    position: absolute;
+    right: -68px;
+    bottom: 0;
+    width: 0px;
+    height: 0;
+    border-left: 85px solid #004c97;
+    z-index: 2;
+    border-top: 88px solid transparent;
+    border-bottom: 88px solid transparent;
+    transform: rotateY(53deg);
+}

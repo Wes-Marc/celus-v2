@@ -1,0 +1,146 @@
+<!-- module html  -->
+<style type="text/css" data-hse-inline-css="true">
+  /*<![CDATA[*/
+    
+  /*]]>*/
+</style>
+
+<style type="text/css">
+  /*<![CDATA[*/
+    @media only screen and (max-width: 480px) {
+      .column-1, .column-2 {
+        display: block !important;
+        width: 100% !important;
+      }
+    }
+  /*]]>*/
+</style>
+  
+<table class="main-container" role="presentation" border="0" cellspacing="0" cellpadding="0" align="center">
+  <tr>
+    <td align="center" valign="top">
+      <div class="header-wrapper">
+        <!--[if gte mso 9 | IE]>
+          <table border="0" cellspacing="0" cellpadding="0" style="width: 560px !important;max-width: 560px !important; table-layout: fixed;word-wrap: break-word;">
+            <tr>
+              <td>
+        <![endif]-->
+        <table class="section-title" border="0" cellspacing="0" cellpadding="0" style="width: 100%;table-layout: fixed;word-wrap: break-word;">
+          <tr>
+            <td>
+              <h2 style="font-size:34px !important;line-height:120%;color: #172335 !important">{{ module.section_title }}</h2>
+            </td>
+          </tr>
+        </table>
+        <table class="section-description" border="0" cellspacing="0" cellpadding="0" style="width: 100%;table-layout: fixed;word-wrap: break-word;">
+          <tr>
+            <td style="padding-bottom:24px;">
+              <p>{{ module.section_description }}</p>
+            </td>
+          </tr>
+        </table>
+        <!--[if gte mso 9 | IE]>
+              </td>
+            </tr>
+          </table>
+        <![endif]-->
+      </div>
+      <div class="content-wrapper">
+        {% for post in module.posts %}
+          {% if post.ancor_switch %}
+            <a name="{{ post.ancor_name }}"></a>
+          {% endif %}
+          <!--[if gte mso 9 | IE]>
+            <table border="0" cellspacing="0" cellpadding="0" style="width: 560px !important;max-width: 560px !important; table-layout: fixed;word-wrap: break-word;">
+              <tr>
+                <td>
+          <![endif]-->
+            <!--[if !(mso) | !(IE)]><!-->
+            <div class="display_block_on_small_screens" style="float:left;max-width: 300px;min-width: 270px;height: auto !important;Margin-right: 12px !important;">
+            <!--<![endif]-->
+              <!--[if gte mso 9 | IE]>
+                <table border="0" cellspacing="0" cellpadding="0" align="left">
+                  <tr>
+                    <td style="Margin-right: 6px !important">
+              <![endif]-->
+              <table id="img-wrapper" border="0" cellspacing="0" cellpadding="0" align="left" style="width: 270px;max-width: 270px !important;min-width: 270px !important;table-layout: fixed;word-wrap: break-word;">
+                <tr>
+                  <td>
+                    <a href="{{ post.post_url.href }}" class="post-url">
+                      <img src="{{ post.post_img.src }}" alt="{{ post.post_img.alt }}" width="268" height="144" style="width: 100%;height: auto !important;" >
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <!--[if gte mso 9 | IE]>
+                  </td>
+                </tr>
+              </table>
+            <![endif]-->
+            <!--[if !(mso) | !(IE)]><!-->
+            <div class="display_block_on_small_screens" style="float:left;max-width: 300px;min-width: 270px;height: auto !important;">
+            <!--<![endif]-->
+            <!--[if gte mso 9 | IE]>
+                <table border="0" cellspacing="0" cellpadding="0" align="right" style="min-height: 144px;">
+                  <tr>
+                    <td style="Margin-left: 6px !important">
+              <![endif]-->
+              <table border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td>
+                    <table id="text-wrapper" border="0" cellspacing="0" cellpadding="0" align="right" valign="middle" style="width: 270px;max-width: 270px !important;min-width: 270px !important;min-height: 144px;table-layout: fixed;word-wrap: break-word;">
+                      <tr>
+                        <td style="height: 32%;">
+                          <a href="{{ post.post_url.href }}" style="text-decoration: none !important;color: #172335 !important;">
+                            {{ post.post_title }}
+                          </a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="height: 32%;">
+                          {{ post.post_description }}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="height: 10px !important;"></td>
+                      </tr>
+                      <tr>
+                        <td style="height: 32%;">
+                          <a id="post-tag" href="{{ blog_tag_url('blog', 'News') }}" style="text-transform: capitalize !important;font-weight: bold;color: #172335 !important;text-decoration: none !important;">{{ post.post_tag }}</a>
+                          <span>/</span>
+                          <span class="post-read-time">{{ post.post_reading_time }}</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="height: 40px;"></td>
+                </tr>
+              </table>
+              <!--[if gte mso 9 | IE]>
+                  </td>
+                </tr>
+              </table>
+            <![endif]-->
+            </div>
+          <!--[if gte mso 9 | IE]>
+                </td>
+              </tr>
+            </table>
+          <![endif]-->
+        {% endfor %}
+      </div>
+    </td>
+  </tr>
+</table>
+
+  {% if module.hr %}
+    <table cellpadding="0" cellspacing="0" width="100%">
+      <tr>
+        <td style="border-bottom:1px solid #CDD6E8;"></td>
+      </tr>
+    </table>
+  {% endif %}
+</section>

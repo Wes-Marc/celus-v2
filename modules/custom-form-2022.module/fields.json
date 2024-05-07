@@ -1,0 +1,55 @@
+[
+    {
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Request a demo"
+    },
+    {
+        "name": "h1",
+        "label": "Should the headline be the page's H1 tag?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "help_text": "Every page must have one and only one H1 tag for SEO purposes. Usually the H1 is contained in the page's first module. Avoid checking this field if you are not sure.",
+        "default": false
+    },
+    {
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Please complete the form below and we'll contact you within 24 hours to arrange a demo."
+    },
+    {
+        "name": "form",
+        "label": "Form",
+        "required": true,
+        "locked": false,
+        "type": "form"
+    },
+    {
+        "name": "img",
+        "label": "Background image",
+        "required": true,
+        "locked": false,
+        "resizable": false,
+        "responsive": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    }
+]

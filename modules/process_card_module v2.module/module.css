@@ -1,0 +1,55 @@
+.process_card {
+    border-radius: 2px;
+    padding: 30px 25px;
+}
+
+.process_card .title {
+    margin: 0 auto 20px;
+    max-width: 300px;
+}
+
+.process_card .hide_onhover {
+    font-size: 1em;
+    display: block;
+}
+
+.process_card .show_onhover {
+    display: none;
+    font-size: 1em;
+}
+.process_card:hover {
+    background: #004c97;
+    background-blend-mode: multiply;
+}
+
+.process_card .celus-icon {
+    margin: 0 auto 30px;
+}
+
+.process_card:hover img {
+    opacity: 0;
+}
+
+.process_card:hover h3 {
+    color: white;
+    animation-name: uk-fade-bottom;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+.process_card:hover .show_onhover {
+    display: block;
+}
+
+.process_card .show_onhover .textblock {
+    margin-bottom: 30px;
+}
+
+.process_card .show_onhover .textblock *:last-child {
+    margin-bottom: 0;
+}
+
+.process_card:hover .hide_onhover {
+    display: none;
+}

@@ -1,0 +1,67 @@
+.photos-with-title {
+    margin-bottom: 30px;
+}
+
+.photos-with-title .section-header {
+    text-align: center;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.photos-with-title .section-header h1 {
+    font-size: 40px;
+    font-weight: 500;
+}
+
+.photos-with-title .section-header h1 ~ h2 {
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.photos-with-title .section-header h3 {
+    margin-top: 15px;
+}
+
+.photos-with-title .image-wrapper .image {
+    display: block;
+    margin: 0 auto;
+}
+
+.photos-with-title .image-wrapper .image.desk {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .photos-with-title .section-header h1 {
+        font-size: 24px;
+    }
+
+    .photos-with-title .section-header h1 ~ h2 {
+        font-size: 20px;
+    }
+}
+
+@media (min-width: 768px) {
+    .photos-with-title .section-header {
+        width: 65%;
+        margin: 0 auto 30px;
+    }
+
+    .photos-with-title .image-wrapper .image.mobile {
+        display: none;
+    }
+
+    .photos-with-title .image-wrapper .image.desk {
+        display: block;
+    }
+}
+
+@media (min-width: 1200px) {
+    .photos-with-title .section-header {
+        margin-bottom: 60px;
+    }
+
+    .photos-with-title .section-header h3 {
+        margin-top: 30px;
+    }
+}

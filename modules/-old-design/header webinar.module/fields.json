@@ -1,0 +1,16 @@
+[
+    {
+        "id": "9deb95fa-a3b0-73e9-a9fe-1ace93bb4e33",
+        "name": "logo_color",
+        "label": "logo_color",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+            ["0", "blue logo"],
+            ["1", "white logo"]
+        ],
+        "type": "choice",
+        "default": "0"
+    }
+]

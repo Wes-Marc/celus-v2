@@ -1,0 +1,7 @@
+
+<div class="cta_button_module uk-flex uk-flex-wrap uk-flex-center">
+
+    <span class="{% if module.two_buttons %} uk-margin-small-right uk-margin  uk-margin-top {% endif %}">{% cta guid="{{ module.cta_button }}"%}</span> 
+  {% if module.two_buttons %} <span class="second_cta_button uk-margin uk-margin-remove-top@s">{% cta guid="{{ module.cta_button_second }}" %} </span>{% endif %}
+      
+</div>

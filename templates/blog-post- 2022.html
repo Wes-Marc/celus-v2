@@ -1,0 +1,241 @@
+<!--
+templateType: blog_post
+isAvailableForNewContent: true
+label: Celus Theme - blog post 2022
+screenshotPath: ../images/template-previews/blog-post.png
+-->
+{% extends './layouts/base.html' %}
+{% if group.language == 'de' %}
+    {% set allWord = 'Alle' %}
+    {% set allPosts = 'Alle Beiträge' %}
+    {% set byWord = 'by' %}
+    {% set postedOn = 'veröffentlicht am' %}
+    {% set readMore = 'Mehr lesen' %}
+    {% set youMightAlsoLike ='Das könnte Ihnen auch gefallen' %}
+    {% set share = 'Teilen' %}
+    {% set minRead = 'Minuten Lesezeit' %}
+    {% set commentTitle = 'Ihre Meinung ist uns wichtig - wir freuen uns auf Ihren Kommentar' %}
+    {% set homeLink = '/de/blog'%}
+{% else %}
+    {% set allWord = 'All' %}
+    {% set allPosts = 'All posts' %}
+    {% set byWord = 'by' %}
+    {% set postedOn = 'posted on' %}
+    {% set readMore = 'Read more' %}
+    {% set youMightAlsoLike ='You Might Also Like' %}
+    {% set share = 'Share' %}
+    {% set minRead = 'min read' %}
+    {% set commentTitle = 'Your opinion is very important, leave a comment' %}
+    {% set homeLink = '/en/blog'%}
+{% endif %}
+
+{% from "../macros/getReadingMinutes.html" import getReadingMinutes %}
+
+{# Related posts formatter mobile #}
+{% require_js %}
+    <script>
+        function setCarouselTabNavigation() {
+                if (window.matchMedia("(max-width: 768px)").matches) {
+                    const navigation = document.querySelector(".related-posts__navigation");
+                    const articles = document.getElementsByClassName("related-posts__post");
+
+                    for (let index = 0; index < articles.length; index++) {
+                        let nav_button = document.createElement("button");
+                        let nav_icon = document.createElement("span");
+
+                        nav_button.classList.add("related-posts__tab");
+                        nav_icon.classList.add("related-posts__tab-icon");
+                        nav_button.dataset.article_ref = `post-${index + 1}`;
+                        index === 0 ? nav_button.ariaSelected = "true" : nav_button.ariaSelected = "false";
+
+                        nav_button.appendChild(nav_icon);
+                        navigation.appendChild(nav_button);
+                    }
+
+                    navigation.addEventListener("click", function(e) {
+                        const target = e.target.closest(".related-posts__tab");
+                        const articleRef = document.getElementById(target.dataset.article_ref);
+                        handleNextTab(target, articleRef);
+                    });
+
+                    
+                    function handleNextTab(target, articleRef) {
+                        const tabs = document.querySelectorAll(".related-posts__tab");
+                        tabs.forEach(tab => {
+                            tab.setAttribute("aria-selected", "false");
+                        });
+                        target.setAttribute("aria-selected", "true");
+                        articleRef.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+                    };
+
+                    const options = {
+                        root: document.getElementById("related-posts"),
+                        threshold: 0.7
+                    };
+
+                    function handleNextTabOnSwipe() {
+                        const observer = new IntersectionObserver(entries => {
+                            entries.forEach(entry => {
+                                const targetTab = document.querySelector(`.related-posts__tab[data-article_ref = "${entry.target.id}"]`);
+                                if (!entry.isIntersecting) {
+                                    targetTab.setAttribute("aria-selected", "false");
+                                } else {
+                                    targetTab.setAttribute("aria-selected", "true");
+                                }
+                            });
+                        }, options);
+
+                        Array.prototype.forEach.call(articles, article => {
+                            observer.observe(article);
+                        });
+                    };
+
+                    handleNextTabOnSwipe();
+                } else {
+                    return;
+                }
+        };
+
+        setCarouselTabNavigation();
+    </script>
+{% end_require_js %}
+
+{% block body %}
+
+<div class="body-container-wrapper">
+    <div class="blog-navigation">
+        <div class="tags">
+            <ul class="tags-list">
+                <li>
+                    <a class="tag" href="https://{{request.domain}}/{{ group.language}}/blog">Blog</a>
+                </li>
+                {% for tag in blog_tags('default') %}
+                    <li>
+                        <a class="tag" href="{{ blog_tag_url(group.id, tag.slug) }}">{{ tag }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="search">
+            <form class="search-form" action="/{{ site_settings.content_search_results_page_path }}">
+                <input type="text" class="search-bar" name="term" autocomplete="off" placeholder="{{ search }}" aria-label="{{ search }}">
+                <input type="hidden" name="type" value="BLOG_POST">
+                <input type="hidden" name="language" value="{{ group.language }}">
+                <input type="submit" class="search-button" value="" alt="{{ search }}">
+            </form>
+        </div>
+    </div>
+	<div class="body-container--blog-post">
+		{# Blog header #}
+		<div class="content-wrapper blog__post">
+            <div class="featured-image-wrapper">
+                <img
+                    src="{{content.featured_image}}"
+                    alt="{{ content.name|striptags }}"
+                    srcset="
+                        {{ resize_image_url(content.featured_image, 500, 282) }} 425w,
+                        {{ resize_image_url(content.featured_image, 800, 450) }} 768w,
+                        {{ resize_image_url(content.featured_image, 1280, 720) }} 1200w,
+                    "
+                    sizes="
+                        (max-width: 425px) 425px,
+                        (max-width: 768px) 768px,
+                        1200px
+                    "
+                    height="720"
+                    width="1280"
+                />
+            </div>   
+		</div>
+        {# End blog header #}
+        {# Blog post #}
+        <div class="content-wrapper">
+            <div class="container--flex-row">
+                <div id="top" class="social-container">
+                    <div class="social-container-sticky">
+                        {% module "module_16939237506841" path="/celus-redesign-2020/themes/celus-theme/modules/Celus_social_sharing", label="Celus_social_sharing" %}
+                    </div>
+                </div>
+                <article class="blog-post">
+                    <div class="post-info">
+                        {% if content.tag_list %}
+                                {% set tag = content.tag_list[0] %}
+                                <a class="post-tag-link" href="{{ blog_tag_url(group.id, tag.slug) }}">{{ tag.name }}</a>
+                        {% endif %}
+                        <p class="post-reading-min">{{ getReadingMinutes(content.post_body, minRead) }}</p>
+                    </div>
+                    <h1 class="post-title">{{ content.name|striptags }}</h1>
+                    <div class="post-meta">
+                        <p>{{ byWord }}
+                            <a href="{{ blog_author_url(group.id, content.blog_post_author.slug) }}" target="_blank" class="meta-span">{{ content.blog_post_author.display_name }}</a>
+                            </p>
+                        <p>
+                            {{ postedOn }} <span class="meta-span">{{ content.publish_date|datetimeformat('%B %e, %Y')  }}</span>
+                        </p>
+                    </div>
+                    <hr class="hr">
+                    <div id="blogPostBody" class="blog-post__body">
+                        {{ content.post_body }}
+                    </div>
+                    {% if content.tag_list %}
+                        <div class="blog-post-tags">
+                            {% icon name='tag', purpose='decorative', style='SOLID'%}
+                            {% for tag in content.tag_list %}
+                                <a class="blog-post-tag-link" href="{{ blog_tag_url(group.id, tag.slug) }}">{{ tag.name }}</a>{% if not loop.last %},{% endif %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </article>
+            </div>
+            <hr class="hr-full-width hr">
+            {# Comments #}
+            {% if group.allow_comments %}
+                <span class="anchor" id="comments"></span>
+                <div class="blog-comments">
+                    <h2 class="comments-title">{{ commentTitle }}</h2>
+                    <div class="comments-wrapper">
+                        {% module 'blog_comments' path='@hubspot/blog_comments' label="Blog comments" %}
+                    </div>
+                </div>
+            {% endif %}
+            {# End comments #}
+        </div>
+        {# End blog post #}
+
+        {# Related posts formatter desktop #}
+        {% macro related_posts(post, count, total) %}
+                <article id="post-{{ count }}" class='related-posts__post'>
+                    <div class="related-posts__media">
+                        <a href="{{ post.url }}" class="related-posts__media-link">
+                            <img
+                                height="226"
+                                width="340"
+                                src="{{ resize_image_url(post.featuredImage, 500, 333) }}"
+                                srcset="{{ resize_image_url(post.featuredImage, 500, 333) }} 500w"
+                                alt="{{ post.title }}"
+                                class="related-posts__image"
+                                loading="lazy"
+                            />
+                        </a>
+                    </div>
+                    <div class='related-posts__content'>
+                        <h3 class="related-posts__title"><a href="{{ post.url }}">{{ post.title }}</a></h3>
+                        <div class="related-posts__description">
+                            <p class="related-posts__text">{{ post.metaDescription }}</p>
+                        </div>
+                        <a href="{{ post.url }}" class="related-posts__cta">{{ readMore }}</a>
+                    </div>
+                </article>
+        {% endmacro %}
+
+        {# Related posts listing #}
+        <h2 class="section-title">{{ youMightAlsoLike }}</h2>
+        <section class="related-posts" id="related-posts">
+            {% related_blog_posts limit=3, no_wrapper=true, post_formatter="related_posts" %}
+        </section>
+        <div class="related-posts__navigation"></div>
+
+        {# End related posts listing #}
+    </div>   
+</div>
+{% endblock body %}

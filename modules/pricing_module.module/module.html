@@ -1,0 +1,37 @@
+<div class="pricing_module">
+  <div class="uk-child-width-1-4@m uk-grid-small" uk-grid>
+    {% for item in module.items %}
+      <div class="">
+        <div class="card_pricing uk-text-center">
+          <div class="card_pricing_top">
+            <h6 style="color: #004C97; font-size: 40px;">
+              {{ item.title }}
+            </h6>
+          </div>
+          <div class="card_pricing_bottom">
+            <h2 class="team-size-title">
+              {{ item.team_size_minimum }} {{ item.team_size_operator }} {{ item.team_size_maximum }}
+            </h2>
+            <span style="background: #87D8B3; border-radius: 2px; padding:5px 10px; color: #fff;font-size:18px;">
+              Team size
+            </span>
+            <ul>
+              {% for plan in item.plan_items %}
+                {% if !plan.disable_item %}
+                  <li class="item_enabled"><img width="22" height="22" loading="lazy" class="uk-margin-small-right" src="https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg" alt="Checked icon" style="width: 22px;
+    height: 22px;margin-top: -1px;"> {{ plan.plan_item }}</li>
+                {% else %}
+                  <li class="item_disabled">	<img width="22" height="22" loading="lazy" class="uk-margin-small-right" src="https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Group%201800.svg" alt="Cross icon" style="width: 22px;
+    height: 22px;margin-top: -1px;"> {{ plan.plan_item }}</li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+            <a href="{{ item.button_link.href }}" class="celus-button contained-button-whitebg">
+              Request a Demo
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

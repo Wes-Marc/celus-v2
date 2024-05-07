@@ -1,0 +1,52 @@
+[
+    {
+        "id": "36a2aff1-58df-959a-b891-cfe8afc5851e",
+        "name": "title",
+        "label": "title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Module and parts selection"
+    },
+    {
+        "id": "90ba7830-1633-a967-faf9-69e6d37a10de",
+        "name": "textblock_normal",
+        "label": "textblock normal",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>No need to browse databases or scroll through thousands of data-sheet pages. Our software automatically selects needed modules and parts.</p>"
+    },
+    {
+        "id": "0cb1bb16-2287-9daa-28f4-84e8a3a57993",
+        "name": "textblock_onhover",
+        "label": "textblock onhover",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>you can import your electronics module,building blocks or snippets inot the CELUS Engineering Platfrom directly from your CAD-tool completly automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. Thismakes sure that the know-how in your entire.</p>"
+    },
+    {
+        "id": "2c9afe4c-f533-0781-630e-619e9ffc8f12",
+        "name": "icon",
+        "label": "icon",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Pcb%202.svg",
+            "alt": "Icon Pcb 2",
+            "width": 96,
+            "height": 96,
+            "max_width": 96,
+            "max_height": 96
+        }
+    }
+]

@@ -1,0 +1,201 @@
+<!--
+templateType: blog
+isAvailableForNewContent: false
+label: Celus Theme - blog post
+screenshotPath: ../images/template-previews/blog-post.png
+-->
+{% extends '../layouts/base.html' %}
+{% if group.language == 'de' %}
+    {% set allWord = 'Alle' %}
+    {% set allPosts = 'Alle Beiträge' %}
+    {% set byWord = 'by' %}
+    {% set postedOn = 'veröffentlicht am' %}
+    {% set readMore = 'Mehr lesen' %}
+    {% set youMightAlsoLike ='Das könnte Ihnen auch gefallen' %}
+    {% set share = 'Teilen' %}
+    {% set minRead = 'Minuten Lesezeit' %}
+    {% set commentTitle = 'Ihre Meinung ist uns wichtig - wir freuen uns auf Ihren Kommentar' %}
+    {% set homeLink = '/de/blog'%}
+{% else %}
+    {% set allWord = 'All' %}
+    {% set allPosts = 'All posts' %}
+    {% set byWord = 'by' %}
+    {% set postedOn = 'posted on' %}
+    {% set readMore = 'Read more' %}
+    {% set youMightAlsoLike ='You Might Also Like' %}
+    {% set share = 'Share' %}
+    {% set minRead = 'min read' %}
+    {% set commentTitle = 'Your opinion is very important, leave a comment' %}
+    {% set homeLink = '/en/blog'%}
+{% endif %}
+
+{% from "../../macros/getReadingMinutes.html" import getReadingMinutes %}
+
+{% block body %}
+{% require_js position="head" %}
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "{{ content.absolute_url }}"
+            },
+            "headline": "{{ content.name|escape|striptags }}",
+            "description": "{{ widget_data.excerpt.value|escape }}",
+            "url": "{{ content.absolute_url }}",
+            "image": "{{ content.featured_image }}",  
+            "author": {
+                "@type": "Person",
+                "name": "{{ content.blog_post_author.display_name }}",
+                "url" : "{{ group.absolute_url+'/author/'+content.blog_post_author.slug }}"
+            },  
+            "publisher": {
+                "@type": "Organization",
+                "name": "Celus",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://www.celus.io/hubfs/raw_assets/public/celus-redesign-2020/themes/celus-theme/images/icons/Logo%20Design%20White.svg"
+                }
+            },
+        "datePublished": "{{ content.publish_date|datetimeformat('%B %e, %Y') }}"
+    }
+</script>
+{% end_require_js %}
+
+<div class="body-container-wrapper">
+	<div class="body-container--blog-post">
+		{# Blog header #}
+		<div class="content-wrapper blog__post">
+            <div class="featured-image-wrapper">
+                <img src="{{content.featured_image}}" alt="{{ content.name|striptags }}" />
+            </div>   
+		</div>
+        {# End blog header #}
+        {# Blog post #}
+        <div class="content-wrapper">
+            <div class="uk-flex">
+                <div id="top" class="social-container">
+                    <div class="social-container-sticky">
+                        {% module "module_16050009873522" path="/celus-redesign-2020/themes/celus-theme/Celus_social_sharing", label="Celus_social_sharing", module_title = {{share}} %}
+                    </div>
+                </div>
+                <article class="blog-post">
+                    <div class="post-info">
+                        {% if content.tag_list %}
+                                {% set tag = content.tag_list[0] %}
+                                <a class="post-tag-link" href="{{ blog_tag_url(group.id, tag.slug) }}">{{ tag.name }}</a>
+                        {% endif %}
+                        <p class="post-reading-min">{{ getReadingMinutes(content.post_body, minRead) }}</p>
+                    </div>
+                    <h1 class="post-title">{{ content.name|striptags }}</h1>
+                    <div class="post-meta">
+                        <p>{{ byWord }}
+                            <a href="{{ blog_author_url(group.id, content.blog_post_author.slug) }}" target="_blank" class="meta-span">{{ content.blog_post_author.display_name }}</a>
+                            </p>
+                        <p>
+                            {{ postedOn }} <span class="meta-span">{{ content.publish_date|datetimeformat('%B %e, %Y')  }}</span>
+                        </p>
+                    </div>
+                    <hr class="hr-full-width" style="border-top-width: 2px;">
+                    <div id="blogPostBody" class="blog-post__body">
+                        {{ content.post_body }}
+                    </div>
+                    {% if content.tag_list %}
+                        <div class="blog-post-tags">
+                            {% icon name='tag', purpose='decorative', style='SOLID'%}
+                            {% for tag in content.tag_list %}
+                                <a class="blog-post-tag-link" href="{{ blog_tag_url(group.id, tag.slug) }}">{{ tag.name }}</a>{% if not loop.last %},{% endif %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </article>
+            </div>
+            {% module "module_16050010176554" path="/celus-redesign-2020/themes/celus-theme/Celus_social_sharing mobile", label="Celus_social_sharing mobile" %}
+            <hr class="hr-full-width" style="border-top-width: 2px;">
+            {# Comments #}
+            {% if group.allow_comments %}
+                <span class="anchor" id="comments"></span>
+                <div class="blog-comments">
+                    <h2 class="comments-title">{{ commentTitle }}</h2>
+                    <div class="comments-wrapper">
+                        {% module 'blog_comments' path='@hubspot/blog_comments' label="Blog comments" %}
+                        <div class="desktop">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="196" height="99.699" viewBox="0 0 196 99.699"><path d="M177.054 81.169s.457-.3 1.168-.863A43.479 43.479 0 0 0 196 46.018c0-25.4-23.873-46.02-53.334-46.02s-53.333 20.62-53.333 46.02 23.873 46.02 53.334 46.02a64.075 64.075 0 0 0 11.225-1.016l1.169-.2a55.638 55.638 0 0 0 27.937 8.838 2.894 2.894 0 0 0 3.3-2.337 2.885 2.885 0 0 0-.863-2.59c-2.895-3.558-15.086-6.859-8.381-13.564Zm-65.068-42.21a8.5 8.5 0 0 1 8.483-8.483 8.465 8.465 0 0 1 8.483 8.483 8.465 8.465 0 0 1-8.483 8.483 8.5 8.5 0 0 1-8.483-8.484Zm56.941 24.077c-3.2 8.838-12.75 15.34-23.823 16.153-12.75.914-25.093-5.841-28.953-16.051a2.541 2.541 0 0 1 2.387-3.454h47.95a2.568 2.568 0 0 1 2.439 3.351Zm-4.267-15.594a8.5 8.5 0 0 1-8.483-8.483 8.5 8.5 0 0 1 8.483-8.483 8.5 8.5 0 0 1 8.483 8.483 8.5 8.5 0 0 1-8.483 8.482Z" fill="#004c97"/><path d="M18.946 81.169s-.457-.3-1.168-.864A43.48 43.48 0 0 1 .001 46.018c0-25.4 23.873-46.02 53.334-46.02s53.334 20.623 53.334 46.02-23.873 46.02-53.334 46.02a64.075 64.075 0 0 1-11.225-1.016l-1.169-.2a55.636 55.636 0 0 1-27.937 8.838 2.894 2.894 0 0 1-3.3-2.337 2.885 2.885 0 0 1 .863-2.59c2.894-3.557 15.084-6.859 8.379-13.564Zm65.068-42.211a8.5 8.5 0 0 0-8.483-8.483 8.465 8.465 0 0 0-8.482 8.483c0 4.674 16.965 4.674 16.965.001ZM27.073 63.035c3.2 8.839 12.749 15.34 23.823 16.153 12.749.914 25.092-5.842 28.953-16.051a2.541 2.541 0 0 0-2.387-3.454h-47.95a2.568 2.568 0 0 0-2.438 3.353Zm12.749-24.077a8.5 8.5 0 0 0-8.482-8.483 8.5 8.5 0 0 0-8.483 8.483c.001 4.674 16.966 4.674 16.966.001Z" fill="#87d8b3"/><path d="M89.333 46.017a41.436 41.436 0 0 1 8.668-25.153 41.45 41.45 0 0 1 8.667 25.157 41.427 41.427 0 0 1-8.667 25.151 41.437 41.437 0 0 1-8.668-25.155Z" fill="#fff" stroke="transparent" stroke-miterlimit="10"/><path d="m101 35.245-.646 15.527h-4.7L95 35.245Zm-2.916 23.826a3.36 3.36 0 0 1-2.384-.859 2.784 2.784 0 0 1-.922-2.123 2.871 2.871 0 0 1 .922-2.172 3.323 3.323 0 0 1 2.384-.878 3.28 3.28 0 0 1 2.35.875 2.871 2.871 0 0 1 .925 2.175 2.784 2.784 0 0 1-.924 2.123 3.315 3.315 0 0 1-2.351.859Z" fill="#cbd6e8"/></svg>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            {# End comments #}
+        </div>
+        {# End blog post #}
+        {# Related posts listing #}
+        <div class="hidden-s">
+            {% macro related_post(post) %}
+                <div class="uk-flex uk-flex-column uk-position-relative card">  
+                        <img height="215" width="340" src="{{ post.featuredImage }} "alt="{{post.title}}" class="blog-related-posts__image" loading=lazy />
+                        <a href="{{ post.absolute_url }}" class="card-title">
+                            <h3>{{post.title}}</h3>
+                        </a>
+                        <p class="description">
+                            {{ post.meta_description|truncatehtml(150) }}
+                        </p>
+                        <a href="{{ post.absolute_url }}" class="card-button">
+                                {{ readMore }}
+                        </a>
+                </div>
+            {% endmacro %}
+            <div class="blog-related-posts">
+                <div>
+                    <h2 class="section-title">
+                        {{ youMightAlsoLike }}
+                    </h2>
+                    <hr class="hr-blue">
+                    <div class="blog-related-posts__list">
+                        {% related_blog_posts limit=3, no_wrapper=True, post_formatter="related_post"%}
+                    </div>
+                </div>
+            </div>
+        </div>	
+        {###  Mobile Slider  ###}
+        <div class="shown-s">
+            {% macro related_post(postM) %}
+                <li class="card">
+                    <a href="{{ postM.absolute_url }}" class="blog-related-posts__post material-overlay-link">
+                        <img height="215" width="340" src="{{ postM.featuredImage }} "alt="{{postM.title}}" loading=lazy class="blog-related-posts__image"/>
+                        <h3 class="card-title">{{postM.title}}</h3>
+                        <div class="description">
+                            <p>{{ postM.meta_description|truncatehtml(150) }}</p>
+                        </div>
+                        <a class="card-button">
+                            {{ readMore }}
+                        </a>
+                    </a>
+                </li>
+            {% endmacro %}
+            <div class="blog-related-posts">
+                <div>
+                    <h2 class="section-title">
+                        {{ youMightAlsoLike }}
+                    </h2>
+                    <hr class="hr-blue">
+                    <div uk-slideshow>
+                        <div class="uk-position-relative uk-visible-toggle" tabindex="-1">
+                            <ul class="uk-slideshow-items uk-text-left@s uk-text-center" >
+                                {% related_blog_posts limit=3, no_wrapper=True, post_formatter="related_post" %}
+                            </ul>
+                        </div>
+                        <ul class="uk-slideshow-nav uk-dotnav uk-flex-center uk-margin"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {# End related posts listing #}
+    </div>   
+    <div class="background-primary-blue dnd-section">
+        <div class="content-wrapper">
+            {% module "module_160098922208710" path="/celus-redesign-2020/themes/celus-theme/modules/newsletter-blog-form", label="newsletter-blog-form" %}
+        </div>
+    </div>
+</div>
+{% endblock body %}

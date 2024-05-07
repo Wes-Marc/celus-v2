@@ -1,0 +1,13 @@
+query ReleaseNotes {
+    HUBDB {
+        releasenotes_collection(orderBy: order__asc) {
+            items {
+                question
+                answer
+                year
+                type
+                order
+            }
+        }
+    }
+}

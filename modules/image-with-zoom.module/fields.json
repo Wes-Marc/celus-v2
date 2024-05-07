@@ -1,0 +1,48 @@
+[
+    {
+        "name": "image",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "Optimal size: 1188x317",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    },
+    {
+        "name": "zoom_background",
+        "label": "Zoom modal background-color",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+            ["white", "White"],
+            ["black", "Black"],
+            ["white-transparent", "White, 70% opacity"],
+            ["black-transparent", "Black, 70% opacity"]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "black-transparent"
+    },
+    {
+        "name": "hr",
+        "label": "Show Horizontal line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Show horizontal rule at the end of the module",
+        "help_text": "",
+        "default": false
+    }
+]

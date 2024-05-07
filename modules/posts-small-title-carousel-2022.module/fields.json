@@ -1,0 +1,222 @@
+[
+    {
+        "name": "cards",
+        "label": "Post card settings:",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "media_group",
+                "label": "Card media:",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "card_img",
+                        "label": "Card image:",
+                        "required": true,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "Optimal size: 364 x 220",
+                        "responsive": true,
+                        "resizable": false,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "",
+                            "alt": null,
+                            "loading": "lazy"
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "texts_group",
+                "label": "Texts:",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "small_title",
+                        "label": "Card small title:",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": null
+                    },
+                    {
+                        "name": "title",
+                        "label": "Card title:",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": null
+                    },
+                    {
+                        "name": "content",
+                        "label": "Card content:",
+                        "required": false,
+                        "locked": false,
+                        "type": "richtext",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": null
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "links_group",
+                "label": "Links:",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "remove_img_link",
+                        "label": "Remove image link?",
+                        "required": false,
+                        "locked": false,
+                        "display": "toggle",
+                        "type": "boolean",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": false
+                    },
+                    {
+                        "id": "remove_title_link",
+                        "name": "remove_title_link",
+                        "label": "Remove title link?",
+                        "required": false,
+                        "locked": false,
+                        "display": "toggle",
+                        "type": "boolean",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": false
+                    },
+                    {
+                        "name": "link",
+                        "label": "Card link",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                        "type": "url",
+                        "visibility": {
+                            "controlling_field": "remove_title_link",
+                            "controlling_value_regex": "false",
+                            "operator": "EQUAL"
+                        },
+                        "default": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "cta_group",
+                "label": "Cta:",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "cta",
+                        "label": "Card cta",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "cta",
+                        "default": null
+                    },
+                    {
+                        "name": "cta_icon",
+                        "label": "Show green arrow icon after cta?",
+                        "required": false,
+                        "locked": false,
+                        "type": "boolean",
+                        "display": "toggle",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": false
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+            {
+                "name": "title",
+                "label": "Card title:",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Add title here..."
+            }
+        ]
+    },
+    {
+        "name": "styles",
+        "label": "Styles",
+        "children": [
+            {
+                "name": "remove_hover",
+                "label": "Remove hover effect?",
+                "required": false,
+                "locked": false,
+                "display": "toggle",
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            }
+        ],
+        "type": "group",
+        "tab": "STYLE"
+    }
+]

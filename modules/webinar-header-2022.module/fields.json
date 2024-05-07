@@ -1,0 +1,31 @@
+[
+    {
+        "name": "home_url",
+        "label": "Home URL",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+        "type": "url",
+        "default": {
+            "content_id": null,
+            "href": "https://www.celus.io/?hsLang=en",
+            "type": "EXTERNAL"
+        }
+    },
+    {
+        "id": "9deb95fa-a3b0-73e9-a9fe-1ace93bb4e33",
+        "name": "logo_color",
+        "label": "logo_color",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+            ["blue", "Blue logo"],
+            ["white", "White logo"]
+        ],
+        "type": "choice",
+        "default": "blue"
+    }
+]

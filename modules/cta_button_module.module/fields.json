@@ -1,0 +1,30 @@
+[
+    {
+        "id": "57926ff2-0131-9e7b-d56c-5604ee799180",
+        "name": "cta_button",
+        "label": "cta_button",
+        "required": false,
+        "locked": false,
+        "type": "cta",
+        "default": "9f6a3ee5-e770-4473-8d87-ab9c003c65b6"
+    },
+    {
+        "id": "7038c5d8-f2b1-51a0-52a7-f0d578b041f3",
+        "name": "two_buttons",
+        "label": "two buttons",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": false
+    },
+    {
+        "id": "9db634a2-8bf7-5569-701e-e72a05e08f0f",
+        "name": "cta_button_second",
+        "label": "cta button second",
+        "required": false,
+        "locked": false,
+        "type": "cta",
+        "default": "2e2d665f-3621-4ad9-aef7-5c2f2f741c8e"
+    }
+]

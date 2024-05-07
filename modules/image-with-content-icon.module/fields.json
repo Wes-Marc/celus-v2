@@ -1,0 +1,253 @@
+[
+    {
+        "name": "image_position",
+        "label": "Image Position",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+            ["left", "Left"],
+            ["right", "Right"]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "left"
+    },
+    {
+        "name": "image",
+        "label": "Image",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "Optimal size: 558x552",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    },
+    {
+        "name": "object_fit",
+        "label": "Object fit",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "'Cover' = the image will cover the entire espace of the square. It may cut the image | 'Contain' = the image will be scaled down to fit entirely inside the square.",
+        "help_text": "",
+        "choices": [
+            ["cover", "Cover"],
+            ["contain", "Contain"]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "cover"
+    },
+    {
+        "id": "f4b8da9b-6d23-dbf8-74b0-e5663864b262",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "Functional requirements",
+        "enabled_features": ["bold", "text_color", "standard_emphasis"]
+    },
+    {
+        "id": "title_link",
+        "name": "title_link",
+        "label": "Add clickable link to the title",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "title_url",
+        "label": "Title Url",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "visibility": {
+            "controlling_field": "title_link",
+            "controlling_value_regex": "true",
+            "operator": "EQUAL"
+        },
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+        "type": "url",
+        "default": {
+            "content_id": null,
+            "href": "",
+            "type": "EXTERNAL"
+        }
+    },
+    {
+        "id": "b4dcfa8d-7bfe-9948-5b45-e3ee12469803",
+        "name": "text_field",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "richtext",
+        "default": "Describe your electronics design using block diagrams, connections and parameters. With our interface you can create a high-level design that can be understood by anyone working on the project",
+        "enabled_features": ["bold", "text_color", "standard_emphasis", "link"]
+    },
+    {
+        "name": "show_icon",
+        "label": "Show icon?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": true
+    },
+    {
+        "name": "icon",
+        "label": "Icon",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "icon_type",
+                "label": "Icon type",
+                "id": "icon_type",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                    ["svg", "SVG"],
+                    ["image", "Image"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "svg"
+            },
+            {
+                "name": "icon",
+                "label": "Icon (SVG)",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null,
+                "visibility": {
+                    "controlling_field": "icon_type",
+                    "controlling_value_regex": "svg",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            },
+            {
+                "name": "img_icon",
+                "label": "Icon",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": true,
+                "resizable": true,
+                "show_loading": true,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "lazy"
+                },
+                "visibility": {
+                    "controlling_field": "icon_type",
+                    "controlling_value_regex": "image",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            },
+            {
+                "name": "icon_position",
+                "label": "Icon position",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                    ["bottom", "Bottom"],
+                    ["top", "Top"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "bottom"
+            },
+            {
+                "name": "icon_line",
+                "label": "Show line next to icon",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": true
+            },
+            {
+                "id": "beed7515-f157-1b3d-f3f0-239db530d554",
+                "name": "line_color",
+                "label": "Line Color",
+                "required": false,
+                "locked": false,
+                "type": "color",
+                "default": {
+                    "color": "#08A39F",
+                    "opacity": 100
+                },
+                "visibility": {
+                    "controlling_field": "icon.icon_line",
+                    "controlling_value_regex": true,
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {},
+        "visibility": {
+            "controlling_field": "show_icon",
+            "controlling_value_regex": true,
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        }
+    },
+    {
+        "name": "hr",
+        "label": "Show Horizontal line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Show horizontal rule at the end of the module",
+        "help_text": "",
+        "default": false
+    }
+]

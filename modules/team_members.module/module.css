@@ -1,0 +1,184 @@
+.grid__3-by-3,
+.grid__3-by-4,
+.grid__4-by-4 {
+    display: grid;
+    grid-template-columns: 16.875rem;
+    grid-template-rows: repeat(7, auto);
+    grid-template-areas: 
+        "card-1"
+        "card-2"
+        "card-3"
+        "card-4"
+        "card-5"
+        "card-6"
+        "card-7";
+    gap: 1.375rem;
+    justify-content: center;
+}
+@media screen and (min-width: 592px) {
+    .grid__3-by-3,
+    .grid__3-by-4,
+    .grid__4-by-4 {
+        grid-template-columns: repeat(2, 16.875rem);
+        grid-template-rows: auto auto auto auto;
+        grid-template-areas: 
+            "card-1 card-2"
+            "card-3 card-4"
+            "card-5 card-6"
+            "card-7 .";
+    }
+}
+@media screen and (min-width: 1139px) {
+    .grid__3-by-3 {
+        grid-template-columns: repeat(3, 16.875rem);
+        grid-template-rows: auto auto;
+        grid-template-areas: 
+            "card-1 card-2 card-3"
+            "card-4 card-5 card-6"
+            "card-7 . .";
+        gap: 1.375rem 1.25rem;
+    }
+
+    .grid__3-by-4 {
+        grid-template-columns: repeat(4, 16.875rem);
+        grid-template-rows: auto auto;
+        grid-template-areas: 
+            "card-1 card-2 card-3 ."
+            "card-4 card-5 card-6 card-7";
+        gap: 1.375rem 1.25rem;
+    }
+
+    .grid__4-by-4 {
+        grid-template-columns: repeat(4, 16.875rem);
+        grid-template-rows: auto auto;
+        grid-template-areas: 
+            "card-1 card-2 card-3 card-4"
+            "card-5 card-6 card-7 card-8";
+        gap: 1.375rem 1.25rem;
+    }
+}
+
+/* #region Grid - Helper classes */
+.card-1 {
+    grid-area: card-1;
+}
+
+.card-2 {
+    grid-area: card-2;
+}
+@media screen and (min-width: 1139px) {
+    .grid__3-by-4 .card-2 {
+        margin: 0 1.25rem;
+    }
+}
+
+.card-3 {
+    grid-area: card-3;
+}
+
+@media screen and (min-width: 1139px) {
+    .grid__3-by-4 .card-1 {
+        grid-column: 1 / span 2;
+        justify-self: center;
+    }
+
+    .grid__3-by-4 .card-2 {
+        grid-column: 2 / span 2;
+        justify-self: center;
+    }
+
+    .grid__3-by-4 .card-3 {
+        grid-column: 3 / span 2;
+        justify-self: center;
+    }
+}
+
+.card-4 {
+    grid-area: card-4;
+}
+
+.card-5 {
+    grid-area: card-5;
+}
+
+.card-6 {
+    grid-area: card-6;
+}
+
+.card-7 {
+    grid-area: card-7;
+}
+
+/* #endregion */
+
+.team-members__card {
+    padding: 16px;
+    border: solid #cdd6e6 1px;
+    border-radius: 2px;
+    width: 270px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.team-members__designation {
+    color: var(--grey-600);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    line-height: 1.3125rem;
+    margin-bottom: 1rem;
+}
+
+.team-members__name {
+    font-size: 1.75rem;
+    line-height: 2.1rem;
+    margin-bottom: 1rem;
+}
+
+.team-members__media {
+    align-self: center;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 1rem;
+    position: relative;
+    width: 14.5rem; /* 232px */
+}
+
+.team-members__media::after {
+    background: transparent linear-gradient(270deg, #08a39f 0%, #004c97 100%) 0% 0% no-repeat padding-box;
+    bottom: 0;
+    content: "";
+    display: block;
+    height: 8px;
+    position: absolute;
+    width: 100%;
+}
+
+.team-members__image {
+    border-radius: 2px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.team-members__social-media {
+    display: flex;
+    justify-content: center;
+}
+
+.team-members__social-media-links svg {
+    height: 48px;
+}
+
+.team-members__social-media-links svg .fill {
+    transition: fill 0.3s ease;
+    fill: #666666;
+}
+
+.team-members__social-media-links:hover svg .fill {
+    fill: url(#a);
+}
+
+.hr {
+    margin: 40px auto;
+    width: calc(100% - 32px);
+}

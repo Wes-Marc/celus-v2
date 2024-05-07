@@ -1,0 +1,96 @@
+.overlay-module {
+    position: relative;
+    z-index: 1;
+    height: 432px;
+    margin-bottom: 40px;
+}
+
+.overlay-module .background-img img {
+    position: absolute;
+    z-index: -1;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay-module .overlay-banner {
+    background: rgb(0 76 151 / 80%);
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    height: 100%;
+    width: 100%;
+}
+
+.overlay-module .content-wrapper {
+    max-width: 343px;
+    margin-left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(100% - 16px);
+}
+
+.overlay-module .content-wrapper span.small-title {
+    color: white;
+    font-size: 14px;
+    letter-spacing: 3.08px;
+    text-transform: uppercase;
+}
+
+.overlay-module .content-wrapper h1 {
+    text-align: left;
+    font-size: 40px;
+    font-weight: 300;
+    letter-spacing: 0px;
+    color: white;
+    margin-top: 8px;
+    margin-bottom: 16px;
+}
+
+.overlay-module .content-wrapper p {
+    color: white;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0.03px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.overlay-module .bg-gradient {
+    position: absolute;
+    bottom: 0;
+    height: 16px;
+    width: 100%;
+    background: transparent linear-gradient(271deg,#08a39f,#004c97) 0 0 no-repeat padding-box;
+}
+
+
+@media (min-width: 780px) {
+    .overlay-module {
+        max-width: 1140px !important;
+        margin: 0 auto;
+        height: 560px;
+        background-size: 110% !important;
+        margin-bottom: 96px;
+    }
+
+    .overlay-module .background-img img {
+        width: 100%;
+    }
+
+    .overlay-module .overlay-banner {
+        width: 461px;
+    }
+
+    .overlay-module .content-wrapper {
+        margin-left: 24px;
+        max-width: 415px;
+        margin-bottom: 0;
+    }
+
+    .overlay-module .content-wrapper h1 {
+        font-size: 48px;
+        margin-top: 4px;
+    }
+}

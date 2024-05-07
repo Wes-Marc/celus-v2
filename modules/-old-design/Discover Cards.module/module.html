@@ -1,0 +1,17 @@
+<section class="discover-cards">
+    {% for card in module.cards %}
+        <div class="discover_card uk-margin-medium-bottom uk-flex-column uk-margin-top uk-margin-remove-vertical@s">
+            {% set loadingAttr = card.icon.loading != 'disabled' ? 'loading="{{ card.icon.loading }}"' : '' %}
+            <img width="96" height="96" {{loadingAttr}} class="uk-flex uk-margin-auto celus-icon" src="{{card.icon.src }}" alt="{{ card.icon.alt }}" />
+            <h3 class="uk-text-center">
+                {% inline_text field="title" value="{{ card.title }}" %} 
+            </h3>
+            <div class="uk-text-center" style="font-family:Roboto,Regular;" >
+                {% inline_rich_text field="richtext_field" value="{{ card.richtext_field }}" %}
+            </div> 
+            <div class=" uk-flex uk-flex-center uk-margin-medium-top uk-margin-auto">
+                {% cta guid="{{ card.cta_field }}" %}
+            </div>
+        </div>
+    {% endfor %}
+</section>   

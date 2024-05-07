@@ -1,0 +1,66 @@
+[
+    {
+        "id": "fc6e41ed-48c3-9067-274c-84eeca2e3fa9",
+        "name": "process_cards",
+        "label": "Arrow Cards",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": null,
+            "max": null,
+            "sorting_label_field": "36a2aff1-58df-959a-b891-cfe8afc5851e",
+            "default": 6
+        },
+        "children": [
+            {
+                "id": "90ba7830-1633-a967-faf9-69e6d37a10de",
+                "name": "textblock_normal",
+                "label": "textblock normal",
+                "required": false,
+                "locked": false,
+                "type": "richtext",
+                "default": "<p>Requirements specification</p>"
+            },
+            {
+                "id": "0cb1bb16-2287-9daa-28f4-84e8a3a57993",
+                "name": "textblock_onhover",
+                "label": "textblock onhover",
+                "help_text": "",
+                "inline_help_text": "Limited to 375 Characters",
+                "required": false,
+                "locked": false,
+                "type": "richtext",
+                "default": "<p>Function specification</p>\n<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": [
+            {
+                "textblock_normal": "<p>Requirements specification</p>",
+                "textblock_onhover": "<p>Function specification</p>\n<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            },
+            {
+                "textblock_normal": "<p>Requirements specification</p>",
+                "textblock_onhover": "<p>Function specification</p>\n<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            },
+            {
+                "textblock_normal": "<p>Requirements specification</p>",
+                "textblock_onhover": "<p>Function specification</p>\n<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            },
+            {
+                "textblock_normal": "<p>Requirements specification</p>",
+                "textblock_onhover": "<p>Function specification</p>\n<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            },
+            {
+                "textblock_normal": "<p>Requirements specification</p>",
+                "textblock_onhover": "<p>Function specification</p>\n<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            },
+            {
+                "textblock_normal": "<p>Requirements specification</p>",
+                "textblock_onhover": "<p>Function specification</p>\n<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported. This makes sure that the know-how in your entire.</p>"
+            }
+        ]
+    }
+]

@@ -1,0 +1,49 @@
+{% macro section_content(placement) %}
+    <div class="uk-padding">
+        <h2 class="color-grayscale-white  uk-margin-remove-vertical">
+        {{ module['title_'~placement] }}
+        </h2>
+        <hr class="hr-{{placement}} hr-white">
+        <h3 class=" color-grayscale-white uk-margin-top">
+        {{ module['subtitle_'~placement] }}
+        </h3>
+        <div class="uk-width-1-2@s {{ placement == "bottom"  ? "uk-margin-auto-left uk-text-right" : "" }}" style="font-family:Roboto,Regular;">
+        {{ module['richtext_'~placement] }}
+        </div>
+        <div class="uk-flex  uk-flex-wrap uk-margin-medium-top {{ placement == "bottom"  ? "uk-flex-right" : "" }}">
+        {%set first = module['cta_'~placement~'_first'] %}
+        {%set second = module['cta_'~placement~'_second'] %}
+        <span class=" uk-margin-top uk-margin-{{placement == "bottom" ? "left" : "right"}} uk-margin">
+            {% cta guid= {{ first }}%}
+        </span>
+        <span class="uk-margin uk-margin-{{placement == "bottom" ? "left" : "right"}}">
+        {% cta guid={{ second }}%} 
+        </span>
+        </div>
+    </div>
+    {% endmacro %}
+
+    <div class="quadrat color-grayscale-white">
+    {% if module.background_top == "color" %}
+        <div class="uk-text-left corners-top" style=" background-color: rgb({{module.background_top_color.color | convert_rgb}}) ">
+            {{section_content('top')}}
+        </div>
+    {% else %}
+        <div class="uk-text-left corners-top background-image-container" style="position: relative;">
+            <img class="background-image" src="{{module.background_image_top.src}}" alt="{{module.background_image_top.alt}}" loading="lazy">
+            {{section_content('top')}}
+        </div>
+    {% endif %}
+
+    {% if module.background_bottom == "color" %}
+        <div class="uk-text-right corners-bottom" style=" background-color: rgb({{module.background_bottom_color.color | convert_rgb}}) ">
+            {{section_content('bottom')}}
+        </div>
+    {% else %}
+        <div class="uk-text-right corners-bottom background-image-container" style="position: relative;">
+            <img class="background-image" src="{{module.background_bottom_image.src}}" alt="{{module.background_bottom_image.alt}}" loading="lazy">
+            {{section_content('bottom')}}
+        </div>
+    {% endif %}
+</div>
+

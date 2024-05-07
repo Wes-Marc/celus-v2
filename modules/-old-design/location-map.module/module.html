@@ -1,0 +1,26 @@
+<div class="container-wrapper location-map">
+    <div class="section-header">
+        {% if module.h1 %}
+            <h1 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                {{ module.title }}
+            </h1>
+        {% else %}
+            <h2 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                {{ module.title }}
+            </h2>
+        {% endif %}
+        <hr style="border-color:rgba({{ module.divider_color.color |convert_rgb }})">
+        {% if module.enable_text %}
+            {% if module.h1 %}
+                <h2 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                    {{ module.text_field }}
+                </h2>
+            {% else %}
+                <h3 style="color:rgba({{ module.text_color.color|convert_rgb }})">
+                    {{ module.text_field }}
+                </h3>
+            {% endif %}
+        {% endif %}
+    </div>
+    <iframe src="{{module.map_link}}" loading="lazy" width="100%" class="map-iframe"></iframe>
+</div>

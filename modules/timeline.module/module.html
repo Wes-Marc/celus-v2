@@ -1,0 +1,26 @@
+<section class="timeline content-wrapper">
+    <div class="items">
+        {% for item in module.items %}
+            <div class="item">
+                <div class="content">
+                    <span class="date heading-4">
+                        {{ item.title }}
+                    </span>
+                    <p class="text light">
+                        {{ item.description }}
+                    </p>
+                </div>
+                <div class="graphism">
+                    <div class="circle">
+                        <div class="inner-circle"></div>
+                    </div>
+                    <div class="line"></div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% if module.hr %}
+    <hr class="hr">
+{% endif %}

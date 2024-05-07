@@ -1,0 +1,32 @@
+.how-works-text .content-wrapper h2, .how-works-text .content-wrapper h1 {
+    margin-top: 8px;
+    margin-bottom: 16px;
+}
+
+.how-works-text .content-wrapper .description {
+    font-family: "Roboto", sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0px;
+    color: #5a626d;
+    margin-bottom: 0;
+}
+
+.how-works-text hr {
+    width: 100%;
+}
+
+
+.how-works-text-wrap {
+    margin-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+
+    .how-works-text .content-wrapper h2, .how-works-text .content-wrapper h1 {
+        margin-bottom: 40px;
+    }
+    .how-works-text-wrap {
+        margin-bottom: 72px;
+    }
+}

@@ -1,0 +1,107 @@
+[
+    {
+        "name": "small_title",
+        "label": "Small Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Products"
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "More information about our product"
+    },
+    {
+        "id": "title_link",
+        "name": "title_link",
+        "label": "Add clickable link to the title",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "title_url",
+        "label": "Title Url",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "visibility": {
+            "controlling_field": "title_link",
+            "controlling_value_regex": "true",
+            "operator": "EQUAL"
+        },
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+        "type": "url",
+        "default": {
+            "content_id": null,
+            "href": "",
+            "type": "EXTERNAL"
+        }
+    },
+    {
+        "name": "ctas",
+        "label": "CTAs",
+        "required": true,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": 2,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "cta",
+                "label": "CTA",
+                "required": true,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "cta",
+                "default": null
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    },
+    {
+        "name": "image",
+        "label": "Image",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "Optimal size: 558x320",
+        "responsive": false,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    }
+]

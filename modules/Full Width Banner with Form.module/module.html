@@ -1,0 +1,112 @@
+<section class="banner-with-form">
+    <div class="uk-background-cover uk-background-norepeat uk-flex uk-flex-column"
+        style="z-index:-1;background-image:url({{ module.background_image.src }})">
+        <div class="content-wrapper">
+            <div class="uk-grid-large uk-child-width-1-2@l uk-child-width-1-2@m uk-grid uk-flex-center uk-flex-middle uk-grid-stack"
+                uk-grid>
+                <div>
+                    <div class="uk-card banner-with-form__content" style="color: {{ module.text_color.color }};">
+                        <h2 style="color: inherit; font-size: 30px; line-height: 2.4; font-weight: 600; margin: 0;">{{
+                            module.subtitle }}</h2>
+                        <div class="banner-with-form__title"
+                            style="color: #fff; margin-bottom: 10px; line-height: 72px;">
+                            {{ module.Title }}
+                        </div>
+                        <div style="color: inherit; font-size: 20px; line-height:1.37; font-weight: 600; opacity: 0.9;">
+                            {{ module.description }}
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="uk-card banner-with-form__wrapper">
+                        <div class="banner-with-form__form-title">
+                            <h2 style="color: #1A4E92;">{{ module.form_title }}</h2>
+                        </div>
+                        <div class="form-wrapper">
+                            {% form
+                            form_to_use="{{ module.form_field.form_id }}"
+                            response_response_type="{{ module.form_field.response_type }}"
+                            response_message="{{ module.form_field.message }}"
+                            response_redirect_id="{{ module.form_field.redirect_id }}"
+                            response_redirect_url="{{module.form_field.redirect_url}}"
+                            gotowebinar_webinar_key="{{ module.form_field.gotowebinar_webinar_key }}"
+                            no_title="True"
+                            %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if module.structured_data == "article" %}
+    {% require_js position="head" %}
+        <script type="application/ld+json">
+            {
+                "@context": "http://schema.org",
+                "@type": "Article",
+                "mainEntityOfPage":{
+                    "@type":"WebPage",
+                    "@id":"{{ request.full_url }}"
+                },
+                "headline": "{{ module.Title|striptags }}",
+                "image": {
+                    "@type": "ImageObject",
+                    "url": "{{ module.background_image.src }}"
+                },
+                "author": {
+                    "@type": "Organization",
+                    "name": "CELUS",
+                    "url": "https://www.celus.io/en/blog/author/celus-team"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "CELUS",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://7288952.fs1.hubspotusercontent-na1.net/hubfs/7288952/celus_logo_2021/celus_logo.png"
+                    },
+                    "sameAs": "https://www.celus.io"
+                },
+                "description": "{{ module.description }}"
+            }
+        </script>
+    {% end_require_js %}
+{% elif module.structured_data == "course" %}
+    {% require_js position="head" %}
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Course",
+                "name": "{% if module.subtitle %}{{module.subtitle + ' '}}{% endif %}{{ module.Title|striptags }}",
+                "description": "{{ module.description }}",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "CELUS",
+                    "sameAs": "https://www.celus.io"
+                }
+            }
+        </script>
+    {% end_require_js %}
+{% endif %}
+
+{% if module.external_resource && module.external_resource_link.href %}
+    {% require_js position="head" %}
+        <script type="text/javascript">
+            function formCallback(event) {
+                const form = event.target;
+                if (form.checkValidity())
+                    window.open("{{ module.external_resource_link.href }}");
+            }
+            
+            window.addEventListener('message', event => {
+                if (event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormReady') {
+                    const form = document.querySelector(".banner-with-form .form-wrapper form");
+
+                    form.addEventListener("submit", formCallback);
+                }
+            });
+        </script>
+    {% end_require_js %}
+{% endif %}

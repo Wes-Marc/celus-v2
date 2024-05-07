@@ -1,0 +1,57 @@
+.celus-video-text__logo {
+    padding-top: 40px;
+}
+
+.content-block {
+    position: relative;
+}
+
+.celus-video-text__logo {
+    position: absolute;
+    width: 100%;
+    bottom: 10px;
+}
+
+.video_container.rounded_corners iframe {
+    border-radius: 25px;
+}
+
+.video_container iframe {
+    width: 100%;
+    aspect-ratio: 16/9;
+    min-height: 135px;
+}
+
+@media screen and (max-width: 1023px) {
+    .celus-video-text__logo {
+        position: static;
+    }
+}
+
+@media screen and (min-width: 960px) {
+    .celus-video-text .text {
+        padding-left: 108px;
+    }
+
+    .celus-video-text .text-reverse {
+        padding-right: 108px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .celus-video-text__logo {
+        padding-top: 13px;
+    }
+
+    .celus-video-text .text {
+        padding: 0;
+    }
+
+    .celus-video-text .text-reverse {
+        padding: 0;
+    }
+
+    .video_container.rounded_corners iframe {
+        border-radius: 15px;
+    }
+}

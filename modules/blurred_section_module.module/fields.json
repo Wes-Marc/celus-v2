@@ -1,0 +1,23 @@
+[
+    {
+        "id": "aca9fa54-6280-c48a-cd15-b28190507c4b",
+        "name": "title",
+        "label": "title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "    Revolutionize your electronics engineering"
+    },
+    {
+        "id": "86cc3274-5d4e-8741-44da-6d5614d41407",
+        "name": "richtext_field",
+        "label": "Rich text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>Learn how the CELUS software can help you transform your electronics engineering</p>"
+    }
+]

@@ -1,0 +1,43 @@
+<section class="platform-architecture content-wrapper">
+    {% for row in module.rows %}
+        <div class="card">
+            <div class="content">
+                <div class="left {{row.left.texts|length > 1 ? 'multi' : ''}}">
+                    {% for item in row.left.texts %}
+                        <div class="text-box">
+                            <p class="text white heading-4">
+                                {{ item.text }}
+                            </p>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="middle">
+                    {% for item in row.middle.texts %}
+                        <div class="item">
+                            <div class="checked-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="a" x1="1.023" y1=".523" x2="0" y2=".523" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#4aa19e"/><stop offset="1" stop-color="#004c97"/></linearGradient></defs><path data-name="Rectangle 3870" fill="none" d="M0 0h24v24H0z"/><path data-name="Path 20937" d="M12.495 22.487a10 10 0 1 1 4.074-19.131.4.4 0 1 1-.326.731 9.2 9.2 0 1 0-6.932 17.027A9.2 9.2 0 0 0 21.7 12.492v-.882a.4.4 0 0 1 .8 0v.883a10.014 10.014 0 0 1-10 9.995Z" transform="translate(-.5 -.492)" fill="url(#a)"/><path data-name="Path 20938" d="m21.599 4.4-9.979 9.991-3-2.991" fill="none" stroke="#172335" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <p class="text">
+                                {{ item.text }}
+                            </p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="logo" style="background-color: {{ row.logo.color.color }};">
+                <img class="logo-image" src="{{ row.logo.image.src }}" alt="{{ row.logo.image.alt }}" {{ row.logo.image.loading != 'disabled' ? 'loading="{{ row.logo.image.loading }}"' : '' }}/>
+            </div>
+        </div>
+        {% if not loop.last %}
+            <div class="arrow-wrapper">
+                <div class="arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 48"><path data-name="Polygon 33" d="M59.275 46.945a2 2 0 0 1-2.55 0L4.279 3.545A2 2 0 0 1 5.554 0h104.892a2 2 0 0 1 1.275 3.541Z" fill="#08a39f"/></svg>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+    
+    {% if module.hr %}
+        <hr class="hr">
+    {% endif %}
+</section>

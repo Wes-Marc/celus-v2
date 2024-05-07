@@ -1,0 +1,23 @@
+.large-image-grid .image-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin: 0 0 -16px;
+}
+
+.large-image-grid .image-grid .image {
+    margin: 0 0 16px;
+    object-fit: cover;
+    max-height: 222px;
+}
+
+@media (min-width: 768px) {
+    .large-image-grid .image-grid {
+        margin: 0 -12px -24px;
+    }
+    
+    .large-image-grid .image-grid .image {
+        margin: 0 12px 24px;
+    }
+}

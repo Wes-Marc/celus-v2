@@ -1,0 +1,100 @@
+.image-with-zoom {
+    text-align: center;
+}
+
+.image-with-zoom .image {
+    cursor: zoom-in;
+    max-width: 100% !important;
+    width: auto;
+}
+
+.image-with-zoom .image-zoom {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(-100vh);
+    opacity: 0;
+    transition: transform 300ms ease-in, opacity 300ms ease 100ms;
+    scrollbar-width: thin;
+    scrollbar-color: #9e9e9e #ffffff;
+}
+
+.image-with-zoom .image-zoom::-webkit-scrollbar {
+    width: 5px;
+}
+
+.image-with-zoom .image-zoom::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.image-with-zoom .image-zoom::-webkit-scrollbar-thumb {
+    background-color: #9e9e9e;
+    border-radius: 10px;
+    border: 3px none #ffffff;
+}
+
+.image-with-zoom .image-zoom.open {
+    transform: translate(0);
+    opacity: 1;
+}
+
+.image-with-zoom .image-zoom.black {
+    background-color: #000;
+}
+
+.image-with-zoom .image-zoom.white {
+    background-color: #fff;
+}
+
+.image-with-zoom .image-zoom.black-transparent {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.image-with-zoom .image-zoom.white-transparent {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.image-with-zoom .image-zoom .wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: auto 0;
+    height: fit-content;
+}
+
+.image-with-zoom .image-zoom .button-close {
+    background-color: transparent;
+    border: 0;
+    width: 40px;
+    height: 40px;
+    padding: 13px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.image-with-zoom .image-zoom .button-close svg {
+    width: 100%;
+    height: 100%;
+}
+
+.image-with-zoom .image-zoom.white-transparent .button-close svg *,
+.image-with-zoom .image-zoom.white .button-close svg * {
+    stroke: #000;
+}
+
+.image-with-zoom .image-zoom .zoomed-image {
+    width: 100%;
+    height: auto;
+}
+
+.image-with-zoom .hr {
+    width: 100%;
+    margin: 40px auto;
+}

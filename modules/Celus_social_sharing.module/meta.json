@@ -1,0 +1,47 @@
+{
+    "content_tags": [
+        {
+            "name": "OTHER_INDUSTRY",
+            "source": "MARKETPLACE"
+        },
+        {
+            "name": "COMPATIBLE_ANY",
+            "source": "MARKETPLACE"
+        }
+    ],
+    "extra_classes": "widget-type-social_sharing",
+    "global": false,
+    "master_language": "en",
+    "icon": "../../../../mV0_hubspot/img/icon/edited-social.svg",
+    "host_template_types": ["ANY"],
+    "module_id": 35358218264,
+    "other_assets": [
+        {
+            "autoload": false,
+            "path": "../../../../mV0_hubspot/img/facebook-color.png",
+            "name": "facebook-color.png"
+        },
+        {
+            "autoload": false,
+            "path": "../../../../mV0_hubspot/img/linkedin-color.png",
+            "name": "linkedin-color.png"
+        },
+        {
+            "autoload": false,
+            "path": "../../../../mV0_hubspot/img/twitter-color.png",
+            "name": "twitter-color.png"
+        },
+        {
+            "autoload": false,
+            "path": "../../../../mV0_hubspot/img/pinterest-color.png",
+            "name": "pinterest-color.png"
+        },
+        {
+            "autoload": false,
+            "path": "../../../../mV0_hubspot/img/email-color.png",
+            "name": "email-color.png"
+        }
+    ],
+    "label": "Celus_social_sharing",
+    "is_available_for_new_content": true
+}

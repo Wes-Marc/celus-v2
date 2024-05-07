@@ -1,0 +1,123 @@
+.posts-carousel {
+    position: relative;
+    padding-right: 0;
+}
+
+.posts-carousel .cards-wrapper {
+    gap: 24px;
+}
+
+.posts-carousel .cards-wrapper li {
+    width: 267px;
+}
+
+.posts-carousel .cards-wrapper .card {
+    display: grid;
+    grid-template-rows: auto 2fr auto;
+    grid-template-areas: "header" "content" "cta";
+    border: 1px solid #f2f2f2;
+    height: 100%;
+    overflow: hidden;
+}
+
+.posts-carousel .cards-wrapper .card:hover {
+    box-shadow: 0px 0px 12px #00000029;
+}
+
+.posts-carousel .cards-wrapper .card a {
+    color: var(--text-main-color);
+    text-decoration: none;
+}
+
+.posts-carousel .cards-wrapper .card .card-img-wrapper {
+    grid-area: header;
+    overflow: hidden;
+}
+
+.posts-carousel .cards-wrapper .card .card-img {
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.2s;
+    height: 161px;
+}
+
+.posts-carousel .cards-wrapper .card-content {
+    grid-area: content;
+    padding: 16px 16px 0;
+}
+
+.posts-carousel .card-content .small-title {
+    color: var(--text-light-color);
+    margin: 0;
+    letter-spacing: 0.84px;
+}
+
+.posts-carousel .card-content .card-title {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0.03px;
+    margin: 8px 0 16px;
+}
+
+.posts-carousel .card-content .card-description {
+    font-size: 14px;
+    margin: 0 0 27px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    color: #172335;
+    line-height: 22px;
+}
+
+.posts-carousel .card .cta {
+    grid-area: cta;
+    padding: 0 16px 40px;
+    display: flex;
+}
+
+.posts-carousel .slider-arrow {
+    width: 40px;
+    height: 40px;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.29);
+    border-radius: 50%;
+    padding: 8px;
+    position: absolute;
+    top: 50%;
+}
+
+.posts-carousel .slider-arrow.prev {
+    left: -5.5%;
+}
+
+.posts-carousel .slider-arrow.next {
+    right: -5.5%;
+}
+
+.posts-carousel .slider-arrow.prev,
+.posts-carousel .slider-arrow.next {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .posts-carousel .slider {
+        padding-bottom: 35px;
+    }
+
+    .posts-carousel .cards-wrapper li {
+        width: 364px;
+    }
+    
+    .posts-carousel .cards-wrapper .card .card-img {
+        height: 220px;
+    }
+
+}
+
+@media (min-width: 1280px) {
+    .posts-carousel .slider-arrow.prev,
+    .posts-carousel .slider-arrow.next {
+        display: block;
+    }
+}

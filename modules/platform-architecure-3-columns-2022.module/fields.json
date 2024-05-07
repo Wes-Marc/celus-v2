@@ -1,0 +1,161 @@
+[
+    {
+        "name": "rows",
+        "label": "Rows",
+        "required": true,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "left",
+                "label": "Left",
+                "required": true,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "texts",
+                        "label": "Texts",
+                        "required": true,
+                        "locked": false,
+                        "occurrence": {
+                            "min": 1,
+                            "max": 2,
+                            "sorting_label_field": null,
+                            "default": null
+                        },
+                        "children": [
+                            {
+                                "name": "text",
+                                "label": "Text",
+                                "required": false,
+                                "locked": false,
+                                "validation_regex": "",
+                                "allow_new_line": false,
+                                "show_emoji_picker": false,
+                                "type": "text",
+                                "placeholder": "",
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "default": "Hardware design automation"
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": []
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "middle",
+                "label": "Middle",
+                "required": true,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "texts",
+                        "label": "Texts",
+                        "required": true,
+                        "locked": false,
+                        "occurrence": {
+                            "min": 1,
+                            "max": 2,
+                            "sorting_label_field": null,
+                            "default": null
+                        },
+                        "children": [
+                            {
+                                "name": "text",
+                                "label": "Text",
+                                "required": false,
+                                "locked": false,
+                                "validation_regex": "",
+                                "allow_new_line": false,
+                                "show_emoji_picker": false,
+                                "type": "text",
+                                "placeholder": "",
+                                "inline_help_text": "",
+                                "help_text": "",
+                                "default": "Hardware design automation"
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": []
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "logo",
+                "label": "Logo",
+                "required": true,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "image",
+                        "label": "Image",
+                        "required": true,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "Optimal size: 122x40",
+                        "responsive": true,
+                        "resizable": true,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "",
+                            "alt": null,
+                            "loading": "lazy"
+                        }
+                    },
+                    {
+                        "name": "color",
+                        "label": "Background color",
+                        "required": true,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "type": "color",
+                        "default": {
+                            "color": "#08A39F",
+                            "opacity": 100
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    },
+    {
+        "name": "hr",
+        "label": "Show Horizontal line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Show horizontal rule at the end of the module",
+        "help_text": "",
+        "default": false
+    }
+]

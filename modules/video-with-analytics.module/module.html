@@ -1,0 +1,14 @@
+<section class="content-wrapper">
+    <div class="celus-video-module">
+        {% set video_id = "video_"+module.video.player_id %}
+        <div class="video">
+            <div id="{{ video_id }}" class="modal">
+                {% video_player "embed_player" player_id="{{ module.video.player_id }}" play_button_color="#004c97" %}
+            </div>
+            {% if module.gradient_bar %}
+                <div class="bg-gradient"></div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+

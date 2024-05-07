@@ -1,0 +1,62 @@
+.discover-cards .card:not(:last-child) {
+    margin-bottom: 24px;
+}
+
+.discover-cards .card .icon {
+    width: 64px;
+    height: 64px;
+}
+
+.discover-cards .card .icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.discover-cards .card .title {
+    font-weight: 500;
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+.discover-cards .card .content {
+    font-weight: 300;
+    color: var(--text-light-color);
+    margin-top: 16px;
+}
+
+.discover-cards .card .content p:last-child {
+    margin-bottom: 0;
+}
+
+.discover-cards .card .cta-wrapper {
+    margin-top: 16px;
+}
+
+.discover-cards + .hr {
+    width: calc(100% - 32px);
+    margin: 40px auto;
+}
+
+@media (min-width: 1200px) {
+    .discover-cards {
+        display: flex;
+        gap: 24px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .discover-cards .card:not(:last-child) {
+        margin-bottom: 0;
+    }
+
+    .discover-cards .card {
+        flex-basis: 30%;
+        flex-grow: 1;
+        padding: 0 16px;
+    }
+
+    .discover-cards + .hr {
+        width: 100%;
+        margin: 72px auto;
+    }
+}

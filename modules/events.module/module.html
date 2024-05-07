@@ -1,0 +1,101 @@
+<section class="content-wrapper events-section">
+    {% if module.small_title %}
+        <span class="small-title blue">
+            {{ module.small_title }}
+        </span>
+    {% endif %}
+
+    {% if module.h1 %}
+        <h1 class="title heading-2">
+            {{ module.title }}
+        </h1>
+    {% else %}
+        <h2 class="title heading-2">
+            {{ module.title }}
+        </h2>
+    {% endif %}
+
+    <div class="events-wrapper">
+        {% for event in module.events %}
+            <div class="event">
+                <span class="heading-4 date">{{ event.date.first_line }}</span>
+
+                {% if event.date.second_line %}
+                    <span class="heading-6 date light">{{ event.date.second_line }}</span>
+                {% endif %}
+
+                {% if event.link.href %}
+                    <a href="{{ event.link.href }}" target="_blank" class="link"{% if event.link.type == 'EXTERNAL'%} rel="noopener"{% endif%}><h3 class="title">{{ event.title }}</h3></a>
+                {% else %}
+                    <h3 class="title">{{ event.title }}</h3>
+                {% endif %}
+
+                {% if event.description %}
+                    <div class="description">
+                        {{ event.description }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% for event in module.events %}
+    {% if event.structured_data %}
+        {% require_js position="head" %}
+            <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Event",
+                    "name": "{{ event.title }}",
+                    {% if event.description %}
+                        "description": "{{ event.description }}",
+                    {% endif %}
+                    {% if event.info.attendance_mode == "online" %}
+                        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+                        "location": {
+                            "@type": "VirtualLocation",
+                                "url": "{{ event.info.online_location.href }}"
+                        },
+                    {% elif event.info.attendance_mode == "offline" %}
+                        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                        "location": {
+                            "@type": "Place",
+                            "name": "{{event.info.location.location_name}}",
+                            "address": {
+                                "@type": "PostalAddress",
+                                "streetAddress": "{{event.info.location.street}}",
+                                "addressLocality": "{{event.info.location.city}}",
+                                "addressRegion": "{{event.info.location.region}}",
+                                "addressCountry": "{{event.info.location.country}}"
+                            }
+                        },
+                    {% elif event.info.attendance_mode == "mixed" %}
+                        "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+                        "location": [{
+                            "@type": "VirtualLocation",
+                            "url": "{{ event.info.online_location.href }}"
+                            },
+                            {
+                            "@type": "Place",
+                            "name": "{{event.info.location.location_name}}",
+                            "address": {
+                                "@type": "PostalAddress",
+                                "streetAddress": "{{event.info.location.street}}",
+                                "addressLocality": "{{event.info.location.city}}",
+                                "addressRegion": "{{event.info.location.region}}",
+                                "addressCountry": "{{event.info.location.country}}"
+                            }
+                        }],
+                    {% endif %}
+                    {% if event.info.end_date %}
+                        "startDate": "{{ event.info.start_date | datetimeformat('%Y-%m-%d')}}",
+                        "endDate": "{{ event.info.end_date | datetimeformat('%Y-%m-%d')}}"
+                    {% else %}
+                        "startDate": "{{ event.info.start_date | datetimeformat('%Y-%m-%d')}}"
+                    {% endif %}
+                }
+            </script>
+        {% end_require_js %}        
+    {% endif %}
+{% endfor %}

@@ -1,0 +1,42 @@
+<div class="start uk-padding@s uk-flex uk-flex-column uk-flex-center uk-margin uk-text-left@m uk-text-center">
+  <div class="uk-text-center uk-width-1-1">
+      {% if module.optional_title %}
+    <h3 class="color-grayscale-white">
+      {{ module.title_optional }}
+  </h3>
+    <hr style="border-color:white">
+  {% endif %}
+  </div>
+
+  <div class="uk-child-width-1-2@m uk-width-1-1 " uk-grid>
+     
+    <h1 class="start_title color-grayscale-white uk-margin-medium-top@m start-title uk-text-right@m">
+      {% inline_text field="title" value="{{ module.title }}" %}
+    </h1>
+    <div class="uk-flex uk-flex-column  uk-flex-center uk-margin-medium-top@s uk-margin-auto  " >
+      <div class="uk-flex-start color-grayscale-white uk-text-left@m uk-width-1-1 uk-text-center  start-right" >
+        {{ module.text }}
+      </div>
+      <div class="uk-flex-end@s uk-flex-center uk-flex uk-margin-small uk-flex-wrap uk-margin-auto uk-margin-remove-left@m uk-margin-remove-right@m">
+        <div class="first_button uk-margin">
+          {% cta guid="{{ module.cta_first }}" %}
+        </div>
+        <div class="second-cta">
+          {% cta guid="{{ module.cta_second }}" %}        
+        </div>
+      </div>
+    </div>
+    {% if module.enable_image %}
+            <div class="uk-text-center uk-width-1-1">
+                {% if module.image_link.url.href %}
+                    <a href="{{ module.image_link.url.href }}" {% if module.image_link.open_in_new_tab %}target="_blank"{% endif %} {% if module.image_link.no_follow %}rel="nofollow"{% endif %}>
+                        <img width="316" height="300"class="hero-bottom-image" src="{{ module.image.src}}" alt="{{ module.image.alt }}">
+                    </a>
+                {% else %}
+                    <img width="316" height="300" class="hero-bottom-image" src="{{ module.image.src}}" alt="{{ module.image.alt }}">
+                {% endif %}
+            </div>
+        {% endif %}
+  </div>
+
+</div>

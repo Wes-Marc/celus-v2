@@ -1,0 +1,49 @@
+[
+  {
+      "name": "image",
+      "label": "Image",
+      "required": false,
+      "locked": false,
+      "inline_help_text": "",
+      "help_text": "",
+      "responsive": true,
+      "resizable": false,
+      "show_loading": true,
+      "type": "image",
+      "default": {
+          "size_type": "auto",
+          "src": "",
+          "alt": null,
+          "loading": "lazy"
+      }
+  },
+  {
+      "name": "text",
+      "label": "Text",
+      "required": true,
+      "locked": false,
+      "validation_regex": "",
+      "allow_new_line": false,
+      "show_emoji_picker": false,
+      "type": "text",
+      "placeholder": "",
+      "inline_help_text": "",
+      "help_text": "",
+      "default": "Download the full PDF version"
+  },
+  {
+      "name": "external_resource_link",
+      "label": "Resource link",
+      "required": false,
+      "locked": false,
+      "inline_help_text": "",
+      "help_text": "",
+      "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+      "type": "url",
+      "default": {
+          "content_id": null,
+          "href": "",
+          "type": "EXTERNAL"
+      }
+  }
+]

@@ -1,0 +1,51 @@
+[
+    {
+        "name": "small_title",
+        "label": "Small title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Celus AI"
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "How Artifical Intelligence is used within the CELUS Engineering Platform"
+    },
+    {
+        "name": "text",
+        "label": "Text",
+        "required": true,
+        "locked": false,
+        "type": "richtext",
+        "inline_help_text": "",
+        "help_text": "",
+        "enabled_features": ["bold", "italic", "underline"],
+        "default": "As a part of Artificial Intelligence, Machine Learning is used in CELUS Orbit to make it even handier and easily implement Cubos into your database. The CELUS wizard is helping you to fill out all fields in the schematic interface and does its predictions with typical Machine Learning techniques. The algorithm is able to identify the class of each net (e.g. VCC, Ground, etc). Next, based on these net classes, it will search the database for other net classes and predict an interface with this information. Artificial Intelligence is also in use in CELUS Supernova. When using the CELUS Engineering Platform, you can drag & drop design blocks to your Canvas to describe your required functions. The smart algorithm will then take over the complex task of placing these design blocks on the board. It takes all constraints into accounts, such as connections, placement on the edge or electromagnetic interference. You will receive an optimally sized PCB board."
+    },
+    {
+        "name": "h1",
+        "label": "Should the title be the page's H1 tag?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Every page must have one and only one H1 tag for SEO purposes. Usually the H1 is contained in the page's first module. Avoid checking this field if you are not sure.",
+        "help_text": "",
+        "default": false
+    }
+]

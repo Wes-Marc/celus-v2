@@ -1,0 +1,368 @@
+[
+    {
+        "name": "social_media_icons",
+        "label": "Social Media Icons",
+        "required": false,
+        "locked": true,
+        "occurrence": {
+            "min": null,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "title",
+                "label": "Social media platform title",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "Necessary for acessibility purposes",
+                "default": "Twitter"
+            },
+            {
+                "id": "use_custom_svg",
+                "name": "use_custom_svg",
+                "label": "Use custom SVG",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "custom_svg",
+                "label": "Custom SVG",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null,
+                "visibility": {
+                    "controlling_field": "use_custom_svg",
+                    "controlling_value_regex": true,
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            },
+            {
+                "name": "icon_svg",
+                "label": "Icon",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                    ["twitter", "Twitter"],
+                    ["linkedin", "LinkedIn"],
+                    ["facebook", "Facebook"],
+                    ["instagram", "Instagram"],
+                    ["youtube", "YouTube"],
+                    ["tiktok", "TikTok"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "twitter",
+                "visibility": {
+                    "controlling_field": "use_custom_svg",
+                    "controlling_value_regex": false,
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            },
+            {
+                "name": "url",
+                "label": "url",
+                "required": false,
+                "locked": false,
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "url",
+                "default": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                }
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": [
+            {
+                "icon": {
+                    "size_type": "auto",
+                    "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20twitter-2.svg",
+                    "alt": "Icon twitter-2",
+                    "width": 24,
+                    "height": 19,
+                    "max_width": 24,
+                    "max_height": 19
+                },
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                }
+            },
+            {
+                "icon": {
+                    "size_type": "auto",
+                    "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20twitter-2.svg",
+                    "alt": "Icon twitter-2",
+                    "width": 24,
+                    "height": 19,
+                    "max_width": 24,
+                    "max_height": 19
+                },
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                }
+            },
+            {
+                "icon": {
+                    "size_type": "auto",
+                    "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20twitter-2.svg",
+                    "alt": "Icon twitter-2",
+                    "width": 24,
+                    "height": 19,
+                    "max_width": 24,
+                    "max_height": 19
+                },
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                }
+            },
+            {
+                "icon": {
+                    "size_type": "auto",
+                    "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20twitter-2.svg",
+                    "alt": "Icon twitter-2",
+                    "width": 24,
+                    "height": 19,
+                    "max_width": 24,
+                    "max_height": 19
+                },
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                }
+            },
+            {
+                "icon": {
+                    "size_type": "auto",
+                    "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20twitter-2.svg",
+                    "alt": "Icon twitter-2",
+                    "width": 24,
+                    "height": 19,
+                    "max_width": 24,
+                    "max_height": 19
+                },
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                }
+            }
+        ]
+    },
+    {
+        "name": "logo_link",
+        "label": "Logo link",
+        "required": false,
+        "locked": false,
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+        "type": "link",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {
+            "url": {
+                "content_id": null,
+                "type": "EXTERNAL",
+                "href": ""
+            },
+            "open_in_new_tab": false,
+            "no_follow": false
+        }
+    },
+    {
+        "name": "columns",
+        "label": "Menu Columns",
+        "required": true,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": 3,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "title",
+                "label": "Title",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Products"
+            },
+            {
+                "name": "links",
+                "label": "Links",
+                "required": true,
+                "locked": false,
+                "occurrence": {
+                    "min": 1,
+                    "max": null,
+                    "sorting_label_field": null,
+                    "default": null
+                },
+                "children": [
+                    {
+                        "name": "text",
+                        "label": "Text",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": "CELUS Supernova"
+                    },
+                    {
+                        "name": "link",
+                        "label": "Link",
+                        "required": false,
+                        "locked": false,
+                        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                        "type": "link",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": {
+                            "url": {
+                                "content_id": null,
+                                "type": "EXTERNAL",
+                                "href": ""
+                            },
+                            "open_in_new_tab": false,
+                            "no_follow": false
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": []
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    },
+    {
+        "name": "copyright_text_a",
+        "label": "Copyright Text - First Part",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "CELUS ©"
+    },
+    {
+        "name": "copyright_text_b",
+        "label": "Copyright Text - Second part",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "CELUS GmbH. All rights reserved."
+    },
+    {
+        "name": "additional_links",
+        "label": "Additional links",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": null,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "text",
+                "label": "Text",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Legal"
+            },
+            {
+                "name": "link",
+                "label": "Link",
+                "required": false,
+                "locked": false,
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "link",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {
+                    "url": {
+                        "content_id": null,
+                        "type": "EXTERNAL",
+                        "href": ""
+                    },
+                    "open_in_new_tab": false,
+                    "no_follow": false
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    }
+]

@@ -1,0 +1,19 @@
+[
+    {
+        "id": "2133b38f-b965-0cd2-2f1b-434812b7d81c",
+        "name": "key_text",
+        "label": "Key-Text",
+        "required": true,
+        "locked": false,
+        "occurrence": {
+            "min": null,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text"
+    }
+]

@@ -1,0 +1,216 @@
+/* #region Accessibility */
+.acc__visually-hidden {
+    position:absolute;
+    left:-10000px;
+    top:auto;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+}
+/* #endregion */
+
+.advisors-carousel {
+    display: grid;
+    grid-template-columns: 20rem;
+    grid-template-rows: auto 4.25rem;
+    grid-template-areas:
+        "adv-panel"
+        "adv-ctrls";
+    margin: 0 auto;
+    max-width: fit-content;
+}
+
+.advisors-carousel__panel {
+    display: flex;
+    gap: 1.5rem;
+    grid-area: adv-panel;
+    margin: 0;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    padding: 0 1rem;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.advisors-carousel__panel::-webkit-scrollbar {
+    display: none;
+}
+
+.advisors-carousel__card {
+    display: grid;
+    grid-template-columns: 18rem;
+    grid-template-rows: 13.75rem auto;
+    grid-template-areas: 
+        "adv-media"
+        "adv-content";
+    list-style: none;
+    scroll-snap-align: center;
+}
+
+.advisors-carousel__card-media {
+    grid-area: adv-media;
+    height: 100%;
+    object-fit: contain;
+    width: 100%;
+}
+
+.advisors-carousel__card-content {
+    background: #fff;
+    border-radius: 0.125rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    grid-area: adv-content;
+    padding: 1rem 1rem 0.375rem;
+    position: relative;
+}
+
+.advisors-carousel__card-content::after {
+    background: transparent linear-gradient(270deg,#08a39f,#004c97) 0 0 no-repeat padding-box;
+    bottom: 0;
+    content: "";
+    height: 4px;
+    left: 0;
+    position: absolute;
+    width: 100%;
+}
+
+.advisors-carousel .advisors-carousel__card-content-title {
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 2rem;
+    margin: 0;
+}
+
+.advisors-carousel .advisors-carousel__card-content-description {
+    font-size: 0.875rem;
+    font-weight: 300;
+    flex-grow: 1;
+    line-height: 1.375rem;
+    margin: 0;
+}
+
+.advisors-carousel .advisors-carousel__card-content-description ul {
+    list-style-type: disc;
+    margin: 0;
+    padding-left: 1rem;
+}
+
+.advisors-carousel__card-content-icons {
+    display: flex;
+    gap: 1rem;
+    height: 2.8125rem;
+}
+
+.advisors-carousel__card-content-svg {
+    display: inline-block;
+    height: 2.8125rem;
+    width: fit-content;
+}
+
+.advisors-carousel__card-content-icon {
+    height: 100%;
+    width: 100%;
+}
+
+.advisors-carousel__control {
+    align-items: center;
+    cursor: pointer;
+    place-self: center;
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.25);
+    display: flex;
+    grid-area: adv-ctrls;
+    height: 2.5rem;
+    justify-content: center;
+    padding: 0;
+    width: 2.5rem;
+}
+
+.advisors-carousel__control:hover,
+.advisors-carousel__control:focus {
+    background: #fff;
+}
+
+#advisors-carousel__btn-previous {
+    justify-self: start;
+    margin-left: 35%;
+}
+
+#advisors-carousel__btn-next {
+    justify-self: end;
+    margin-right: 35%;
+}
+
+.advisors-carousel .hidden {
+    visibility: hidden;
+}
+
+.advisors-carousel .visible {
+    visibility: visible;
+}
+
+@media screen and (min-width: 768px) {
+    .advisors-carousel {
+        grid-template-columns: 4.25rem minmax(auto, 71.25rem) 4.25rem;
+        grid-template-rows: auto;
+        grid-template-areas: "ctrl-l panel ctrl-r";
+        margin: 0 auto;
+        max-width: 79.75rem;
+        padding: 0;
+    }
+
+    .advisors-carousel__panel {
+        grid-area: panel;
+        padding: 0;
+    }
+
+    .advisors-carousel__card {
+        grid-template-columns: 19rem;
+        scroll-snap-align: start;
+    }
+
+    .advisors-carousel__control {
+        align-self: center;
+    }
+
+    #advisors-carousel__btn-previous {
+        grid-area: ctrl-l;
+        justify-self: center;
+        margin: 0;
+    }
+
+    #advisors-carousel__btn-next {
+        grid-area: ctrl-r;
+        justify-self: center;
+        margin: 0;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .advisors-carousel:focus {
+        outline: 2px dashed #004C97;
+    }
+
+    .advisors-carousel__card {
+        grid-template-columns: 17.5rem;
+        scroll-snap-align: start;
+    }
+
+    .advisors-carousel__card:focus {
+        outline: 2px dashed #004C97;
+        outline-offset: -0.125rem;
+    }
+}
+
+@media screen and (min-width: 1300px) {
+    .advisors-carousel__card {
+        grid-template-columns: 16.6875rem;
+        scroll-snap-align: start;
+    }
+}

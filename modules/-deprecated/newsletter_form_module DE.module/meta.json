@@ -1,0 +1,7 @@
+{
+    "global": false,
+    "host_template_types": ["PAGE", "BLOG_POST", "BLOG_LISTING"],
+    "module_id": 37333766435,
+    "is_available_for_new_content": false,
+    "label": "[DEPRECATED] Newsletter Form DE"
+}

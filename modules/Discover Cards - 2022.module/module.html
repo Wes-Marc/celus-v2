@@ -1,0 +1,40 @@
+<section class="discover-cards content-wrapper">
+    {% for card in module.cards %}
+        <div class="card">
+            {% if card.icon_type == 'image' %}
+                {% if card.icon.src %}
+                    {% set loadingAttr = card.icon.loading != 'disabled' ? 'loading="{{ card.icon.loading }}"' : '' %}
+                    <img width="64" height="64" {{loadingAttr}} class="icon" src="{{card.icon.src }}" alt="{{ card.icon.alt }}"  />
+                {% endif %}
+            {% else %}
+                {% if card.svg %}
+                    <div class="icon">
+                        {{ card.svg }}
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            {% if card.title %}
+            <p class="title heading-6">
+                {{ card.title }}
+            </p>
+            {% endif %}
+
+            {% if card.content %}
+            <div class="content">
+                {{ card.content }}
+            </div>
+            {% endif %}
+            
+            {% if card.cta_field %}
+                <div class="cta-wrapper">
+                    {% cta guid="{{ card.cta_field }}" %}
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+</section>
+
+{% if module.hr %}
+    <hr class="hr">
+{% endif %}

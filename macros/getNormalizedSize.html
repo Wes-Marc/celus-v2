@@ -1,0 +1,13 @@
+{#
+    Given a width, the height of the image is rounded to mantain
+    the aspect ratio.
+
+    Output (Example):
+    width="560px" height="420px"
+#}
+{% macro getNormalizedSize(image, width) %}
+    {% set height = (image.height * (width / image.width))|int %}
+
+    width="{{ width }}"
+    height="{{ height }}"
+{% endmacro %}

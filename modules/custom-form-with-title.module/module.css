@@ -1,0 +1,149 @@
+.custom-form-with-header-section {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 60px;
+}
+
+.custom-form-with-header-section .card {
+    position: relative;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 648px;
+    box-shadow: 0px 12px 24px #00000029;
+    border-radius: 2px;
+    padding-bottom: 20px;
+}
+
+.custom-form-with-header-section .card .background {
+    display: none;
+}
+
+.custom-form-with-header-section .card .content {
+    background-color: #f9fafc;
+    position: relative;
+}
+
+.custom-form-with-header-section .card .content .title {
+    width: 100%;
+    text-align: center;
+    background: #cbd6e8;
+    color: #1a4e92;
+    padding: 20px;
+    font-size: 20px;
+    line-height: 30px;
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+}
+
+.custom-form-with-header-section .card .content .custom-form {
+    width: 100%;
+    padding: 0 20px;
+}
+
+.custom-form-with-header-section .card .content .custom-form form .inputs-list.multi-container {
+    display: flex;
+    gap: 20px;
+    padding-left: 10px;
+}
+
+.custom-form-with-header-section .card .content .custom-form form .inputs-list.multi-container .hs-form-radio {
+    padding-left: 0;
+    width: fit-content;
+}
+
+.custom-form-with-header-section .card .content .custom-form form .inputs-list.multi-container .hs-form-radio label {
+    bottom: 0;
+}
+
+.custom-form-with-header-section .card .content .custom-form form .inputs-list.multi-container .hs-form-radio span {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 600;
+}
+
+/* .custom-form-with-header-section
+    .card
+    .content
+    .custom-form
+    form
+    .inputs-list.multi-container
+    .hs-form-radio
+    span::before {
+    background-color: #fff;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.custom-form-with-header-section
+    .card
+    .content
+    .custom-form
+    form
+    .inputs-list.multi-container
+    .hs-form-radio
+    span::after {
+    left: 3px;
+    top: 5px;
+    cursor: pointer;
+    border: 4px solid #87d8b3;
+} */
+
+.custom-form-with-header-section .card .content .custom-form form .legal-consent-container .inputs-list {
+    max-width: unset;
+}
+
+.custom-form-with-header-section .card .content .custom-form form .legal-consent-container .hs-form-booleancheckbox {
+    padding-left: 0;
+}
+
+.custom-form-with-header-section .card .content .custom-form form .legal-consent-container .hs-richtext,
+.custom-form-with-header-section .card .content .custom-form form .legal-consent-container .hs-richtext p {
+    font-size: 12px;
+    line-height: 15px;
+}
+
+.custom-form-with-header-section .card .content .custom-form form textarea.hs-input {
+    height: 136px;
+}
+
+.custom-form-with-header-section .card .content .custom-form form .actions input[type="submit"] {
+    font-size: 15px;
+    line-height: 24px;
+    font-weight: 600;
+    padding: 8px;
+    border-radius: 2px;
+}
+
+.custom-form-with-header-section .card .content .custom-form form .hs_company {
+    width: unset;
+    float: unset;
+}
+
+@media (min-width: 480px) {
+    .custom-form-with-header-section .card .content .title {
+        font-size: 24px;
+        line-height: 35px;
+    }
+
+    .custom-form-with-header-section .card .content .custom-form form .form-columns-3 {
+        display: flex;
+        gap: 10px;
+        padding-right: 8px;
+    }
+
+    .custom-form-with-header-section .card .content .custom-form form .form-columns-3 .input {
+        margin-right: 0;
+    }
+}
+
+@media (min-width: 1080px) {
+    .custom-form-with-header-section .card .background {
+        display: block;
+        position: absolute;
+        width: 1007px;
+        height: 533px;
+        top: 0;
+        left: -110px;
+    }
+}

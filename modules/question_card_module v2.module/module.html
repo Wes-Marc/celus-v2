@@ -1,0 +1,22 @@
+<div class="uk-grid-small uk-child-width-1-3@l uk-child-width-1-2@m" uk-grid style="{% if module.top_space %} margin-top: 85px;{% endif %}">
+  {% for item in module.cards %}
+  <div class="uk-text-center question_card">
+    <div class="uk-inline-clip uk-transition-toggle uk-width-1-1" tabindex="0">
+      <img width="376" height="214" {{ item.background_image.loading != 'disabled' ? 'loading="{{ item.background_image.loading }}"' : '' }} src="{{ item.background_image.src }}" alt="{{ item.background_image.alt }}" class="uk-width-1-1">
+      <div class="question-container background-primary-blue uk-position-cover uk-position-small uk-overlay uk-overlay-default uk-flex uk-flex-center uk-flex-middle">
+        <div>
+          <h3 class="title_initial color-grayscale-white ">
+            {{ item.title }}
+          </h3>
+          <div class="question-container-inner">
+            <h3 class=" title_onhover uk-animation-slide-bottom color-grayscale-white  uk-margin-bottom">
+              {{ item.title_onhover }}
+            </h3>
+            <div class="text uk-text-center color-grayscale-white ">{{ item.text_onhover }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>

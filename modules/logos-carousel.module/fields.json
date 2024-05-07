@@ -1,0 +1,39 @@
+[
+    {
+        "name": "logos",
+        "label": "Logos",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 0,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "logo_image",
+                "label": "Logo Image",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "show_loading" : true,
+                "type": "image",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "lazy"
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "default": {}
+    }
+]

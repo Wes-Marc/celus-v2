@@ -1,0 +1,37 @@
+<!--
+    templateType: section
+    label: Hero section
+    description: "The hero section template, with the hero module and a padding on the top to fit the header"
+    isAvailableForNewContent: true
+    screenshotPath: ../../images/template-previews/hero-section.png
+-->
+
+{% dnd_section 
+    padding={
+        'top': 144,
+        'bottom': 0,
+        'left': 0,
+        'right': 0
+    }, 
+    background_color="#F2F4F5",
+    full_width=true
+%}
+    {% dnd_column 
+        padding={
+            'top': 0,
+            'bottom': 0,
+            'left': 0,
+            'right': 0
+        } 
+    %}
+        {% dnd_row %}
+            {% dnd_module 
+                path="/celus-redesign-2020/themes/celus-theme/modules/product-overview-hero.module"
+                background_image={
+                    "src": "https://7288952.fs1.hubspotusercontent-na1.net/hubfs/7288952/Background%20Hero%20Img@2x.png",
+                }
+            %} 
+            {% end_dnd_module %}
+        {%end_dnd_row%}
+    {% end_dnd_column %}
+{% end_dnd_section %}

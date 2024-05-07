@@ -1,0 +1,145 @@
+.request_a_demo form .input input {
+    padding: 12px 16px;
+    color: #494a52;
+    font-size: 16px;
+    letter-spacing: 0.77px;
+    border-radius: 2px;
+}
+
+.request-a-demo form .input textarea {
+    padding: 12px 16px;
+    color: #494a52;
+    font-size: 16px;
+    letter-spacing: 0.77px;
+    border-radius: 2px;
+    height: 200px;
+}
+
+.request-a-demo form .hs-input {
+    width: 100%;
+}
+
+.request_a_demo form .hs_position {
+    width: 48%;
+    float: left;
+}
+
+.request_a_demo form .hs_company {
+    width: 48%;
+    float: right;
+}
+
+.request_a_demo form .hs_availability {
+    clear: both;
+}
+
+.request_a_demo form .hs_availability .hs-dateinput input {
+    width: 100%;
+    clear: both;
+}
+
+.request_a_demo form .hs_availability .hs-dateinput:before {
+    content: none;
+}
+
+.request_a_demo form .hs_language_preference {
+    width: 48%;
+    float: left;
+}
+
+.request_a_demo form .hs_language_preference .input ul {
+    display: flex;
+}
+
+.request_a_demo form .hs_submit .actions input {
+    width: 100%;
+    background-color: rgb(0, 76, 151) !important;
+    border-color: rgb(0, 76, 151) !important;
+}
+
+.request_a_demo form .hs_submit .actions input:hover {
+    background-color: rgb(78, 195, 247) !important;
+    border-color: rgb(78, 195, 247) !important;
+    color: rgb(255, 255, 255) !important;
+}
+
+.request_a_demo form .hs_country {
+    width: 48%;
+    float: right;
+}
+
+.request_a_demo form .input input[type="checkbox"] {
+    -webkit-appearance: none;
+    background: white;
+    border: 1px solid grey;
+    padding: 6px;
+    border-radius: 2px;
+    outline: none;
+}
+
+.request_a_demo form .input input[type="checkbox"]:focus {
+    outline: none;
+}
+
+.request_a_demo form .input input[type="checkbox"]:checked {
+    background: white !important;
+}
+
+.request_a_demo form .input input[type="checkbox"]:checked:after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 1.5px;
+    border: 5px solid #87d8b3;
+    border-radius: 2px;
+}
+
+/* Custom Input */
+ul.inputs-list.multi-container li.hs-form-radio label {
+    position: relative;
+}
+
+ul.inputs-list.multi-container li.hs-form-radio label span {
+    display: inline-block;
+    margin-left: 25px; /* Width of the new radio select and any additional spacing on the left */
+    margin-right: 16px; /* Additional spacing on the right */
+}
+
+/* Hide the original radio select */
+ul.inputs-list.multi-container li.hs-form-radio label input {
+    height: 24px;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    width: 24px;
+}
+
+/* Add new radio select */
+ul.inputs-list.multi-container li.hs-form-radio label span::before {
+    border: 1px solid grey;
+    content: "";
+    height: 14px;
+    left: 0;
+    position: absolute;
+    top: 2px;
+    width: 14px;
+    border-radius: 2px;
+}
+
+/* Style new checked item */
+ul.inputs-list.multi-container li.hs-form-radio label span::after {
+    content: "";
+    opacity: 0;
+    border: 5px solid #87d8b3;
+    border-radius: 2px;
+    position: absolute;
+    left: 1.5px;
+    top: 4px;
+    transition: opacity 0.2s ease-in-out;
+}
+
+/* Show when checked */
+ul.inputs-list.multi-container li.hs-form-radio label input:checked + span::after {
+    opacity: 1;
+}

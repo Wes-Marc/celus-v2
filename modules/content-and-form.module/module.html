@@ -1,0 +1,76 @@
+{% require_css %}
+    <style>
+        {% scope_css %}
+            .content-form {
+                background-image: url('{{ resize_image_url(module.styles.background.image.src, 640, 960) }}');
+                background-position: {{ module.styles.background.image.background_position|replace("_", " ")|replace("MIDDLE", "CENTER") }};
+                background-size: {{ module.styles.background.image.background_size }};
+                padding-top: {{ module.styles.section_padding.padding.padding.top.value / 16 ~ 'rem' }};
+                padding-bottom: {{ module.styles.section_padding.padding.padding.bottom.value / 16 ~ 'rem' }};
+            }
+
+            @media screen and (min-width: 1024px) {
+                .content-form {
+                    background-image: url('{{ resize_image_url(module.styles.background.image.src, 1920, 1080) }}');
+                }
+            }
+        {% end_scope_css %}
+    </style>
+{% end_require_css %}
+
+<section class="content-form">
+    <div class="content-form__content">
+        <h1 class="content-form__title">{{ module.content_group.title }}</h1>
+        <div class="content-form__description">
+            {{ module.content_group.description }}
+        </div>
+        {% if module.content_group.add_bottom_txt %}
+            <div class="content-form__extra-description">
+                {% if module.content_group.add_icon %}
+                    <div class="content-form__icon">
+                        {% if module.content_group.icon_type is equalto 'image' %}
+                            <img
+                                src="{{ resize_image_url(module.content_group.image.src, 0, 0, 50) }}"
+                                {{ module.content_group.image.alt is equalto "Decorative" ? 'alt=""' : 'alt="{{ module.content_group.image.alt }}"' }}
+                                {{ module.content_group.image.loading != 'disabled' ? 'loading="{{ module.content_group.image.loading }}"' : '' }}
+                                height="50"
+                                width="50"
+                            >
+                        {% elif module.content_group.icon_type is equalto 'svg' %}
+                            {{ module.content_group.svg }}
+                        {% endif %}
+                    </div>
+                {% endif %}
+                <div class="content-form__description--small">
+                    {{ module.content_group.bottom_txt }}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    <div class="content-form__form">
+        {% form 
+            form_to_use="{{ module.form_group.form.form_id }}"
+            response_response_type="{{ module.form_group.form.response_type }}"
+            response_message="{{ module.form_group.form.message }}"
+            response_redirect_id="{{ module.form_group.form.redirect_id }}"
+            response_redirect_url="{{module.form_group.form.redirect_url}}"
+            gotowebinar_webinar_key="{{ module.form_group.form.gotowebinar_webinar_key }}"
+            no_title="True"
+        %}
+    </div>
+    <svg width="100%" height="100%" class="content-form__graphism">
+
+        <pattern
+            id="pattern-circles" 
+            x="0" 
+            y="0" 
+            width="20" 
+            height="20" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse"
+        >
+            <circle id="pattern-circle" cx="1.5" cy="1.5" r="1.5" fill= "#e4e4e4" />
+        </pattern>
+        
+        <rect id="rect" x="0" y="0" width="100%" height="100%" fill="url(#pattern-circles)" />
+        
+    </svg>
+</section>

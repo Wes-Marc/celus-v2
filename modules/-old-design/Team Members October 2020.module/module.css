@@ -1,0 +1,77 @@
+.team-members {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 30px;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 1350px;
+}
+
+.team-members .card {
+    padding: 10px 20px;
+    border: solid #ccd5e5 2px;
+    border-radius: 2px;
+    width: fit-content;
+    max-width: 313px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.team-members .card .designation {
+    color: #666;
+    font-size: 16px;
+    line-height: 25px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.team-members .card .name {
+    color: #000;
+    font-size: 24px;
+    line-height: 35px;
+    margin: 0 0 10px;
+}
+
+.team-members .card .image {
+    border-radius: 2px;
+    height: 283px;
+    width: 269px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.team-members .card .social-media-links {
+    display: flex;
+    gap: 10px;
+    height: 48px;
+}
+
+.team-members .card .social-media-links .link svg {
+    height: 48px;
+}
+
+.team-members .card .social-media-links .link svg .fill {
+    transition: fill 0.3s ease;
+}
+
+.team-members .card .social-media-links .link:hover svg .fill {
+    fill: #004d97;
+}
+
+@media (min-width: 768px) {
+    .team-members {
+        gap: 38px 30px;
+    }
+}
+
+/* Keep only three cards on the top row */
+@media (min-width: 1039px) {
+    .team-members .card:nth-of-type(1) {
+        margin-left: calc((100% - 999px) / 2);
+    }
+
+    .team-members .card:nth-of-type(3) {
+        margin-right: calc((100% - 999px) / 2);
+    }
+}

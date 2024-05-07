@@ -1,0 +1,7 @@
+@media (max-width: 639px) {
+    .celus-image_text .text-block {
+        text-align: center !important;
+        margin-top: 20px;
+        justify-content: center;
+    }
+}

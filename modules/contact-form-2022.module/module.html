@@ -1,0 +1,30 @@
+{% set backgroundImage = module.image.src %}
+{% set alt = module.image.alt %}
+
+{% require_css %}
+    <style type="text/css">
+        .contact-form {
+            background: url('{{backgroundImage}}') no-repeat;
+            background-size: cover;
+        }
+    </style>
+{% end_require_css %}
+<section class="contact-form">
+    <div class='central content-wrapper'>
+        <div class='text-wrapper'>
+            <h1 class="heading-1">{{ module.title }}</h1>
+            <p> {{module.subtitle }}</p>
+        </div>
+        <div class='form-wrapper'>
+            {% form 
+                form_to_use="{{ module.form.form_id }}"
+                response_response_type="{{ module.form.response_type }}"
+                response_message="{{ module.form.message }}"
+                response_redirect_id="{{ module.form.redirect_id }}"
+                response_redirect_url="{{module.form.redirect_url}}"
+                gotowebinar_webinar_key="{{ module.form.gotowebinar_webinar_key }}"
+                no_title="True"
+            %}
+        </div>
+    </div>
+</section>

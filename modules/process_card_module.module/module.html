@@ -1,0 +1,13 @@
+<div class="process_card uk-text-center background-grayscale-eeee uk-padding uk-flex uk-flex-column uk-flex-center uk-margin-top uk-margin-remove-vertical@s">
+    {% set loadingAttr = module.icon.loading != 'disabled' ? 'loading="{{ module.icon.loading }}"' : '' %}
+    <img {{loadingAttr}} class="celus-icon hide_onhover" src=" {{ module.icon.src }} "  alt="{{ module.icon.alt }}" width="96" height="96"/>
+    <h3 class="color-grayscale-black uk-flex-start ">
+        {{ module.title }}  
+    </h3>
+    <div class="show_onhover color-grayscale-white uk-flex-middle uk-text-center">
+        {{ module.textblock_onhover }}
+    </div>
+    <div class="hide_onhover uk-text-center color-grayscale-black ">
+        {{ module.textblock_normal }}
+    </div>
+</div>

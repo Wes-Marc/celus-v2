@@ -1,0 +1,36 @@
+<section class="hero">
+    <div class="background-wrapper">
+        <img src="{{ module.background_image.src }}" alt="{{ module.background_image.alt }}" class="background-image" width="1286" height="445" {{ module.background_image.loading != 'disabled' ? 'loading="{{ module.background_image.loading }}"' : '' }}>
+        <div class="graphism">
+            {% include '../../images/icons/product-overview-hero-graphism.html' %}
+        </div>
+        <div class="content-wrapper content">
+            <span class="small-title blue">
+                {{ module.small_title }}
+            </span>
+            <h1 class="title">
+                {{ module.title }}
+            </h1>
+            <p class="description heading-6 light">
+                {{ module.description }}
+            </p>
+        </div>
+    </div>
+    
+    <div class="bg-gradient">
+        <div class="content-wrapper">
+            {% if module.show %}
+                <div class="blue-bar">
+                    <p class="text">
+                        {{ module.blue_bar.text }}
+                    </p>
+                    {% if module.blue_bar.cta %}
+                        <div class="cta">
+                            {% cta guid="{{ module.blue_bar.cta }}" %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

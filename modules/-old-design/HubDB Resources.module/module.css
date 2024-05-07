@@ -1,0 +1,240 @@
+.resources {
+    margin: 30px 0;
+}
+
+.resource .image-wrapper {
+    max-width: 100%;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.resource .resource-image {
+    border-radius: 2px;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 200ms ease;
+    height: 100%;
+}
+
+.resource .resource-title {
+    color: #000;
+    transition: color 200ms ease;
+    word-wrap: break-word;
+}
+
+.resource .resource-title h2 {
+    margin: 0;
+    color: #000;
+    font-size: 20px;
+    line-height: 30px;
+}
+
+.resource .resource-title:hover,
+.resource .resource-title:hover h2 {
+    text-decoration: none;
+}
+
+.resource .resource-description {
+    font-size: 15px;
+    line-height: 26px;
+    color: #666666;
+    margin: 15px 0 0;
+}
+
+.resources .resource.latest-resource .resource-title h2 {
+    font-size: 28px;
+    line-height: 42px;
+    font-weight: 500;
+    transition: color 200ms ease;
+}
+
+.resources .resource.latest-resource .resource-title:hover h2 {
+    color: #004c97;
+}
+
+.resources .resource.latest-resource .resource-description {
+    font-size: 20px;
+    line-height: 27px;
+}
+
+.resources .resource.latest-resource .resource-button {
+    display: block;
+    margin: 30px auto 0;
+    padding: 10px 15px;
+    background-color: #004c97;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 2px;
+    width: fit-content;
+    transition: background-color 200ms ease;
+}
+
+.resources .resource.latest-resource .resource-button:hover {
+    background-color: #4ec3f7;
+    text-decoration: none;
+}
+
+.resources .resource-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 50px;
+}
+
+.resources .resource-grid .resource {
+    padding: 20px;
+    border-radius: 2px;
+    transition: box-shadow 200ms ease;
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.resources .resource-grid .resource:hover {
+    box-shadow: 0px 12px 24px #00000029;
+}
+
+.resources .resource-grid .image-wrapper {
+    height: 57%;
+    margin-bottom: 20px;
+}
+
+.resources .resource-grid .resource:hover .resource-image {
+    transform: scale(1.1);
+}
+
+.resources .resource-grid .resource .resource-tags {
+    z-index: 2;
+}
+
+.resources .resource-grid .resource .resource-title {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+}
+
+.resources .resource-grid .resource .resource-title:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.separator {
+    text-align: center;
+    margin: 30px 0;
+    width: 100%;
+    position: relative;
+    height: 75px;
+}
+
+.separator .separator-text {
+    margin-bottom: 9px;
+}
+
+.separator .separator-line {
+    width: 100%;
+    position: absolute;
+    top: calc(50% + 24px);
+    right: 0;
+    margin: 0;
+    border-color: #86d8b3;
+    z-index: -1;
+    border-width: 2px;
+}
+
+.separator .separator-link {
+    display: block;
+    border-radius: 50%;
+    border: 3px solid #86d8b3;
+    background-color: #fff;
+    height: 48px;
+    width: 48px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 11px;
+    transition: background-color 200ms ease;
+}
+
+.separator .separator-link:hover {
+    background-color: #87d8b3;
+}
+
+.separator .separator-link div {
+    border-color: #86d8b3;
+    border-width: 0 0 3px 3px;
+    border-style: solid;
+    height: 16px;
+    width: 16px;
+    margin: auto;
+    transform: rotate(-45deg);
+    transition: border-color 200ms ease;
+}
+
+.separator .separator-link:hover div {
+    border-color: #fff;
+}
+
+@media (min-width: 768px) {
+    .resources .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 80px;
+        column-gap: 30px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .resources {
+        margin: 60px 0;
+    }
+
+    .resource .resource-info {
+        margin-bottom: 10px;
+        margin-top: 20px;
+    }
+
+    .resource .resource-title h2,
+    .resources .resource.latest-resource .resource-title h2 {
+        font-size: 30px;
+        line-height: 46px;
+    }
+
+    .resource .resource-description {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 20px 0 0;
+    }
+
+    .resources .resource.latest-resource {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .resources .resource.latest-resource .image-wrapper {
+        width: 49%;
+        flex-shrink: 0;
+    }
+
+    .resources .resource.latest-resource .resource-content-wrapper {
+        max-width: 45%;
+    }
+
+    .resources .resource.latest-resource .resource-button {
+        margin: 30px 0 0;
+    }
+
+    .separator {
+        margin: 60px 0;
+    }
+
+    .separator .separator-line {
+        width: 80%;
+        right: 0;
+        left: 0;
+        margin: 0 auto;
+    }
+}

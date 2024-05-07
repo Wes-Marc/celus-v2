@@ -1,0 +1,45 @@
+.card .icon {
+    width: 64px;
+    height: 64px;
+}
+
+.card .icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.card .title {
+    font-weight: 500;
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+.card .content {
+    font-weight: 300;
+    color: var(--text-light-color);
+    margin-top: 16px;
+}
+
+.card .content p:last-child {
+    margin-bottom: 0;
+}
+
+.card .cta-wrapper {
+    margin-top: 16px;
+}
+
+.discover-card + .hr {
+    width: calc(100% - 32px);
+    margin: 40px auto;
+}
+
+@media (min-width: 1200px) {
+    .card {
+        padding: 0 16px;
+    }
+
+    .discover-card + .hr {
+        width: 100%;
+        margin: 72px auto;
+    }
+}

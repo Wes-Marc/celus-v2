@@ -1,0 +1,98 @@
+[
+    {
+        "id": "1fe63e98-fd77-ac4c-97a4-b0fa138a968a",
+        "name": "preview_image",
+        "label": "Preview image",
+        "required": true,
+        "locked": false,
+        "responsive": true,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Video.png",
+            "alt": "Video",
+            "width": 1396,
+            "height": 785,
+            "max_width": 1396,
+            "max_height": 785,
+            "loading": "lazy"
+        }
+    },
+    {
+        "name": "video",
+        "label": "Video",
+        "required": true,
+        "locked": false,
+        "type": "link"
+    },
+    {
+        "name": "add_structured_data",
+        "label": "Add structured data?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "structured_data",
+        "label": "Structured data information",
+        "required": false,
+        "locked": false,
+        "visibility": {
+            "controlling_field": "add_structured_data",
+            "controlling_value_regex": "true",
+            "operator": "MATCHES_REGEX",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "children": [
+            {
+                "name": "title",
+                "label": "Video title",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "description",
+                "label": "Video Description",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "upload_date",
+                "label": "Upload date",
+                "required": true,
+                "locked": false,
+                "step": 1,
+                "type": "date",
+                "inline_help_text": "The date the video was first published",
+                "help_text": "",
+                "default": null
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    }
+]

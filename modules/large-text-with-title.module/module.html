@@ -1,0 +1,21 @@
+<div class="large-text content-wrapper">
+    {% if module.small_title %}
+        <span class="small-title">
+            {{ module.small_title }}
+        </span>
+    {% endif %}
+
+    {% if module.h1 %}
+        <h1 class="title heading-2">
+            {{ module.title }}
+        </h1>
+    {% else %}
+        <h2 class="title heading-2">
+            {{ module.title }}
+        </h2>
+    {% endif %}
+
+    <div class="text light">
+        {{ module.text }}
+    </div>
+</div>

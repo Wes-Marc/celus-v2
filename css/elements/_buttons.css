@@ -1,0 +1,135 @@
+/* #region Button Blue Solid */
+
+.btn.blue--solid {
+    background-color: var(--blue-brand);
+    border: none;
+    color: var(--white-brand);
+}
+
+.btn.blue--solid:hover,
+.btn.blue--solid:focus {
+    background-color: var(--blue-400);
+}
+
+.btn.blue--solid:active {
+    background-color: var(--blue-600);
+}
+
+/* #endregion */
+
+/* #region Button Blue Outline */
+
+.btn.blue--outline {
+    background-color: var(--white-brand);
+    border: 1px solid var(--blue-brand);
+    color: var(--blue-brand);
+}
+
+.btn.blue--outline:hover,
+.btn.blue--outline:focus {
+    background-color: var(--blue-50);
+}
+
+.btn.blue--outline:active {
+    background-color: var(--blue-100);
+}
+
+/* #endregion */
+
+/* #region Button Blue Text */
+
+.btn.blue--text {
+    background-color: transparent;
+    border: none;
+    color: var(--blue-brand);
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.btn.blue--text:hover,
+.btn.blue--text:focus {
+    color: var(--blue-200);
+}
+
+.btn.blue--text:active {
+    color: var(--blue-600);
+}
+
+/* #endregion */
+
+/* #region Button Green Solid */
+
+.btn.green--solid {
+    background-color: var(--green-brand);
+    border: none;
+    color: var(--white-brand);
+}
+
+.btn.green--solid:hover,
+.btn.green--solid:focus {
+    background-color: var(--green-400);
+}
+
+.btn.green--solid:active {
+    background-color: var(--green-600);
+}
+
+/* #endregion */
+
+/* #region Button Green Outline */
+
+.btn.green--outline {
+    background-color: var(--white-brand);
+    border: 1px solid var(--green-brand);
+    color: var(--green-brand);
+}
+
+.btn.green--outline:hover,
+.btn.green--outline:focus {
+    background-color: var(--green-50);
+}
+
+.btn.green--outline:active {
+    background-color: var(--green-100);
+}
+
+/* #endregion */
+
+/* #region Button Green Text */
+
+.btn.green--text {
+    background-color: transparent;
+    border: none;
+    color: var(--green-brand);
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.btn.green--text:hover,
+.btn.green--text:focus {
+    color: var(--green-300);
+}
+
+.btn.green--text:active {
+    color: var(--green-600);
+}
+
+/* #endregion */
+
+/* #region Button Turquoise Solid */
+
+.btn.turquoise--solid {
+    background-color: var(--turquoise-brand);
+    color: var(--black-brand);
+}
+
+.btn.turquoise--solid:hover,
+.btn.turquoise--solid:focus {
+    background-color: var(--turquoise-600);
+}
+
+.btn.turquoise--solid:active {
+    background-color: var(--turquoise-700);
+}
+
+/* #endregion */

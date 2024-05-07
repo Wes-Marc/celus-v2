@@ -1,0 +1,11 @@
+[
+    {
+        "id": "e494682b-8da5-5ab1-72e6-6832fa458595",
+        "name": "webinar_cta_field",
+        "label": "CTA",
+        "required": false,
+        "locked": false,
+        "type": "cta",
+        "default": "820c28ad-08b8-4d38-9649-971599f60d96"
+    }
+]

@@ -1,0 +1,41 @@
+[
+    {
+        "id": "4ce8ba6f-1529-3622-41d9-1732b09ba061",
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext"
+    },
+    {
+        "id": "b76da032-c9d6-262f-d064-30266d261d1d",
+        "name": "image_field",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Functional%20requirements.png",
+            "alt": "Functional requirements",
+            "width": 686,
+            "height": 380,
+            "max_width": 686,
+            "max_height": 380,
+            "loading": "lazy"
+        }
+    },
+    {
+        "id": "24d01f1e-5b2d-500b-f966-7acb92bd5e46",
+        "name": "reverse",
+        "label": "Reverse",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": false
+    }
+]

@@ -1,0 +1,47 @@
+[
+    {
+        "id": "f24f82bc-5422-cfba-2afe-c41efd9d3a99",
+        "name": "form_field",
+        "label": "Form",
+        "required": false,
+        "locked": false,
+        "type": "form",
+        "default": {
+            "response_type": "inline",
+            "message": "Thanks for submitting the form."
+        }
+    },
+    {
+        "id": "9e016f90-5853-ce4b-0393-8396d5c6221f",
+        "name": "headline",
+        "label": "Headline",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "5 strategies to transform the electronics engineering industry"
+    },
+    {
+        "id": "a1cb67ed-bfe7-bcae-8a97-dc4c1d104ecb",
+        "name": "text_field",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "The electronics engineering industry is dealing with a lot of uncertainty and room for improvement. Find out how you can bring your business up to speed"
+    },
+    {
+        "id": "8a783d12-1a07-118e-110a-11761ee09c42",
+        "name": "form_text_down",
+        "label": "Form text down",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>CELUS is committed to protecting and respecting your privacy, and we’ll only use your personal information to administer your account and to provide the products and services you requested from us. From time to time, we would like to contact you about our products and services, as well as other content that may be of interest to you. If you consent to us contacting you for this purpose, please tick below to say how you would like us to contact you. You can unsubscribe from these communications at any time. For more information on how to unsubscribe, our privacy practices, and how we are committed to protecting and respecting your privacy, please review our Privacy Policy. By clicking submit below, you consent to allow CELUS to store and process the personal information submitted above to provide you the content requested.</p>"
+    }
+]

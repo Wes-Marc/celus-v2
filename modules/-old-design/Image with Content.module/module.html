@@ -1,0 +1,80 @@
+<div class="celus-image-text" style="padding-top: {{module.settings.padding_top}}rem; padding-bottom: {{module.settings.padding_bottom}}rem;">
+    <div class="uk-grid-medium uk-child-width-1-2@l uk-child-width-1-2@m uk-grid uk-flex-center {% if module.settings.reverse %} uk-flex-row-reverse {% endif %}" uk-grid>
+        <div class="image_container">
+            {% set loadingAttr = module.image_field.loading != 'disabled' ? 'loading="{{ module.image_field.loading }}"' : '' %}
+            <img {{loadingAttr}} src="{{ module.image_field.src }}" alt="{{ module.image_field.alt }}" style="width: 100%;" width="565" height="515">
+        </div>
+        <div class="content-block uk-flex uk-flex-column uk-flex-center uk-flex-middle">
+        <div class="uk-text-center {% if module.settings.reverse %} uk-text-right@s text-reverse {% else %}uk-text-left@s text {% endif %}" style="{% if module.settings.reverse %} text-align: right; {% else %} text-align: left; {% endif %}">
+            <div>
+                {{ module.title }}
+            </div>
+            <p style="color: {{ module.text_color.color }};">
+                {{ module.text_field }}
+            </p>
+        </div>
+        {% if module.small_icon.src %}
+        <div class="celus-image-text__logo uk-text-center uk-grid uk-flex-middle {% if module.settings.reverse %} uk-flex-row-reverse {% endif %}" uk-grid>
+            <div class="uk-width-expand">
+                <div class="uk-card" style="width:100%; background:{{module.line_color.color}}; height: 1px;"></div>
+            </div>
+            <div class="uk-width-auto">
+                <div class="uk-card ">
+                    {% set loadingAttr = module.small_icon.loading != 'disabled' ? 'loading="{{ module.small_icon.loading }}"' : '' %}
+                    <img {{loadingAttr}} src="{{module.small_icon.src}}" alt="{{module.small_icon.alt}}" style="max-width: 150px; max-height: 35px;" width="150" height="35">
+                </div>
+            </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+{% require_css %}
+<style>
+    .celus-image-text__logo{
+        padding-top: 40px;
+    }
+
+    .content-block {
+        position: relative;
+    }
+
+    .celus-image-text__logo {
+        position: absolute;
+        width: 100%;
+        bottom: 10px;
+    }
+
+    @media screen and (max-width: 1023px) {
+        .celus-image-text__logo{
+            position: static;
+        }
+    }
+
+    @media screen and (min-width: 960px) {
+        .celus-image-text .text {
+            padding-left: 108px;
+        }
+
+        .celus-image-text .text-reverse {
+            padding-right: 108px;
+        }
+    }
+
+    @media screen and (max-width: 767px) {
+        .celus-image-text__logo {
+            padding-top: 13px;
+        }
+
+        .celus-image-text .text {
+            padding: 0;
+        }
+
+        .celus-image-text .text-reverse {
+            padding: 0;
+        }
+    }
+</style>
+{% end_require_css %}

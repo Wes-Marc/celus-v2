@@ -1,0 +1,116 @@
+[
+    {
+        "name": "logos",
+        "label": "Logos",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": 1
+        },
+        "children": [
+            {
+                "name": "add_script",
+                "label": "Add a review script",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "review_script",
+                "label": "Review script",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": true,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "Use this field if you have a review service script",
+                "default": null,
+                "visibility": {
+                    "controlling_field_path": "logos.add_script",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                }
+            },
+            {
+                "name": "image",
+                "label": "Logo",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": true,
+                "resizable": true,
+                "show_loading": false,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "disabled"
+                },
+                "visibility": {
+                    "controlling_field_path": "logos.add_script",
+                    "controlling_value_regex": "false",
+                    "operator": "EQUAL"
+                }
+            },
+            {
+                "name": "add_img_link",
+                "label": "Add a link to the icon",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "img_link",
+                "label": "Link",
+                "required": false,
+                "locked": false,
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "link",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {
+                    "url": {
+                        "content_id": null,
+                        "type": "EXTERNAL",
+                        "href": ""
+                    },
+                    "open_in_new_tab": false,
+                    "no_follow": false
+                },
+                "visibility": {
+                    "controlling_field_path": "logos.add_img_link",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                }
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    },
+    {
+        "name": "hr",
+        "label": "Show Horizontal line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Show horizontal rule at the end of the module",
+        "help_text": "",
+        "default": false
+    }
+]

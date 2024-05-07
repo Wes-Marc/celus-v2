@@ -1,0 +1,52 @@
+{% from "../../macros/getReadingMinutes.html" import getReadingMinutes %}
+
+{% set query = request.query|split('&') %}
+{% set language = query[2]|split('=') %}
+{% set language = language[1] %}
+
+{% if language == 'de' %}
+    {% set no_results_title = 'Oh nein, leider nichts gefunden.' %}
+    {% set no_results_text = 'Falls Sie weiter Informationen benötigen, <a href="https://www.celus.io/de/contact">kontaktieren Sie uns </a> jederzeit.'%}
+    {% set previous = 'Vorherige' %}
+    {% set next = 'Nächste' %}
+{% else %}
+    {% set no_results_title = 'Oh no, nothing found here.'%}
+    {% set no_results_text = 'If you require any further information, feel free to <a href="https://www.celus.io/en/contact">contact us.</a>'%}
+    {% set previous = 'Previous' %}
+    {% set next = 'Next' %}
+{% endif %}
+
+<div class="search-results content-wrapper">
+    <template class="search-results-template">
+        <article class="post">
+            <div class="image-wrapper">
+                <img width="714" height="437" loading="lazy" class="post-image">
+            </div>
+            <div class="post-content-wrapper">
+                <div class="post-info">
+                    <div class="post-tags">
+                    </div>
+                </div>
+                <a class="post-title" href="">
+                    <h2>Title</h2>
+                </a>
+                <p class="post-description">
+                    Description
+                </p>    
+            </div>
+        </article>
+    </template>
+
+    <div hidden id="not-found" class="not-found">
+        <h2 class="title">{{ no_results_title }}</h2>
+        <div class="description">{{ no_results_text }}</div>
+        <img src="{{ get_asset_url('../../images/no-results.png') }}" loading="lazy" class="image" alt="No results">
+    </div>
+    <div id="hsresults" class="search-results-listing "></div>
+    <div class="search-results-pagination" data-search-path="{{ site_settings.content_search_results_page_path }}">
+        <a href="" class="search-results-prev link">{% icon name='chevron-left', no_wrapper=True, purpose='decorative', style='SOLID', width='13' %}
+            {{ previous }}</a>
+        <a href="" class="search-results-next link">{{ next }}
+            {% icon name='chevron-right', no_wrapper=True, purpose='decorative', style='SOLID', width='13'%}</a>
+    </div>
+</div> 

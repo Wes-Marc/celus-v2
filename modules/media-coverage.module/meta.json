@@ -1,0 +1,15 @@
+{
+    "label": "Media Coverage",
+    "css_assets": [],
+    "css_render_options": { "async": true },
+    "external_js": [],
+    "global": false,
+    "help_text": "",
+    "host_template_types": ["PAGE", "BLOG_POST"],
+    "js_assets": [],
+    "js_render_options": { "async": true },
+    "other_assets": [],
+    "smart_type": "NOT_SMART",
+    "tags": [],
+    "is_available_for_new_content": true
+}

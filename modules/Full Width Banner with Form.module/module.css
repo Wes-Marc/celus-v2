@@ -1,0 +1,59 @@
+.banner-with-form > div {
+    padding-top: 66px;
+    padding-bottom: 44px;
+}
+.banner-with-form__wrapper {
+    background: #fff;
+    box-shadow: 0px 3px 6px #00000029;
+    border-radius: 2px;
+    padding: 0 24px 20px 24px;
+}
+
+@media (min-width: 1025px) {
+    .banner-with-form__content {
+        padding-right: 110px;
+    }
+}
+.banner-with-form__form-title {
+    padding: 24px 24px 6px 24px;
+    text-align: center;
+    background: #cbd6e8;
+    margin-left: -24px;
+    margin-right: -24px;
+    border-radius: 2px 2px 0 0;
+}
+.banner-with-form__form-title h2 {
+    font-size: 24px;
+    color: #1a4e92;
+    font-weight: 600;
+}
+.banner-with-form__title h1,
+.banner-with-form__title h2,
+.banner-with-form__title h3,
+.banner-with-form__title h4,
+.banner-with-form__title h5,
+.banner-with-form__title h6 {
+    margin-top: 0;
+}
+
+.banner-with-form__wrapper form .hs-form-booleancheckbox .hs-form-booleancheckbox-display input {
+    margin-top: 6px;
+}
+
+.banner-with-form__wrapper form .hs-richtext:first-child {
+    margin: 0 0 30px;
+}
+
+.banner-with-form__wrapper .hs_submit.hs-submit {
+    margin-top: 30px;
+}
+
+.banner-with-form__wrapper form .inputs-list.multi-container {
+    display: flex;
+    gap: 20px;
+    padding-left: 10px;
+}
+
+.banner-with-form__wrapper form .legal-consent-container .hs-form-booleancheckbox {
+    padding-left: 0;
+}

@@ -1,0 +1,1182 @@
+[
+    {
+        "id": "8cdad50a-5100-8ae7-9b3e-dcd5778ec91e",
+        "name": "navigation",
+        "label": "Navigation",
+        "required": false,
+        "locked": true,
+        "occurrence": {
+            "min": null,
+            "max": null,
+            "sorting_label_field": "5d0f5049-82c8-8d4f-deb7-4b4d97cd21c8",
+            "default": 5
+        },
+        "children": [
+            {
+                "id": "5d0f5049-82c8-8d4f-deb7-4b4d97cd21c8",
+                "name": "nav_name",
+                "label": "Name",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Name"
+            },
+            {
+                "id": "fdc3ecb1-40ed-f2a7-eee0-660b65f29ab4",
+                "name": "url",
+                "label": "URL",
+                "required": true,
+                "locked": false,
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "url",
+                "default": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                }
+            },
+            {
+                "id": "fc6bc57b-549b-ccee-06d9-1112158dbe46",
+                "name": "mega_menu_active",
+                "label": "Mega Menu Active",
+                "required": false,
+                "locked": false,
+                "display": "checkbox",
+                "type": "boolean",
+                "default": true
+            },
+            {
+                "id": "f7dd446d-2496-8d9d-3006-b029ff6db626",
+                "name": "mega_menu_type",
+                "label": "Mega Menu Type?",
+                "required": false,
+                "locked": false,
+                "visibility": {
+                    "controlling_field": "fc6bc57b-549b-ccee-06d9-1112158dbe46",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                },
+                "display": "select",
+                "choices": [
+                    ["mega", "Mega Menu"],
+                    ["table", "Table"]
+                ],
+                "type": "choice",
+                "default": "mega"
+            },
+            {
+                "id": "63b84a01-9e69-0967-6c0a-952491eb1ec6",
+                "name": "mega_menu",
+                "label": "Mega Menu",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": null,
+                    "sorting_label_field": "1859122d-2d71-e7f2-2d50-bc4b8cffba06",
+                    "default": 3
+                },
+                "visibility": {
+                    "controlling_field": "f7dd446d-2496-8d9d-3006-b029ff6db626",
+                    "controlling_value_regex": "mega",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                },
+                "children": [
+                    {
+                        "id": "1859122d-2d71-e7f2-2d50-bc4b8cffba06",
+                        "name": "menu_name",
+                        "label": "Name",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "name"
+                    },
+                    {
+                        "id": "ef0ebee5-bb2e-ed91-e8bf-d26953e5a432",
+                        "name": "url",
+                        "label": "URL",
+                        "required": false,
+                        "locked": false,
+                        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                        "type": "url",
+                        "default": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "column_one_name",
+                "label": "Column One Name",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null,
+                "visibility": {
+                    "controlling_field": "f7dd446d-2496-8d9d-3006-b029ff6db626",
+                    "controlling_value_regex": "table",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            },
+            {
+                "id": "a602e62f-417b-0815-8c09-94b5bebb4cb9",
+                "name": "column_one",
+                "label": "Column One",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": null,
+                    "sorting_label_field": null,
+                    "default": 3
+                },
+                "visibility": {
+                    "controlling_field": "f7dd446d-2496-8d9d-3006-b029ff6db626",
+                    "controlling_value_regex": "table",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                },
+                "children": [
+                    {
+                        "id": "080e323c-146c-c707-ade9-84415d253fb4",
+                        "name": "menu_name",
+                        "label": "Name",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "name"
+                    },
+                    {
+                        "id": "e1156751-c482-00d0-a5d3-0169223eee73",
+                        "name": "url",
+                        "label": "URL",
+                        "required": false,
+                        "locked": false,
+                        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                        "type": "url",
+                        "default": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "column_two_name",
+                "label": "Column Two Name",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null,
+                "visibility": {
+                    "controlling_field": "f7dd446d-2496-8d9d-3006-b029ff6db626",
+                    "controlling_value_regex": "table",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            },
+            {
+                "id": "bc4dd3b4-9eab-3836-a9f1-2e6fc1bee8ad",
+                "name": "column_two",
+                "label": "Column Two",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": null,
+                    "sorting_label_field": null,
+                    "default": 3
+                },
+                "visibility": {
+                    "controlling_field": "f7dd446d-2496-8d9d-3006-b029ff6db626",
+                    "controlling_value_regex": "table",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                },
+                "children": [
+                    {
+                        "id": "5471423b-9b56-ec5d-9539-dee2a1fc6815",
+                        "name": "menu_name",
+                        "label": "Name",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "name"
+                    },
+                    {
+                        "id": "f09ed403-44fd-07c6-ba37-25a9a6bae0b8",
+                        "name": "url",
+                        "label": "URL",
+                        "required": false,
+                        "locked": false,
+                        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                        "type": "url",
+                        "default": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "b88514e5-7284-2e4e-be94-973045689358",
+                "name": "featured_content",
+                "label": "Enable Featured Content",
+                "required": false,
+                "locked": false,
+                "display": "checkbox",
+                "type": "boolean",
+                "default": false,
+                "visibility": {
+                    "controlling_field": "f7dd446d-2496-8d9d-3006-b029ff6db626",
+                    "controlling_value_regex": "mega",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            },
+            {
+                "id": "e1326854-a30d-d37b-6ae9-c380736d73b7",
+                "name": "featured_content_group",
+                "label": "Featured Content Group",
+                "required": false,
+                "locked": false,
+                "visibility": {
+                    "controlling_field": "b88514e5-7284-2e4e-be94-973045689358",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                },
+                "children": [
+                    {
+                        "id": "f2ffc546-4fb2-a409-57dc-f6ded911b067",
+                        "name": "image",
+                        "label": "Image",
+                        "required": false,
+                        "locked": false,
+                        "responsive": true,
+                        "resizable": true,
+                        "show_loading": false,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/e-book%20Instagram.png",
+                            "alt": "e-book Instagram",
+                            "width": 1806,
+                            "height": 1806,
+                            "max_width": 1806,
+                            "max_height": 1806
+                        }
+                    },
+                    {
+                        "id": "65bfcf2f-3654-e1bd-1630-718bce0712db",
+                        "name": "description",
+                        "label": "Description",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Get Our Latest E-book: <br> Cloud Computing"
+                    },
+                    {
+                        "id": "6e4aead4-91da-20e5-0f80-d64883ec4296",
+                        "name": "cta_field",
+                        "label": "CTA",
+                        "required": false,
+                        "locked": false,
+                        "type": "cta"
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": {
+                    "image": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent00.net/hubfs/7288952/e-book%20Instagram.png",
+                        "alt": "e-book Instagram",
+                        "width": 1806,
+                        "height": 1806,
+                        "max_width": 1806,
+                        "max_height": 1806
+                    },
+                    "description": "Get Our Latest E-book: <br> Cloud Computing"
+                }
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": [
+            {
+                "nav_name": "Name",
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                },
+                "mega_menu_active": true,
+                "mega_menu_type": "",
+                "mega_menu": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    }
+                ],
+                "column_one": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "column_two": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "featured_content": false,
+                "featured_content_group": {
+                    "image": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent00.net/hubfs/7288952/e-book%20Instagram.png",
+                        "alt": "e-book Instagram",
+                        "width": 1806,
+                        "height": 1806,
+                        "max_width": 1806,
+                        "max_height": 1806
+                    },
+                    "description": "Get Our Latest E-book: <br> Cloud Computing"
+                }
+            },
+            {
+                "nav_name": "Name",
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                },
+                "mega_menu_active": true,
+                "mega_menu_type": "",
+                "mega_menu": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    }
+                ],
+                "column_one": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "column_two": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "featured_content": false,
+                "featured_content_group": {
+                    "image": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent00.net/hubfs/7288952/e-book%20Instagram.png",
+                        "alt": "e-book Instagram",
+                        "width": 1806,
+                        "height": 1806,
+                        "max_width": 1806,
+                        "max_height": 1806
+                    },
+                    "description": "Get Our Latest E-book: <br> Cloud Computing"
+                }
+            },
+            {
+                "nav_name": "Name",
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                },
+                "mega_menu_active": true,
+                "mega_menu_type": "",
+                "mega_menu": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    }
+                ],
+                "column_one": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "column_two": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "featured_content": false,
+                "featured_content_group": {
+                    "image": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent00.net/hubfs/7288952/e-book%20Instagram.png",
+                        "alt": "e-book Instagram",
+                        "width": 1806,
+                        "height": 1806,
+                        "max_width": 1806,
+                        "max_height": 1806
+                    },
+                    "description": "Get Our Latest E-book: <br> Cloud Computing"
+                }
+            },
+            {
+                "nav_name": "Name",
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                },
+                "mega_menu_active": true,
+                "mega_menu_type": "",
+                "mega_menu": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    }
+                ],
+                "column_one": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "column_two": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "featured_content": false,
+                "featured_content_group": {
+                    "image": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent00.net/hubfs/7288952/e-book%20Instagram.png",
+                        "alt": "e-book Instagram",
+                        "width": 1806,
+                        "height": 1806,
+                        "max_width": 1806,
+                        "max_height": 1806
+                    },
+                    "description": "Get Our Latest E-book: <br> Cloud Computing"
+                }
+            },
+            {
+                "nav_name": "Name",
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                },
+                "mega_menu_active": true,
+                "mega_menu_type": "",
+                "mega_menu": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        },
+                        "featured_content": false,
+                        "featured_content_group": {
+                            "image": {
+                                "size_type": "auto",
+                                "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                                "alt": "Icon Complexity",
+                                "width": 96,
+                                "height": 96,
+                                "max_width": 96,
+                                "max_height": 96
+                            }
+                        }
+                    }
+                ],
+                "column_one": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "column_two": [
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "featured_content": false,
+                "featured_content_group": {
+                    "image": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent00.net/hubfs/7288952/e-book%20Instagram.png",
+                        "alt": "e-book Instagram",
+                        "width": 1806,
+                        "height": 1806,
+                        "max_width": 1806,
+                        "max_height": 1806
+                    },
+                    "description": "Get Our Latest E-book: <br> Cloud Computing"
+                }
+            }
+        ]
+    },
+    {
+        "id": "80aa8928-c87a-bcd8-2407-f2562c92c6ec",
+        "name": "cta_header_desktop",
+        "label": "cta_header_desktop",
+        "required": false,
+        "locked": true,
+        "type": "cta",
+        "default": "6d878d2d-0611-43ab-8870-b8f580397c84"
+    },
+    {
+        "id": "b6776dcd-7daa-9e76-52b0-a4339831b96f",
+        "name": "background_color",
+        "label": "Background color",
+        "required": false,
+        "locked": true,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": false
+    },
+    {
+        "id": "59ce77e7-9935-bbc8-bed0-c2ad35e3e228",
+        "name": "cta_header_mobile",
+        "label": "cta header mobile",
+        "required": false,
+        "locked": true,
+        "type": "cta",
+        "default": "a5d07af7-358e-4a3f-bb99-b4371163d6e5"
+    },
+    {
+        "id": "a839b9d4-1369-356b-f505-4ee1be6a672d",
+        "name": "home_url",
+        "label": "Home url",
+        "required": false,
+        "locked": true,
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+        "type": "url",
+        "default": {
+            "content_id": null,
+            "href": "",
+            "type": "EXTERNAL"
+        }
+    },
+    {
+        "name": "login_url",
+        "label": "Login Button URL",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "supported_types": ["EXTERNAL"],
+        "type": "url",
+        "default": {
+            "content_id": null,
+            "href": "https://platform.celus.io/auth/realms/celus/protocol/openid-connect/auth?client_id=webapp-express&state=%7B%22uuid%22%3A%22634863e8-1599-4c4d-baad-b62405b9979e%22%2C%22next%22%3A%22%2F%22%7D&redirect_uri=https%3A%2F%2Fplatform.celus.io%2Fapi%2Fv2%2Fauth-user%2Flogin-callback&scope=openid&response_type=code&kc_idp_hint=platform.celus.io",
+            "type": "EXTERNAL"
+        }
+    }
+]

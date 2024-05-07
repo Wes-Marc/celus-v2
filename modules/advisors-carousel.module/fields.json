@@ -1,0 +1,163 @@
+[
+    {
+        "name": "adv_card_group",
+        "label": "Cards",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": 4
+        },
+        "children": [
+            {
+                "name": "adv_media",
+                "label": "Media",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "adv_card_img",
+                        "label": "Image",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "responsive": true,
+                        "resizable": true,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/user-icons.svg') }}",
+                            "alt": null,
+                            "loading": "disabled"
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "adv_content",
+                "label": "Content",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "adv_card_name",
+                        "label": "Advisor name",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": "Add advisor name"
+                    },
+                    {
+                        "name": "adv_card_description",
+                        "label": "Description",
+                        "required": false,
+                        "locked": false,
+                        "type": "richtext",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": "<p>Add a description...</p>"
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "adv_icons_group",
+                "label": "Icon",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "adv_card_add_svg",
+                        "label": "Add svg icons",
+                        "required": false,
+                        "locked": false,
+                        "type": "boolean",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": false
+                    },
+                    {
+                        "name": "adv_card_svgs",
+                        "label": "Icons",
+                        "required": false,
+                        "locked": false,
+                        "occurrence": {
+                            "min": null,
+                            "max": null,
+                            "sorting_label_field": null,
+                            "default": null
+                        },
+                        "children": [
+                            {
+                                "name": "svg_code",
+                                "label": "Svg code",
+                                "required": false,
+                                "locked": false,
+                                "validation_regex": "",
+                                "allow_new_line": true,
+                                "show_emoji_picker": false,
+                                "type": "text",
+                                "placeholder": "",
+                                "inline_help_text": "The svg must have 45px height maximum",
+                                "help_text": "",
+                                "default": null
+                            }
+                        ],
+                        "type": "group",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": [],
+                        "visibility": {
+                            "controlling_field_path": "adv_card_group.adv_icons_group.adv_card_add_svg",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        }
+                    },
+                    {
+                        "name": "adv_card_icon",
+                        "label": "Png icon",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "responsive": true,
+                        "resizable": true,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/grayscale-mountain-icon.png') }}",
+                            "alt": null,
+                            "loading": "disabled"
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    }
+]

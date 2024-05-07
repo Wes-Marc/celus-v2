@@ -1,0 +1,26 @@
+[
+    {
+        "name": "text",
+        "label": "Text",
+        "required": true,
+        "locked": false,
+        "type": "richtext",
+        "inline_help_text": "",
+        "help_text": "",
+        "enabled_features": ["bold"],
+        "default": "<p>The very essence of our human interaction is based on respect and equality. We value integrity and loyalty as a basis of collaboration. We communicate openly and give feedback in a direct, honest and fair manner. We encourage a working environment, where everyone feels welcomed, no matter what nationality or ethical background. In fact, we have a broad range of different nationalities in the company and aim for more. We understand that diversity is not a “nice-to-have” but a must, when you want to deliver outstanding products and services. At CELUS we promote and foster psychological safety as we believe the workplace should be a place, where people feel appreciated.</p>"
+    },
+    {
+        "name": "background",
+        "label": "Top background color",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "color",
+        "default": {
+            "color": "#F2F4F5",
+            "opacity": 100
+        }
+    }
+]

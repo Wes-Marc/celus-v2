@@ -1,0 +1,74 @@
+[
+    {
+        "name": "posts",
+        "label": "Posts",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "post_url",
+                "label": "Choose a post",
+                "required": false,
+                "locked": false,
+                "supported_types": ["CONTENT"],
+                "type": "link",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {
+                    "url": {
+                        "content_id": null,
+                        "type": "CONTENT",
+                        "href": ""
+                    },
+                    "open_in_new_tab": false,
+                    "no_follow": false
+                }
+            },
+            {
+                "name": "add_cta",
+                "label": "Add cta",
+                "required": false,
+                "locked": false,
+                "type": "boolean",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": false
+            },
+            {
+                "name": "post_cta",
+                "label": "Post CTA",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "cta",
+                "visibility": {
+                    "controlling_field_path": "posts.add_cta",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL"
+                },
+                "default": null
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    },
+    {
+        "name": "show_hr",
+        "label": "Show hr",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    }
+]

@@ -1,0 +1,165 @@
+.accordion--grid-2col {
+    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(6, auto);
+    grid-template-areas:
+        "t-release" 
+        "t-panel"
+        "m-release"
+        "m-panel"
+        "b-release"
+        "b-panel"
+        "release-cta";
+}
+
+@keyframes heightToggle {
+    from {
+        max-height: 0;
+    }
+    to {
+        max-height: 100%;
+    }
+}
+
+@keyframes marginToggle {
+    from {
+        padding-top: 0;
+    }
+    to {
+        padding-top: 5px;
+    }
+}
+
+.accordion__panel--animation {
+    animation: heightToggle 0.5s ease-out forwards;
+    overflow: hidden;
+}
+
+.accordion__text--animation {
+    animation: marginToggle 0.2s ease-in forwards;
+}
+
+.accordion__header {
+    margin: 0;
+}
+
+.release-1 {
+    grid-area: t-release;
+}
+
+#accordion-panel-1 {
+    grid-area: t-panel;
+}
+
+.release-2 {
+    grid-area: m-release;
+}
+
+#accordion-panel-2 {
+    grid-area: m-panel;
+}
+
+.release-3 {
+    grid-area: b-release;
+}
+
+#accordion-panel-3 {
+    grid-area: b-panel;
+}
+
+.accordion__item {
+    align-items: center;
+    background: transparent;
+    border: none;
+    display: flex;
+    font-size: 1.25rem;
+    justify-content: space-between;
+    line-height: 1.2;
+    padding: 1.25rem 0;
+    width: 100%;
+}
+
+.accordion__item:hover, .accordion__item:focus {
+    background: none;
+    color: #004C97;
+    border: none;
+}
+
+.accordion__icon--animation {
+    animation: rotateArrowDown 0.5s forwards;
+}
+
+@keyframes rotateArrowDown {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(90deg);
+    }
+}
+
+.accordion__panel {
+    align-self: stretch;
+}
+
+.accordion__text {
+    margin: 0;
+}
+
+.accordion__cta {
+    grid-area: release-cta;
+    justify-self: center;
+    padding: 1.25rem 0;
+}
+
+@media screen and (min-width: 1200px) {
+    .accordion--grid-2col {
+        display: grid;
+        grid-template-columns: 0.5fr 2fr;
+        grid-template-rows: auto auto auto auto 1fr;
+        grid-template-areas: 
+            "release-1 r-panel"
+            "release-2 r-panel"
+            "release-3 r-panel"
+            "release-cta r-panel"
+            "whitespace r-panel";
+        align-items: center;
+    }
+    
+    .accordion__header {
+        margin: 0;
+    }
+    
+    .accordion__item {
+        padding-right: 1.25rem;
+    }
+    
+    .accordion__panel {
+        align-self: stretch;
+        padding: 1.25rem 0 0;
+    }
+
+    .release-1 {
+        grid-area: release-1;
+    }
+
+    .release-2 {
+        grid-area: release-2;
+    }
+
+    .release-3 {
+        grid-area: release-3;
+    }
+
+    .accordion__cta {
+        grid-area: release-cta;
+        justify-self: start;
+    }
+    
+    #accordion-panel-1,
+    #accordion-panel-2,
+    #accordion-panel-3 {
+        grid-area: r-panel;
+    }
+}

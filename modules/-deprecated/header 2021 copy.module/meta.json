@@ -1,0 +1,8 @@
+{
+    "global": true,
+    "smart_type": "NOT_SMART",
+    "host_template_types": ["PAGE", "BLOG_POST", "BLOG_LISTING"],
+    "module_id": 46989317755,
+    "is_available_for_new_content": false,
+    "label": "[DEPRECATED][GLOBAL] header 2021 copy"
+}

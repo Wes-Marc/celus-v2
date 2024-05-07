@@ -1,0 +1,158 @@
+.two-column-download .text-content .small-title {
+    margin-bottom: 8px;
+}
+
+.two-column-download .text-content .title {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.two-column-download .hr {
+    width: 100%;
+}
+
+.two-column-download .text-content .description {
+    letter-spacing: 0px;
+    color: #5a626d;
+    font-size: 18px;
+    line-height: 24px;
+    margin-bottom: 16px;
+    font-weight: 300;
+}
+
+.two-column-download .text-content .cta .cta_button {
+    padding: 10px 16px;
+    border-radius: 2px;
+    background-color: #004c97;
+    cursor: pointer;
+    color: white;
+    display: block;
+    width: fit-content;
+    box-shadow: 0px 3px 6px #00000029;
+    letter-spacing: 1.66px;
+}
+
+.two-column-download .text-content .cta .cta_button:hover {
+    text-decoration: none;
+    color: white;
+    background: #3370ac;
+    box-shadow: 0 1px 18px rgb(0 0 0 / 12%), 0 6px 10px rgb(0 0 0 / 14%), 0 3px 6px rgb(0 0 0 / 20%);
+    transition: 0.2s;
+}
+
+.two-column-download .download-column {
+    margin-top: 40px;
+}
+
+.two-column-download .download-column a .download-card {
+    color: white;
+    margin-bottom: 8px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.2s;
+    position: relative;
+    border: 1px solid #cdd6e8;
+}
+
+.two-column-download .download-column a:first-child .download-card {
+    background: #0986ad;
+}
+
+.two-column-download .download-column a:nth-child(2) .download-card {
+    background: #08a39f;
+}
+
+.two-column-download .download-column a .download-card:hover {
+    background: #004c97;
+    box-shadow: 0px 0px 6px #00000029;
+}
+
+.two-column-download .download-column a .download-card .card-title {
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 32px;
+}
+.two-column-download .download-column a .download-card .card-subtitle {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 24px;
+}
+
+.two-column-download .download-column a .download-card h4 {
+    margin: 16px 0px 12px 0px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+    letter-spacing: 0.03px;
+}
+
+.two-column-download .download-column a .download-card .card-description {
+    letter-spacing: 0.04px;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+
+.two-column-download .download-column a .download-card:after {
+    position: absolute;
+    content: "";
+    width: 27px;
+    height: 27px;
+    border-radius: 0 0 2px 0;
+    right: -1px;
+    bottom: -1px;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26.6 26.6'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='.8' x2='0' y1='.5' y2='1' gradientUnits='objectBoundingBox'%3E%3Cstop offset='0' stop-color='%2308a39f'/%3E%3Cstop offset='1' stop-color='%23004c97'/%3E%3C/linearGradient%3E%3CclipPath id='b'%3E%3Cpath fill='url(%23a)' d='M26.6 0L0 26.6h24.6a2 2 0 002-2z' data-name='Path 28889'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23b)' data-name='Group 29318'%3E%3Cpath fill='url(%23a)' d='M0 0h26.6v26.6H0z' data-name='Rectangle 4262'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.two-column-download .download-column a:hover {
+    text-decoration: none;
+    color: white;
+}
+
+@media (min-width: 720px) {
+
+    .two-column-download .text-content .description {
+        font-size: 16px;
+    }
+
+    .two-column-download .text-content .title {
+        margin-bottom: 40px;
+    }
+
+    .two-column-download .main-content {
+        display: flex;
+        flex-direction: row;
+        gap: 45px;
+    }
+
+    .two-column-download .text-content {
+        width: 70%;
+    }
+
+    .two-column-download .text-content .description {
+        margin-bottom: 40px;
+    }
+
+    .two-column-download .download-column {
+        margin-top: 0;
+    }
+    .two-column-download .hr {
+        margin-top: 65px;
+    }
+
+    .two-column-download .download-column .download-card{
+        max-height: 215px;
+        max-width: 267px;
+    }
+}
+
+@media (min-width: 1100px) {
+    .two-column-download .main-content {
+        gap: 121px;
+    }
+    .two-column-download .hr {
+        margin-top: 90px;
+    }
+}

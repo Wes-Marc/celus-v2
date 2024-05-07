@@ -1,0 +1,272 @@
+[
+    {
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Electronics engineering has never been easier or smarter"
+    },
+    {
+        "name": "show_text_above_title",
+        "label": "Show text above title?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "text_above_title",
+        "label": "Text above title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Product",
+        "visibility": {
+            "controlling_field": "show_text_above_title",
+            "controlling_value_regex": "true",
+            "operator": "MATCHES_REGEX",
+            "access": null,
+            "hidden_subfields": null
+        }
+    },
+    {
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Be one step ahead of time and redefine how the electronic engineering process is done. Discover your opportunities with the CELUS Engineering Platform."
+    },
+    {
+        "name": "module_background_color",
+        "label": "Module Background color",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+            ["transparent", "Transparent"],
+            ["back-medium", "Medium Gray"],
+            ["back-dark", "Dark Gray"]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "transparent"
+    },
+    {
+        "name": "ctas",
+        "label": "CTAs",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 0,
+            "max": 2,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "children": [
+            {
+                "name": "cta",
+                "label": "CTA",
+                "required": true,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "cta",
+                "default": null
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    },
+    {
+        "name": "show_line",
+        "label": "Show line in the middle",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "If selected, will show a line between the content and the products on desktop.",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "products",
+        "label": "Products",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "product_name",
+                "label": "Name",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "product_link",
+                "label": "Link",
+                "required": false,
+                "locked": false,
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "link",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {
+                    "url": {
+                        "content_id": null,
+                        "type": "EXTERNAL",
+                        "href": ""
+                    },
+                    "open_in_new_tab": false,
+                    "no_follow": false
+                }
+            },
+            {
+                "name": "description",
+                "label": "Description",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "icon_type",
+                "label": "Icon type",
+                "id": "icon_type",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                    ["svg", "SVG"],
+                    ["image", "Image"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "svg"
+            },
+            {
+                "name": "icon",
+                "label": "Icon (SVG)",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null,
+                "visibility": {
+                    "controlling_field": "icon_type",
+                    "controlling_value_regex": "svg",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            },
+            {
+                "name": "img_icon",
+                "label": "Icon",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": true,
+                "resizable": true,
+                "show_loading": true,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "lazy"
+                },
+                "visibility": {
+                    "controlling_field": "icon_type",
+                    "controlling_value_regex": "image",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            },
+            {
+                "name": "background_color",
+                "label": "Background color",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                    ["transparent", "Transparent"],
+                    ["light", "Light Gray"],
+                    ["medium", "Medium Gray"],
+                    ["dark", "Dark Gray"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "transparent"
+            }
+        ],
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": null
+        },
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    },
+    {
+        "name": "hr",
+        "label": "Show Horizontal line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Show horizontal rule at the end of the module",
+        "help_text": "",
+        "default": false
+    }
+]

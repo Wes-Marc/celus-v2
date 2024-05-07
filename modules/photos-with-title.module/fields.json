@@ -1,0 +1,109 @@
+[
+    {
+        "default": "Meet our team",
+        "label": "Title",
+        "locked": false,
+        "name": "title",
+        "required": false,
+        "type": "text",
+        "validation_regex": ""
+    },
+    {
+        "name": "h1",
+        "label": "Should the headline be the page's H1 tag?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "help_text": "Every page must have one and only one H1 tag for SEO purposes. Usually the H1 is contained in the page's first module. Avoid checking this field if you are not sure.",
+        "default": false
+    },
+    {
+        "id": "dd67485e-c109-ec17-546e-1dc44bf4c8a3",
+        "name": "enable_text",
+        "label": "Enable text",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": false
+    },
+    {
+        "id": "9e8e470c-dbee-d887-4fa3-ecdad362faec",
+        "name": "text_field",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "visibility": {
+            "controlling_field": "dd67485e-c109-ec17-546e-1dc44bf4c8a3",
+            "controlling_value_regex": "true",
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Find the latest examples of how the CELUS Engineering Platform solves complex problems"
+    },
+    {
+        "id": "e732d442-500f-63d3-623a-a33800900cc0",
+        "name": "text_color",
+        "label": "text color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "default": {
+            "color": "#000000",
+            "opacity": 100
+        }
+    },
+    {
+        "id": "b520f61b-1b43-ec3c-6be5-0d61eff73fdd",
+        "name": "divider_color",
+        "label": "divider color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "default": {
+            "color": "#004C97",
+            "opacity": 100
+        }
+    },
+    {
+        "name": "mobile_photo",
+        "label": "Mobile Photo",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    },
+    {
+        "name": "desk_photo",
+        "label": "Desktop photo",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    }
+]

@@ -1,0 +1,169 @@
+[
+    {
+        "name": "title",
+        "label": "Title",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "We understand your challenges"
+    },
+    {
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "With our extensive expertise across industries, we know how to tackle even the most difficult challenges."
+    },
+    {
+        "name": "background_image",
+        "label": "Background image",
+        "required": true,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "Optimal size: 1980x536",
+        "responsive": false,
+        "resizable": false,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "lazy"
+        }
+    },
+    {
+        "name": "add_overlay",
+        "label": "Add overlay?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "If checked will add a blue overlay on top of the background image. Recommended if the image may make it hard to see the white text on top of it",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "video",
+        "label": "Video",
+        "required": true,
+        "locked": false,
+        "type": "link"
+    },
+    {
+        "name": "modal_background",
+        "label": "Modal background-color",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+            ["white", "White"],
+            ["black", "Black"],
+            ["white-transparent", "White, 70% opacity"],
+            ["black-transparent", "Black, 70% opacity"]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "black"
+    },
+    {
+        "name": "add_structured_data",
+        "label": "Add structured data?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "structured_data",
+        "label": "Structured data information",
+        "required": false,
+        "locked": false,
+        "visibility": {
+            "controlling_field": "add_structured_data",
+            "controlling_value_regex": "true",
+            "operator": "MATCHES_REGEX",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "children": [
+            {
+                "name": "title",
+                "label": "Video title",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "description",
+                "label": "Video Description",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null
+            },
+            {
+                "name": "thumbnail",
+                "label": "Thumbnail Image",
+                "required": true,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": false,
+                "resizable": false,
+                "show_loading": false,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "disabled"
+                }
+            },
+            {
+                "name": "upload_date",
+                "label": "Upload date",
+                "required": true,
+                "locked": false,
+                "step": 1,
+                "type": "date",
+                "inline_help_text": "The date the video was first published",
+                "help_text": "",
+                "default": null
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    }
+]

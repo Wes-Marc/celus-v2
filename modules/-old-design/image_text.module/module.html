@@ -1,0 +1,36 @@
+<div class="celus-image_text {% if module.space_top %}
+            uk-margin-medium-top
+            {% endif %} ">
+  <div class="uk-child-width-1-2@m uk-width-1-1 uk-flex uk-margin-auto uk-flex-center uk-flex-middle {% if module.reverse %} uk-flex-row-reverse {% endif %}" uk-grid>
+    <div class="image_container">
+      {% set loadingAttr = module.image_field.loading != 'disabled' ? 'loading="{{ module.image_field.loading }}"' : '' %}
+      <img {{loadingAttr}} src="{{ module.image_field.src }}" alt="{{ module.image_field.alt }}" style="width: 100%;">
+    </div>
+    <div class="{% if module.reverse %} text-reverse {% else %} text {% endif %}" style="{% if module.reverse %} text-align: right; {% else %} text-align: left; {% endif %}">
+      <h3>
+        {{ module.title }}
+      </h3>
+      <p>
+        {{ module.text_field }}
+      </p>
+    </div>
+  </div>
+  <style>
+    @media screen and (min-width: 960px) {
+      .celus-image_text .text {
+        padding-left: 166px;
+      }
+      .celus-image_text .text-reverse {
+        padding-right: 166px;
+      }
+    }
+    @media screen and (max-width: 320px) {
+      .celus-image_text .text, .image_container {
+        padding:0;
+      }
+      .celus-image_text .text-reverse, .image_container {
+        padding:0;
+      }
+    }
+  </style>
+</div>

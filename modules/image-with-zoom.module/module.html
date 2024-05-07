@@ -1,0 +1,15 @@
+<div class="content-wrapper image-with-zoom">
+    <img class="image" src="{{ module.image.src }}" alt="{{ module.image.alt }}" width="1200" height="320" {{ module.image.loading != 'disabled' ? 'loading="{{ module.image.loading }}"' : '' }} >
+    <div class="image-zoom {{ module.zoom_background }}">
+        <div class="wrapper">
+            <button class="button-close" aria-label="Close modal">
+                <svg xmlns="http://www.w3.org/2000/svg" data-svg="close-icon" viewBox="0 0 14 14"><path fill="none" stroke="#fff" stroke-width="1.1" d="m1 1 12 12M13 1 1 13"/></svg>
+            </button>
+            <img class="zoomed-image" src="{{ module.image.src }}" alt="{{ module.image.alt }}" width="1200" height="320" {{ module.image.loading != 'disabled' ? 'loading="{{ module.image.loading }}"' : '' }}>
+        </div>
+    </div>
+
+    {% if module.hr %}
+        <hr class="hr">
+    {% endif %}
+</div>

@@ -1,0 +1,11 @@
+<section class="logos-carousel">
+    <div class="carousel-wrapper" uk-slider="autoplay: true; autoplay-interval: 0; velocity: 0.02; center: true; easing: linear">
+        <ul class="uk-slider-items">
+            {% for logo in module.logos %}
+                <li class="logo">
+                    <img class="logo-image" height="60" width="270" src="{{ logo.logo_image.src }}" alt="{{ logo.logo_image.alt }}" {{ logo.logo_image.loading != 'disabled' ? 'loading="{{ logo.logo_image.loading }}"' : '' }}>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>

@@ -1,0 +1,37 @@
+<!--
+  templateType: "none"
+  isAvailableForNewContent: false
+-->
+<!doctype html>
+<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+	<head>
+		<meta charset="utf-8">
+		<title>{{ page_meta.html_title }}</title>
+		{% if site_settings.favicon_src %}
+            <link rel="shortcut icon" href="{{ site_settings.favicon_src }}" />
+        {% endif %}
+		<meta name="description" content="{{ page_meta.meta_description }}">
+		<script rel="preconnect" id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="9e864dd4-6193-4c34-a1b9-c7a56656b9a0" data-blockingmode="auto" type="text/javascript" async></script>
+		{{ require_css(get_asset_url('../../css/main.css')) }}
+		{{ require_css(get_asset_url('../../css/theme-overrides.css')) }}
+		{{ standard_header_includes }}
+	</head>
+	<body>
+		<div class="body-wrapper celus {{ builtin_body_classes }}">
+			{% block header %}
+				{% module "module_17140575467211" path="/celus-redesign-2020/themes/celus-theme/modules/global/header 2021", label="header 2021" %}
+				{% module "module_16623802148452" path="/celus-redesign-2020/themes/celus-theme/modules/breadcrumbs-2022", label="breadcrumbs-2022" %}
+			{% endblock header %}
+
+			<main id="main-content">
+				{% block body %}
+				{% endblock body %}
+			</main>
+
+			{% block footer %}
+                {% module "module_160148566817969" path="/celus-redesign-2020/themes/celus-theme/modules/global/footer", label="footer" %}	
+            {% endblock footer %}
+		</div>
+		{{ standard_footer_includes }}
+	</body>
+</html>

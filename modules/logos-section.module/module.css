@@ -1,0 +1,40 @@
+.logos-section {
+    display: grid;
+    row-gap: 30px;
+    justify-content: center;
+}
+
+.logos-section .logo {
+    width: 200px;
+    height: 54px;
+}
+
+.logos-section .logo .logo-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@media (min-width: 768px) {
+    .logos-section {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 470px;
+        margin-left: auto;
+        margin-right: auto;
+        column-gap: 70px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .logos-section {
+        width: 100%;
+    }
+
+    .logos-section .logo {
+        flex-shrink: 0;
+        width: 155px;
+        height: 42px;
+    }
+}

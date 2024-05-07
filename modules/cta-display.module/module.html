@@ -1,0 +1,32 @@
+{% from "../../macros/getNormalizedSize.html" import getNormalizedSize %}
+
+<section class="cta-display content-wrapper">
+    <div class="left">
+        {% if module.small_title %}
+            <span class="small-title">
+                {{ module.small_title }}
+            </span>
+        {% endif %}
+        {% if module.title_link && module.title_url.href %}
+                <a class="link" href="{{ module.title_url.href }}">
+                    <h2 class="title">
+                        {{ module.title }}
+                    </h2>
+                </a>
+        {% else %}
+                <h2 class="title">
+                    {{ module.title }}
+                </h2>
+        {% endif %}
+        <div class="ctas">
+            {% for item in module.ctas %}
+                <div class="cta">
+                    {% cta guid="{{ item.cta }}" %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="right">
+        <img class="image" src="{{ module.image.src }}" alt="{{ module.image.alt }}" {{ getNormalizedSize(module.image,558) }} {{ module.image.loading != 'disabled' ? 'loading="{{ module.image.loading }}"' : '' }}>
+    </div>
+</section>

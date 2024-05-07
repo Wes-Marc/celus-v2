@@ -1,0 +1,118 @@
+[
+    {
+        "label": "Cards",
+        "name": "cards",
+        "type": "group",
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": 1
+        },
+        "children": [
+            {
+                "name": "icon_type",
+                "id": "icon_type",
+                "label": "Icon Type",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                    ["svg", "SVG"],
+                    ["image", "Image"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": null
+            },
+            {
+                "name": "icon",
+                "label": "Icon",
+                "required": false,
+                "locked": false,
+                "responsive": true,
+                "resizable": false,
+                "show_loading": true,
+                "type": "image",
+                "help_text": "Optimal size: 64x64",
+                "default": {
+                    "size_type": "auto",
+                    "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Speed.svg",
+                    "alt": "Icon Speed",
+                    "width": 96,
+                    "height": 96,
+                    "max_width": 96,
+                    "max_height": 96,
+                    "loading": "lazy"
+                },
+                "visibility": {
+                    "controlling_field": "icon_type",
+                    "controlling_value_regex": "image",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            },
+            {
+                "name": "svg",
+                "label": "SVG",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": null,
+                "visibility": {
+                    "controlling_field": "icon_type",
+                    "controlling_value_regex": "svg",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                }
+            },
+            {
+                "name": "title",
+                "label": "Title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Define Velocity"
+            },
+            {
+                "name": "content",
+                "label": "Content",
+                "required": false,
+                "locked": false,
+                "type": "richtext",
+                "default": "<p>Accelerate your electronics engineering to achieve your goals faster than ever before.</p>"
+            },
+            {
+                "name": "cta_field",
+                "label": "CTA",
+                "required": false,
+                "locked": false,
+                "type": "cta",
+                "default": ""
+            }
+        ]
+    },
+    {
+        "name": "hr",
+        "label": "Show Horizontal line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Show horizontal rule at the end of the module",
+        "help_text": "",
+        "default": false
+    }
+]

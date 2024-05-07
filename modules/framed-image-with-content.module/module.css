@@ -1,0 +1,129 @@
+.framed-content {
+    position: relative;
+    padding: 0 8px;
+}
+
+.framed-content .background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    background-color: #f2f4f5;
+}
+
+.framed-content .background.bottom {
+    bottom: 0;
+    top: auto;
+}
+
+.framed-content .card {
+    margin: 0 auto;
+    padding: 40px 8px;
+    max-width: 1188px;
+    box-shadow: 0px 3px 6px #00000029;
+    position: relative;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.framed-content .card .left {
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.framed-content .card .left .small-title {
+    margin-bottom: 8px;
+    display: block;
+}
+
+.framed-content .card .left .title {
+    margin: 0 0 16px;
+}
+
+.framed-content .card .left .link {
+    transition: color 200ms ease;
+}
+
+.framed-content .card .left .link:hover {
+    color: #5c626c;
+    text-decoration: none;
+}
+
+.framed-content .card .description {
+    margin: 0 0 24px;
+}
+
+.framed-content .card .left .cta a {
+    display: block;
+    width: fit-content;
+}
+
+.framed-content .card .right {
+    display: flex;
+    position: relative;
+    z-index: 1;
+}
+
+.framed-content .card .right .image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    max-width: 558px;
+    margin: 0 auto;
+}
+
+.framed-content .card .graphism {
+    position: absolute;
+    bottom: -140px;
+    left: 2px;
+    width: 1188px;
+    height: 173px;
+}
+
+.framed-content .card .graphism svg {
+    height: 173px;
+    width: 1188px;
+}
+
+.framed-content .hr {
+    width: calc(100% - 16px);
+    margin: 40px auto;
+}
+
+@media (min-width: 768px) {
+    .framed-content {
+        padding: 0 16px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .framed-content {
+        padding: 0 64px;
+    }
+
+    .framed-content .background {
+        height: 344px;
+    }
+
+    .framed-content .card {
+        display: grid;
+        grid-template-columns: 461px auto;
+        grid-template-rows: auto;
+        gap: 120px;
+        padding: 72px 26px;
+    }
+
+    .framed-content .card .left {
+        margin: auto 0;
+    }
+
+    .framed-content .card .graphism {
+        bottom: 0;
+    }
+
+    .framed-content .hr {
+        margin: 72px auto;
+    }
+}

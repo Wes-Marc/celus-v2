@@ -1,0 +1,175 @@
+[
+    {
+        "name": "content",
+        "label": "Content",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "small_title",
+                "label": "Blue title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "validation_error_message": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Small blue title"
+            },
+            {
+                "name": "title",
+                "label": "Title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "validation_error_message": "",
+                "allow_new_line": true,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Heading title"
+            },
+            {
+                "name": "description",
+                "label": "Description",
+                "required": false,
+                "locked": false,
+                "type": "richtext",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum reiciendis provident distinctio, voluptatem consequuntur neque porro eaque doloribus dignissimos vitae consequatur necessitatibus numquam nostrum nobis accusantium sapiente inventore. Eveniet, odit.</p>"
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    },
+    {
+        "name": "carousel",
+        "label": "Carousel",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": 1
+        },
+        "children": [
+            {
+                "name": "media",
+                "label": "Media",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "image",
+                        "label": "Image",
+                        "required": false,
+                        "locked": false,
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "responsive": true,
+                        "resizable": false,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "../../images/grayscale-mountain.png",
+                            "alt": null,
+                            "loading": "lazy"
+                        }
+                    },
+                    {
+                        "name": "object_fit",
+                        "label": "Object fit",
+                        "required": false,
+                        "locked": false,
+                        "display": "select",
+                        "inline_help_text": "Choose how the image resize inside it's container",
+                        "help_text": "",
+                        "choices": [
+                            ["initial", "None"],
+                            ["cover", "Cover"],
+                            ["contain", "Contain"]
+                        ],
+                        "type": "choice",
+                        "placeholder": "",
+                        "default": "initial"
+                    },
+                    {
+                        "name": "add_link",
+                        "label": "Add a link to the image",
+                        "required": false,
+                        "locked": false,
+                        "type": "boolean",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": false
+                    },
+                    {
+                        "name": "link",
+                        "label": "Link to",
+                        "required": false,
+                        "locked": false,
+                        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                        "type": "link",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": {
+                            "url": {
+                                "content_id": null,
+                                "type": "EXTERNAL",
+                                "href": ""
+                            },
+                            "open_in_new_tab": false,
+                            "no_follow": false
+                        },
+                        "visibility": {
+                            "controlling_field_path": "carousel.media.add_link",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        }
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            },
+            {
+                "name": "caption",
+                "label": "Caption",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "name": "text",
+                        "label": "Image caption",
+                        "required": false,
+                        "locked": false,
+                        "type": "richtext",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": "<p>Lorem ipsum dolor <br>sit amet consectetur adipisicing elit.</p>"
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": {}
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    }
+]

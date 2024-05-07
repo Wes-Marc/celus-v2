@@ -1,0 +1,9 @@
+<div class="request_a_demo uk-grid-collapse uk-child-width-1-2@m uk-flex-middle" uk-grid>
+    <div class="uk-background-cover uk-visible@m" style="background-image: url({{ module.image_left.src }});" uk-height-viewport></div>
+    <div class="uk-padding-large">
+        {% form "Request a Demo" label="Celus Request a Demo Form", form_to_use="e491d399-1539-44ec-94a7-bbe652172706" %}
+        <div class="uk-margin-top">
+                {% inline_rich_text field="text" value="{{ module.text }}" %}
+        </div>
+    </div>
+</div>

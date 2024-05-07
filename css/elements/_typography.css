@@ -1,0 +1,355 @@
+/* Local fonts */
+
+/* #region Open Sans */
+/* open-sans-light */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 300;
+    src: url("https://www.celus.io/hubfs/fonts/openSans/OpenSans-Light.woff2") format('woff2');
+    font-display: swap;
+}
+
+/* open-sans-light-italic */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: italic;
+    font-weight: 300;
+    src: url("https://www.celus.io/hubfs/fonts/openSans/OpenSans-LightItalic.woff2") format('woff2');
+    font-display: swap;
+}
+
+/* open-sans-regular - latin */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 400;
+    src: url("https://www.celus.io/hubfs/fonts/openSans/open-sans-v34-latin-regular.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+
+/* open-sans-italic - latin */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: italic;
+    font-weight: 400;
+    src: url("https://www.celus.io/hubfs/fonts/openSans/open-sans-v34-latin-italic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+
+/* open-sans-500 */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 500;
+    src: url("https://www.celus.io/hubfs/fonts/openSans/OpenSans-SemiBold.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+
+/* open-sans-500-italic */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: italic;
+    font-weight: 500;
+    src: url("https://www.celus.io/hubfs/fonts/openSans/OpenSans-SemiBoldItalic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+
+/* open-sans-600 - latin */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 600;
+    src: url("https://www.celus.io/hubfs/fonts/openSans/open-sans-v34-latin-600.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+
+/* open-sans-600italic - latin */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: italic;
+    font-weight: 600;
+    src: url("https://www.celus.io/hubfs/fonts/openSans/open-sans-v34-latin-600italic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+
+/* open-sans-bold */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 700;
+    src: url("https://www.celus.io/hubfs/fonts/openSans/OpenSans-Bold.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+
+/* open-sans-bold-italic */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: italic;
+    font-weight: 700;
+    src: url("https://www.celus.io/hubfs/fonts/openSans/OpenSans-BoldItalic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+
+/* open-sans-extra-bold */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 800;
+    src: url("https://www.celus.io/hubfs/fonts/openSans/OpenSans-ExtraBold.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+
+/* open-sans-extra-bold-italic */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: italic;
+    font-weight: 800;
+    src: url("https://www.celus.io/hubfs/fonts/openSans/OpenSans-ExtraBoldItalic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* #endregion */
+
+/* #region Poppins */
+/* poppins-regular - latin */
+@font-face {
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 400;
+src: url("https://www.celus.io/hubfs/fonts/poppins/poppins-v20-latin-regular.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+font-display: swap;
+}
+/* poppins-italic - latin */
+@font-face {
+font-family: 'Poppins';
+font-style: italic;
+font-weight: 400;
+src: url("https://www.celus.io/hubfs/fonts/poppins/poppins-v20-latin-italic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+font-display: swap;
+}
+/* poppins-500 - latin */
+@font-face {
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 500;
+src: url("https://www.celus.io/hubfs/fonts/poppins/poppins-v20-latin-500.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+font-display: swap;
+}
+/* poppins-500italic - latin */
+@font-face {
+font-family: 'Poppins';
+font-style: italic;
+font-weight: 500;
+src: url("https://www.celus.io/hubfs/fonts/poppins/poppins-v20-latin-500italic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+font-display: swap;
+}
+/* poppins-600 - latin */
+@font-face {
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 600;
+src: url("https://www.celus.io/hubfs/fonts/poppins/poppins-v20-latin-600.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+font-display: swap;
+}
+/* poppins-600italic - latin */
+@font-face {
+font-family: 'Poppins';
+font-style: italic;
+font-weight: 600;
+src: url("https://www.celus.io/hubfs/fonts/poppins/poppins-v20-latin-600italic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+font-display: swap;
+}
+/* #endregion */
+
+/* #region Roboto */
+/* roboto-100 - latin */
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100;
+    src: url("https://www.celus.io/hubfs/fonts/roboto/roboto-v30-latin-100.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* roboto-100italic - latin */
+@font-face {
+    font-family: 'Roboto';
+    font-style: italic;
+    font-weight: 100;
+    src: url("https://www.celus.io/hubfs/fonts/roboto/roboto-v30-latin-100italic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* roboto-300 - latin */
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 300;
+    src: url("https://www.celus.io/hubfs/fonts/roboto/roboto-v30-latin-300.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* roboto-300italic - latin */
+@font-face {
+    font-family: 'Roboto';
+    font-style: italic;
+    font-weight: 300;
+    src: url("https://www.celus.io/hubfs/fonts/roboto/roboto-v30-latin-300italic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* roboto-regular - latin */
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    src: url("https://www.celus.io/hubfs/fonts/roboto/roboto-v30-latin-regular.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* roboto-italic - latin */
+@font-face {
+    font-family: 'Roboto';
+    font-style: italic;
+    font-weight: 400;
+    src: url("https://www.celus.io/hubfs/fonts/roboto/roboto-v30-latin-italic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* roboto-500 - latin */
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    src: url("https://www.celus.io/hubfs/fonts/roboto/roboto-v30-latin-500.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* roboto-500italic - latin */
+@font-face {
+    font-family: 'Roboto';
+    font-style: italic;
+    font-weight: 500;
+    src: url("https://www.celus.io/hubfs/fonts/roboto/roboto-v30-latin-500italic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* roboto-700 - latin */
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    src: url("https://www.celus.io/hubfs/fonts/roboto/roboto-v30-latin-700.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* roboto-700italic - latin */
+@font-face {
+    font-family: 'Roboto';
+    font-style: italic;
+    font-weight: 700;
+    src: url("https://www.celus.io/hubfs/fonts/roboto/roboto-v30-latin-700italic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* roboto-900 - latin */
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 900;
+    src: url("https://www.celus.io/hubfs/fonts/roboto/roboto-v30-latin-900.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* roboto-900italic - latin */
+@font-face {
+    font-family: 'Roboto';
+    font-style: italic;
+    font-weight: 900;
+    src: url("https://www.celus.io/hubfs/fonts/roboto/roboto-v30-latin-900italic.woff2") format('woff2'); /* Chrome 26+, Opera 23+, Firefox 39+ */
+    font-display: swap;
+}
+/* #endregion */
+
+/* General styles */
+body {
+    line-height: 1.375; /* 22px */
+    overflow-wrap: break-word;
+}
+
+/* Headings */
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0 0 1.375rem; /* 22px */
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 3.6rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 3rem;
+}
+
+h3 {
+    font-size: 2.125rem;
+    font-weight: 700;
+    line-height: 2.55rem;
+}
+
+h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.8rem;
+}
+
+h5 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+}
+
+h6 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35rem;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+        line-height: 1.1;
+    }
+
+    h2 {
+        font-size: 2rem;
+        line-height: 1.1;
+    }
+
+    h3 {
+        font-size: 1.75rem;
+        line-height: 1.1;
+    }
+
+    h4 {
+        font-size: 1.5rem;
+        line-height: 1.1;
+    }
+
+    h5 {
+        font-size: 1.3125rem;
+        line-height: 1.1;
+    }
+
+    h6 {
+        font-size: 1.125rem;
+        line-height: 1.1;
+    }
+}
+
+/* Paragraphs */
+
+p {
+    font-size: 1rem;
+    font-weight: 400;
+    margin: 0 0 1.375rem;
+}
+
+/* Ancors */
+
+a {
+    cursor: pointer;
+}

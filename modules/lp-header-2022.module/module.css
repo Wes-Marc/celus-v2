@@ -1,0 +1,116 @@
+/* #region Language Switcher Helpers */
+.inactive-link {
+    pointer-events: none;
+}
+
+span[data-class="inactive-cursor"] {
+    cursor: not-allowed;
+}
+/* #endregion */
+
+.header-content {
+    align-items: center;
+    color: var(--blue-900);
+    display: flex;
+    height: 5.5rem;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.header-content .left .logo .vector {
+    width: 140px;
+    height: 40px;
+}
+
+.header-content .left .logo .vector svg {
+    width: 140px;
+    height: 40px;
+}
+
+.header-content .left .logo .vector svg .logo-b,
+.header-content .left .logo .vector svg .logo-d {
+    transition: fill 0.2s ease-in-out;
+}
+
+.header-content .right {
+    display: flex;
+}
+
+.header-content .right .login {
+    width: 40px;
+    height: 40px;
+}
+
+.header-content .right .login:not(:last-child) {
+    margin-right: 16px;
+}
+
+.header-content .right .login .vector {
+    width: 32px;
+    height: 32px;
+    margin: 4px;
+    position: relative;
+}
+
+.header-content .right .login .vector svg {
+    width: 100%;
+    height: 100%;
+}
+
+.header-content .right .login .vector::before,
+.header-content .right .login .vector::after {
+    content: " ";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transition: box-shadow 0.2s ease;
+}
+
+.header-content .right .login:hover .vector::before {
+    box-shadow: #00000029 0 3px 6px;
+}
+
+.header-content .right .login:hover .vector::after {
+    z-index: -1;
+    background-color: #fff;
+}
+
+.header-content .language-switcher {
+    display: flex;
+    align-items: center;
+}
+
+.header-content .language-switcher .option a {
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 300;
+}
+
+.header-content .language-switcher .option.active a {
+    font-weight: 900;
+}
+
+.header-content .language-switcher .language-divider {
+    margin: 0 8px;
+    width: 1px;
+    height: 25px;
+    margin: 0 8px;
+}
+
+@media (min-width: 1200px) {
+    .header-content {
+        justify-content: flex-start;
+    }
+
+    .header-content .left {
+        margin-right: 48px;
+    }
+
+    .header-content .right {
+        margin-left: auto;
+    }
+}

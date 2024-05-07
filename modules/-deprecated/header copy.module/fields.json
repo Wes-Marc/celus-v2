@@ -1,0 +1,564 @@
+[
+    {
+        "id": "8cdad50a-5100-8ae7-9b3e-dcd5778ec91e",
+        "name": "navigation",
+        "label": "Navigation",
+        "required": false,
+        "locked": true,
+        "occurrence": {
+            "min": null,
+            "max": null,
+            "sorting_label_field": "5d0f5049-82c8-8d4f-deb7-4b4d97cd21c8",
+            "default": 5
+        },
+        "children": [
+            {
+                "id": "5d0f5049-82c8-8d4f-deb7-4b4d97cd21c8",
+                "name": "nav_name",
+                "label": "Name",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Name"
+            },
+            {
+                "id": "fdc3ecb1-40ed-f2a7-eee0-660b65f29ab4",
+                "name": "url",
+                "label": "URL",
+                "required": false,
+                "locked": false,
+                "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                "type": "url",
+                "default": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                }
+            },
+            {
+                "id": "fc6bc57b-549b-ccee-06d9-1112158dbe46",
+                "name": "mega_menu_active",
+                "label": "Mega Menu Active",
+                "required": false,
+                "locked": false,
+                "display": "checkbox",
+                "type": "boolean",
+                "default": true
+            },
+            {
+                "id": "63b84a01-9e69-0967-6c0a-952491eb1ec6",
+                "name": "mega_menu",
+                "label": "Mega Menu",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": null,
+                    "sorting_label_field": "1859122d-2d71-e7f2-2d50-bc4b8cffba06",
+                    "default": 3
+                },
+                "visibility": {
+                    "controlling_field": "fc6bc57b-549b-ccee-06d9-1112158dbe46",
+                    "controlling_value_regex": "true",
+                    "operator": "EQUAL",
+                    "access": null,
+                    "hidden_subfields": null
+                },
+                "children": [
+                    {
+                        "id": "1859122d-2d71-e7f2-2d50-bc4b8cffba06",
+                        "name": "menu_name",
+                        "label": "Name",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "name"
+                    },
+                    {
+                        "id": "26c09844-d183-cf39-df37-6cda0848df48",
+                        "name": "description",
+                        "label": "Description",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "description"
+                    },
+                    {
+                        "id": "f2ffc546-4fb2-a409-57dc-f6ded911b067",
+                        "name": "image",
+                        "label": "Image",
+                        "required": false,
+                        "locked": false,
+                        "responsive": true,
+                        "resizable": true,
+                        "show_loading": false,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        }
+                    },
+                    {
+                        "id": "ef0ebee5-bb2e-ed91-e8bf-d26953e5a432",
+                        "name": "url",
+                        "label": "URL",
+                        "required": false,
+                        "locked": false,
+                        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+                        "type": "url",
+                        "default": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ]
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": [
+            {
+                "nav_name": "Name",
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                },
+                "mega_menu_active": true,
+                "mega_menu": [
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ]
+            },
+            {
+                "nav_name": "Name",
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                },
+                "mega_menu_active": true,
+                "mega_menu": [
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ]
+            },
+            {
+                "nav_name": "Name",
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                },
+                "mega_menu_active": true,
+                "mega_menu": [
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ]
+            },
+            {
+                "nav_name": "Name",
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                },
+                "mega_menu_active": true,
+                "mega_menu": [
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ]
+            },
+            {
+                "nav_name": "Name",
+                "url": {
+                    "content_id": null,
+                    "href": "",
+                    "type": "EXTERNAL"
+                },
+                "mega_menu_active": true,
+                "mega_menu": [
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    },
+                    {
+                        "menu_name": "name",
+                        "description": "description",
+                        "image": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96
+                        },
+                        "url": {
+                            "content_id": null,
+                            "href": "",
+                            "type": "EXTERNAL"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "80aa8928-c87a-bcd8-2407-f2562c92c6ec",
+        "name": "cta_header_desktop",
+        "label": "cta_header_desktop",
+        "required": false,
+        "locked": true,
+        "type": "cta",
+        "default": "6d878d2d-0611-43ab-8870-b8f580397c84"
+    },
+    {
+        "id": "b6776dcd-7daa-9e76-52b0-a4339831b96f",
+        "name": "background_color",
+        "label": "Background color",
+        "required": false,
+        "locked": true,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": false
+    },
+    {
+        "id": "59ce77e7-9935-bbc8-bed0-c2ad35e3e228",
+        "name": "cta_header_mobile",
+        "label": "cta header mobile",
+        "required": false,
+        "locked": true,
+        "type": "cta",
+        "default": "a5d07af7-358e-4a3f-bb99-b4371163d6e5"
+    },
+    {
+        "id": "a839b9d4-1369-356b-f505-4ee1be6a672d",
+        "name": "home_url",
+        "label": "Home url",
+        "required": false,
+        "locked": true,
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG"],
+        "type": "url",
+        "default": {
+            "content_id": null,
+            "href": "",
+            "type": "EXTERNAL"
+        }
+    }
+]

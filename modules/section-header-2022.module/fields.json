@@ -1,0 +1,101 @@
+[
+    {
+        "name": "small_title",
+        "label": "Small title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Solutions"
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "required": true,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "We understand your challenges"
+    },
+    {
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "With our extensive expertise across industries, we know how to tackle even the most difficult challenges."
+    },
+    {
+        "name": "h1",
+        "label": "Should the title be the page's H1 tag?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Every page must have one and only one H1 tag for SEO purposes. Usually the H1 is contained in the page's first module. Avoid checking this field if you are not sure.",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "text_align",
+        "label": "Text align",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+            ["center", "Center"],
+            ["left", "Left"]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "center"
+    },
+    {
+        "id": "add_id",
+        "name": "add_id",
+        "label": "Set id to the section?",
+        "required": false,
+        "locked": false,
+        "display": "toggle",
+        "type": "boolean",
+        "inline_help_text": "Set an id to the section for in-page navigation.",
+        "help_text": "",
+        "default": false
+    },
+    {
+        "name": "section_id",
+        "label": "Section id:",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "visibility": {
+            "controlling_field": "add_id",
+            "controlling_value_regex": "true",
+            "operator": "EQUAL"
+        },
+        "default": null
+    }
+]

@@ -1,0 +1,15 @@
+.logo-banner .logo-wrapper {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.logo-banner .logo-wrapper svg {
+    max-height: 60px;
+}
+
+.logo-banner .richtext {
+    font-size: 30px;
+    line-height: 36px;
+    color: #ffffff;
+    text-align: center;
+}

@@ -1,0 +1,472 @@
+[
+    {
+        "id": "4854e4c2-2cf3-3f6f-725e-80bcf5df3dd4",
+        "name": "logo_img",
+        "label": "logo img",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20-%20SMALL.svg",
+            "alt": "Logo Supernova - SMALL",
+            "loading": "lazy",
+            "width": 132,
+            "height": 30,
+            "max_width": 132,
+            "max_height": 30
+        }
+    },
+    {
+        "id": "10fbc82e-4929-9b56-1d8c-5f9ead7093b7",
+        "name": "blue_cylinder_box",
+        "label": "Cylinder boxes",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "028d88f3-8bea-4e34-656f-d1c1727d298c",
+                "name": "first",
+                "label": "Blue First",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "id": "22f7d1ff-0050-766b-dede-5146b852fa58",
+                        "name": "heading",
+                        "label": "heading",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Customer managed module library (Cubos)"
+                    },
+                    {
+                        "id": "391a54fd-e4ec-ea84-c099-eabfb071c227",
+                        "name": "description",
+                        "label": "Description",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+                    },
+                    {
+                        "id": "19482865-325f-7459-1ca4-8ef69d617170",
+                        "name": "logo",
+                        "label": "logo",
+                        "required": false,
+                        "locked": false,
+                        "responsive": true,
+                        "resizable": true,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20-%20SMALL.svg",
+                            "alt": "Logo Supernova - SMALL",
+                            "loading": "lazy",
+                            "width": 132,
+                            "height": 30,
+                            "max_width": 132,
+                            "max_height": 30
+                        }
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": {
+                    "heading": "Customer managed module library (Cubos)",
+                    "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process.",
+                    "logo": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20-%20SMALL.svg",
+                        "alt": "Logo Supernova - SMALL",
+                        "loading": "lazy",
+                        "width": 132,
+                        "height": 30,
+                        "max_width": 132,
+                        "max_height": 30
+                    }
+                }
+            },
+            {
+                "id": "c3184a56-a72e-afb2-9373-ab635327b916",
+                "name": "second",
+                "label": "Blue Second",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "id": "44d376e7-0868-84d1-c903-946617430749",
+                        "name": "heading",
+                        "label": "heading",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Customer manage component library"
+                    },
+                    {
+                        "id": "09868fa0-ebfc-154b-bd51-b5fb65e55732",
+                        "name": "description",
+                        "label": "Description",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process"
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": {
+                    "heading": "Customer manage component library",
+                    "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process"
+                }
+            },
+            {
+                "id": "575feb54-1720-6444-132f-61148a8af879",
+                "name": "third",
+                "label": "Gray Third",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "id": "146787e9-50c9-16af-d221-b25aedcd8a2b",
+                        "name": "heading",
+                        "label": "heading",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "External Databases"
+                    },
+                    {
+                        "id": "e708cea3-eda7-1870-c0bb-7279199fb08f",
+                        "name": "description",
+                        "label": "Description",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process"
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": {
+                    "heading": "External Databases",
+                    "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process"
+                }
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "first": {
+                "heading": "Customer managed module library (Cubos)",
+                "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process.",
+                "logo": {
+                    "size_type": "auto",
+                    "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20-%20SMALL.svg",
+                    "alt": "Logo Supernova - SMALL",
+                    "loading": "lazy",
+                    "width": 132,
+                    "height": 30,
+                    "max_width": 132,
+                    "max_height": 30
+                }
+            },
+            "second": {
+                "heading": "Customer manage component library",
+                "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process"
+            },
+            "third": {
+                "heading": "External Databases",
+                "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process"
+            }
+        }
+    },
+    {
+        "id": "9fb7c0bd-8930-2144-5e53-fabff752e36a",
+        "name": "gray_arrow",
+        "label": "Gray Arrow",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "8aa42b34-aa29-bbaf-b22b-835b69b46513",
+                "name": "title",
+                "label": "Title",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Managed BOM"
+            },
+            {
+                "id": "c8667d8b-2695-88ca-fe57-cf59c9045255",
+                "name": "subtitle",
+                "label": "Subtitle",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "BOMs of existing and currently produced projects to enable full traceability"
+            },
+            {
+                "id": "db58f3a2-51f8-9fdc-e443-a1ce8ee4f102",
+                "name": "description",
+                "label": "Description",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "ignificant boost of capability - bringing higher capability to every step of the electronics engineering process.                    Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "title": "Managed BOM",
+            "subtitle": "BOMs of existing and currently produced projects to enable full traceability",
+            "description": "ignificant boost of capability - bringing higher capability to every step of the electronics engineering process.                    Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+        }
+    },
+    {
+        "id": "a949a117-e9f5-746c-ec2b-2a8b03151776",
+        "name": "green_box",
+        "label": "Green Boxes",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "14d3ed90-187a-7391-16d2-7322cce91124",
+                "name": "Green_box",
+                "label": "Green Box",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": 5,
+                    "max": 5,
+                    "sorting_label_field": null,
+                    "default": 5
+                },
+                "children": [
+                    {
+                        "id": "750e2dd3-1e66-9d9d-58a9-3177f14db74a",
+                        "name": "heading",
+                        "label": "Heading",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Purchasing"
+                    },
+                    {
+                        "id": "fa6acee6-774a-4177-d9f5-b40cde493812",
+                        "name": "description",
+                        "label": "Description",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "heading": "Purchasing",
+                        "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+                    },
+                    {
+                        "heading": "Purchasing",
+                        "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+                    },
+                    {
+                        "heading": "Purchasing",
+                        "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+                    },
+                    {
+                        "heading": "Purchasing",
+                        "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+                    },
+                    {
+                        "heading": "Purchasing",
+                        "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+                    }
+                ]
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "Green_box": [
+                {
+                    "heading": "Purchasing",
+                    "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+                },
+                {
+                    "heading": "Purchasing",
+                    "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+                },
+                {
+                    "heading": "Purchasing",
+                    "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+                },
+                {
+                    "heading": "Purchasing",
+                    "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+                },
+                {
+                    "heading": "Purchasing",
+                    "description": "Significant boost of capability - bringing higher capability to every step of the electronics engineering process."
+                }
+            ]
+        }
+    },
+    {
+        "id": "f0124b40-dfc8-e347-023d-f1aeb6441b01",
+        "name": "cylinder_mobile_image",
+        "label": "Cylinder Mobile Image",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "f85537c2-eae8-6334-5d6e-79c0dc10daba",
+                "name": "spacing",
+                "label": "Spacing",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "id": "fc013c28-322e-e909-4e57-e20df28eb60c",
+                        "name": "top_spacing",
+                        "label": "Top Spacing",
+                        "required": false,
+                        "locked": false,
+                        "display": "slider",
+                        "max": 200,
+                        "step": 10,
+                        "type": "number",
+                        "default": 30
+                    },
+                    {
+                        "id": "76c1fe77-7c62-c799-28aa-617ea6c69584",
+                        "name": "bottom_spacing",
+                        "label": "Bottom Spacing",
+                        "required": false,
+                        "locked": false,
+                        "display": "slider",
+                        "max": 200,
+                        "step": 10,
+                        "type": "number",
+                        "default": 30
+                    },
+                    {
+                        "id": "f7012b5d-2e0e-f169-6e7d-95d9f153b36e",
+                        "name": "left_spacing",
+                        "label": "Left Spacing",
+                        "required": false,
+                        "locked": false,
+                        "display": "slider",
+                        "max": 200,
+                        "step": 10,
+                        "type": "number",
+                        "default": 30
+                    },
+                    {
+                        "id": "add01994-0de7-9907-a337-f6d9054d3d97",
+                        "name": "right_spacing",
+                        "label": "Right Spacing",
+                        "required": false,
+                        "locked": false,
+                        "display": "slider",
+                        "max": 200,
+                        "step": 10,
+                        "type": "number",
+                        "default": 30
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": {
+                    "top_spacing": 30,
+                    "bottom_spacing": 30,
+                    "left_spacing": 30,
+                    "right_spacing": 30
+                }
+            },
+            {
+                "id": "a95505fa-89fa-46b9-6f1c-23bd075952a3",
+                "name": "image",
+                "label": "Image",
+                "required": false,
+                "locked": false,
+                "responsive": true,
+                "resizable": true,
+                "show_loading": true,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "lazy"
+                }
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "spacing": {
+                "top_spacing": 30,
+                "bottom_spacing": 30,
+                "left_spacing": 30,
+                "right_spacing": 30
+            },
+            "image": {
+                "size_type": "auto",
+                "src": "",
+                "alt": null,
+                "loading": "lazy"
+            }
+        }
+    }
+]

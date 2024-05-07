@@ -1,0 +1,56 @@
+<div class="custom-list">
+
+
+	{% inline_text field="list" value="" %}
+
+  <!--  First Box  -->
+  <div class="box">
+      <div class="heading">
+          {{ module.first_row.heading }}
+      </div>
+        <div class="list">
+        {% for item in module.first_row.lists %}
+          <duv class="pointer">
+            <img loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg" alt="Checked icon" />
+             <p>{{ item.list }}</p>
+          </duv>
+        {% endfor %}      
+        </div>
+  </div>
+  
+  <!--  Second Box  --> 
+   <div class="box arrow-box">
+      <div class="heading half">
+        {{ module.second_row.heading }}
+      </div>
+       <div class="heading half">
+         {{ module.second_row.heading_two }}
+      </div>
+      <div class="list">
+      {% for item in module.second_row.lists %}
+          <duv class="pointer">
+            <img src="https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg" alt="Checked icon" />
+             <p>{{ item.list }}</p>
+          </duv>
+      {% endfor %}
+      </div>
+  </div>
+  
+  {% inline_text field="third_row.heading" value="" %}
+
+  <!--  Third Box  -->
+   <div class="box arrow-box">
+      <div class="heading">
+        {{ module.third_row.heading }}
+      </div>
+      <div class="list">
+      {% for item in module.third_row.lists %}
+        <duv class="pointer">
+          <img src="https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Icon%20Check.svg" alt="Checked icon" />
+           <p>{{ item.list }}</p>
+        </duv>
+      {% endfor %}
+  
+      </div>
+  </div>
+</div>

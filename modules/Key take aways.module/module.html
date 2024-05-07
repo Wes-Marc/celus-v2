@@ -1,0 +1,15 @@
+<div class="key-container">
+  {% for item in module.key_text %}
+  <div class="key-wrapper">
+    <div class="key-icon">
+      <svg width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M33.04 13.605a1.503 1.503 0 00-2.049.54L21.4 30.765l-5.367-4.95a1.502 1.502 0 00-2.121-.06 1.493 1.493 0 00-.069 2.115L20.7 34.2a1.5 1.5 0 002.12.06c.183-.165 10.77-18.615 10.77-18.615a1.491 1.491 0 00-.55-2.04zM24 45C12.402 45 3 35.595 3 24S12.402 3 24 3s21 9.405 21 21-9.402 21-21 21zm0-45C10.746 0 0 10.74 0 24s10.746 24 24 24 24-10.74 24-24S37.254 0 24 0z" fill="#fff"/>
+  </svg>
+    </div>
+    <div class="key-text">
+      {% inline_text field="key_text" value="{{ item }}" %}
+    </div>
+  </div>
+  {% endfor %}
+
+</div>

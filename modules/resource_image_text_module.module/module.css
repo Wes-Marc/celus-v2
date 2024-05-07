@@ -1,0 +1,30 @@
+.celus-resource_image_text {
+    margin-top: 60px;
+    margin-bottom: 120px;
+}
+
+.celus-resource_image_text h2 {
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+.celus-resource_image_text .resource-title {
+    color: inherit;
+    transition: color 200ms ease;
+    word-wrap: break-word;
+}
+
+.celus-resource_image_text .resource-title:hover {
+    text-decoration: none;
+    color: #004c97;
+}
+
+.celus-resource_image_text p {
+    font-size: 20px;
+}
+
+@media screen and (min-width: 768px) {
+    .resources_featured_content {
+        padding-left: 24px;
+    }
+}

@@ -1,0 +1,308 @@
+[
+    {
+        "id": "9c269534-a22f-7556-7b8d-14409ae62df8",
+        "name": "top_section",
+        "label": "Top section",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "c04ffa97-9118-32ad-871e-1726c5c4a583",
+                "name": "items_column",
+                "label": "Items column",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": 2,
+                    "sorting_label_field": null,
+                    "default": 2
+                },
+                "children": [
+                    {
+                        "id": "f7d61ede-fc1e-7724-6df2-f0f2947f0c1f",
+                        "name": "icon",
+                        "label": "Icon",
+                        "required": false,
+                        "locked": false,
+                        "responsive": true,
+                        "resizable": false,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96,
+                            "loading": "lazy"
+                        }
+                    },
+                    {
+                        "id": "ea6a6edd-481c-0226-3733-2a0a21cd494f",
+                        "name": "title",
+                        "label": "Title",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Complexity - reach new levels of electronics engineering"
+                    },
+                    {
+                        "id": "52185a42-fcba-c795-1e8c-da1b12551dab",
+                        "name": "text_field",
+                        "label": "Text",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "The CELUS Engineering Platform allows you to focus on a holistic approach to reduce the complexity in your development process."
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96,
+                            "loading": "lazy"
+                        },
+                        "title": "Complexity - reach new levels of electronics engineering",
+                        "text_field": "The CELUS Engineering Platform allows you to focus on a holistic approach to reduce the complexity in your development process."
+                    },
+                    {
+                        "icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96,
+                            "loading": "lazy"
+                        },
+                        "title": "Complexity - reach new levels of electronics engineering",
+                        "text_field": "The CELUS Engineering Platform allows you to focus on a holistic approach to reduce the complexity in your development process."
+                    }
+                ]
+            },
+            {
+                "id": "a79e9cc5-f507-13bc-2f6b-f0fcc6de5509",
+                "name": "color_field",
+                "label": "Background color",
+                "required": false,
+                "locked": false,
+                "type": "color",
+                "default": {
+                    "color": "#004C97",
+                    "opacity": 100
+                }
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "items_column": [
+                {
+                    "icon": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                        "alt": "Icon Complexity",
+                        "width": 96,
+                        "height": 96,
+                        "max_width": 96,
+                        "max_height": 96,
+                        "loading": "lazy"
+                    },
+                    "title": "Complexity - reach new levels of electronics engineering",
+                    "text_field": "The CELUS Engineering Platform allows you to focus on a holistic approach to reduce the complexity in your development process."
+                },
+                {
+                    "icon": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                        "alt": "Icon Complexity",
+                        "width": 96,
+                        "height": 96,
+                        "max_width": 96,
+                        "max_height": 96,
+                        "loading": "lazy"
+                    },
+                    "title": "Complexity - reach new levels of electronics engineering",
+                    "text_field": "The CELUS Engineering Platform allows you to focus on a holistic approach to reduce the complexity in your development process."
+                }
+            ],
+            "color_field": {
+                "color": "#004C97",
+                "opacity": 100
+            }
+        }
+    },
+    {
+        "id": "5d9167f9-75e3-16f5-0c30-a347c873fb8c",
+        "name": "bottom_section",
+        "label": "Bottom section",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "fefc5bec-787b-5bc3-2e84-f8e37af21514",
+                "name": "items_column",
+                "label": "Items column",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": 2,
+                    "sorting_label_field": null,
+                    "default": 2
+                },
+                "children": [
+                    {
+                        "id": "ccfee54d-f92b-9623-490e-b66bc82c2c70",
+                        "name": "icon",
+                        "label": "Icon",
+                        "required": false,
+                        "locked": false,
+                        "responsive": true,
+                        "resizable": false,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96,
+                            "loading": "lazy"
+                        }
+                    },
+                    {
+                        "id": "8a067758-fee4-66c4-a822-d7b8dd37a192",
+                        "name": "title",
+                        "label": "Title",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Complexity - reach new levels of electronics engineering"
+                    },
+                    {
+                        "id": "961251a0-ca19-966a-d136-863dfbf0fff5",
+                        "name": "text_field",
+                        "label": "Text",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "The CELUS Engineering Platform allows you to focus on a holistic approach to reduce the complexity in your development process."
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96,
+                            "loading": "lazy"
+                        },
+                        "title": "Complexity - reach new levels of electronics engineering",
+                        "text_field": "The CELUS Engineering Platform allows you to focus on a holistic approach to reduce the complexity in your development process."
+                    },
+                    {
+                        "icon": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                            "alt": "Icon Complexity",
+                            "width": 96,
+                            "height": 96,
+                            "max_width": 96,
+                            "max_height": 96,
+                            "loading": "lazy"
+                        },
+                        "title": "Complexity - reach new levels of electronics engineering",
+                        "text_field": "The CELUS Engineering Platform allows you to focus on a holistic approach to reduce the complexity in your development process."
+                    }
+                ]
+            },
+            {
+                "id": "32329ffe-3e52-1dc6-eb4c-5adfe71dd177",
+                "name": "color_field",
+                "label": "Background color",
+                "required": false,
+                "locked": false,
+                "type": "color",
+                "default": {
+                    "color": "#002850",
+                    "opacity": 100
+                }
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "items_column": [
+                {
+                    "icon": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                        "alt": "Icon Complexity",
+                        "width": 96,
+                        "height": 96,
+                        "max_width": 96,
+                        "max_height": 96,
+                        "loading": "lazy"
+                    },
+                    "title": "Complexity - reach new levels of electronics engineering",
+                    "text_field": "The CELUS Engineering Platform allows you to focus on a holistic approach to reduce the complexity in your development process."
+                },
+                {
+                    "icon": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent30.net/hubfs/8479636/Icon%20Complexity.svg",
+                        "alt": "Icon Complexity",
+                        "width": 96,
+                        "height": 96,
+                        "max_width": 96,
+                        "max_height": 96,
+                        "loading": "lazy"
+                    },
+                    "title": "Complexity - reach new levels of electronics engineering",
+                    "text_field": "The CELUS Engineering Platform allows you to focus on a holistic approach to reduce the complexity in your development process."
+                }
+            ],
+            "color_field": {
+                "color": "#002850",
+                "opacity": 100
+            }
+        }
+    }
+]

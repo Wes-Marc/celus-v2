@@ -1,0 +1,116 @@
+[
+    {
+        "name": "grid_layout",
+        "label": "Grid layout",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+            ["grid__3-by-3", "3/3"],
+            ["grid__3-by-4", "3/4"],
+            ["grid__4-by-4", "4/4"]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "grid__3-by-4"
+    },
+    {
+        "id": "73221594-7e48-ee13-38d4-73e554d8117b",
+        "name": "team_members",
+        "label": "Team Members",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": "7c24e673-90e7-6585-b7b3-3215b0415110",
+            "default": 1
+        },
+        "children": [
+            {
+                "id": "1fd7726f-0b9e-57b5-1d3f-f1d9e9d83f25",
+                "name": "desigination",
+                "label": "Designation",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text"
+            },
+            {
+                "id": "d4c35633-6300-203e-4af1-30a469bab341",
+                "name": "member_name",
+                "label": "Name",
+                "required": true,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text"
+            },
+            {
+                "id": "7c24e673-90e7-6585-b7b3-3215b0415110",
+                "name": "image_field",
+                "label": "Image",
+                "required": true,
+                "locked": false,
+                "responsive": true,
+                "resizable": false,
+                "help_text": "Optimal size: 235x238",
+                "show_loading": true,
+                "type": "image",
+                "default": {
+                    "size_type": "auto",
+                    "src": "",
+                    "alt": null,
+                    "loading": "lazy"
+                }
+            },
+            {
+                "name": "linkedin_link",
+                "label": "Linkedin Link",
+                "required": false,
+                "locked": false,
+                "supported_types": ["EXTERNAL"],
+                "type": "text",
+                "inline_help_text": "",
+                "help_text": ""
+            },
+            {
+                "name": "twitter_link",
+                "label": "Twitter Link",
+                "required": false,
+                "locked": false,
+                "supported_types": ["EXTERNAL"],
+                "type": "text",
+                "inline_help_text": "",
+                "help_text": ""
+            },
+            {
+                "name": "email_address",
+                "label": "Email Address",
+                "required": false,
+                "locked": false,
+                "type": "text",
+                "inline_help_text": "",
+                "help_text": ""
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group"
+    },
+    {
+        "name": "hr",
+        "label": "Show Horizontal line",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Show horizontal rule at the end of the module",
+        "help_text": "",
+        "default": false
+    }
+]

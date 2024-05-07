@@ -1,0 +1,54 @@
+<div>
+    <div uk-height-viewport class="uk-background-cover uk-background-norepeat uk-flex uk-flex-column" style="z-index:-1;background-image:url({{ module.background_image.src }})">
+        <div class="start uk-padding@s uk-flex uk-flex-column uk-flex-center {% if !module.enable_image %} uk-margin-auto-top uk-margin-auto-bottom {% else %} margin-with-image {% endif %} uk-text-left@m uk-text-center">
+            <div class="heading_wrapper uk-text-center uk-width-1-1">
+                {% if module.optional_title %}
+                    <h3 class="color-grayscale-white">
+                        {{ module.title_optional }}
+                    </h3>
+                    <hr style="border-color:white">
+                {% endif %}
+            </div>
+            <div class="uk-child-width-1-2@m uk-width-1-1 " uk-grid style="padding: 0 20px;">
+                <h1 class="start_title color-grayscale-white uk-margin-medium-top@m start-title uk-text-right@m">
+                    {% inline_text field="title" value="{{ module.title }}" %}
+                </h1>
+                <div class="uk-flex uk-flex-column  uk-flex-center uk-margin-medium-top@s uk-margin-auto  " >
+                    <div class="uk-flex-start color-grayscale-white uk-text-left@m uk-width-1-1 uk-text-center  start-right" >
+                        <div class="body-text-1">
+                            {{ module.text }}
+                        </div>
+                    </div>
+                    <div class="uk-flex uk-margin-small uk-flex-wrap uk-margin-auto uk-margin-remove-left@m uk-margin-remove-right@m">
+                        <div class="first_button uk-margin">
+                        {% cta guid="{{ module.cta_first }}" %}
+                        </div>
+                        <div class="second-cta">
+                        {% cta guid="{{ module.cta_second }}" %}        
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="blurred_section uk-text-center uk-padding uk-width-1-1 uk-margin-auto-top {% if !module.enable_blurred_section %} uk-hidden {% endif %}">
+            <h3 class=" uk-flex uk-flex-center uk-margin-auto section-maximum-width uk-text-center color-grayscale-white">  
+                {% inline_text field="blurred_title" value="{{ module.blurred_title }}" %}
+            </h3>
+            <div class="uk-flex uk-flex-center uk-margin-auto section-maximum-width color-grayscale-white">
+                {% inline_rich_text field="blurred_text" value="{{ module.blurred_text }}" %}
+            </div>
+        </div>
+        {% if module.enable_image %}
+            <div class="uk-text-center uk-width-1-1">
+                {% if module.image_link.url.href %}
+                    <a href="{{ module.image_link.url.href }}" {% if module.image_link.open_in_new_tab %}target="_blank"{% endif %} {% if module.image_link.no_follow %}rel="nofollow"{% endif %}>
+                        <img width="316" height="300"class="hero-bottom-image" src="{{ module.image.src}}" alt="{{ module.image.alt }}">
+                    </a>
+                {% else %}
+                    <img width="316" height="300" class="hero-bottom-image" src="{{ module.image.src}}" alt="{{ module.image.alt }}">
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>

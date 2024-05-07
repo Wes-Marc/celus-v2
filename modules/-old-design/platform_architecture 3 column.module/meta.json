@@ -1,0 +1,7 @@
+{
+    "global": false,
+    "host_template_types": ["PAGE", "BLOG_POST", "BLOG_LISTING"],
+    "module_id": 50384625202,
+    "is_available_for_new_content": false,
+    "label": "[OLD DESIGN] Platform Architecture - 3 columns"
+}

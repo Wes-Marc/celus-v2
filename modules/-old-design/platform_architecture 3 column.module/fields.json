@@ -1,0 +1,453 @@
+[
+    {
+        "id": "afc4b4a5-7f3d-59da-de37-580a2e837301",
+        "name": "first_row",
+        "label": "First Row",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "db53b2dc-eecf-4317-4150-5eb4c7e1d106",
+                "name": "heading",
+                "label": "Heading",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Hardware design automation"
+            },
+            {
+                "id": "c7cb4619-dbd3-3bcb-b9fc-47f3bccc4e0e",
+                "name": "lists",
+                "label": "Lists",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": 3,
+                    "sorting_label_field": null,
+                    "default": 2
+                },
+                "children": [
+                    {
+                        "id": "b1ce61db-a93a-7b8d-cdfe-a968ce5a9c56",
+                        "name": "list",
+                        "label": "List",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Integrated into the engineering process"
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "list": "Integrated into the engineering process"
+                    },
+                    {
+                        "list": "Integrated into the engineering process"
+                    }
+                ]
+            },
+            {
+                "id": "fd92aaf1-b21d-2cb4-2c8c-b60adc688f68",
+                "name": "logo_1",
+                "label": "logo settings",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "id": "4064fc8a-9b48-f6e2-5892-2c35736cad58",
+                        "name": "logo_1",
+                        "label": "logo",
+                        "required": false,
+                        "locked": false,
+                        "responsive": true,
+                        "resizable": true,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20White.svg",
+                            "alt": "Logo Supernova White",
+                            "loading": "lazy",
+                            "width": 145,
+                            "height": 33,
+                            "max_width": 145,
+                            "max_height": 33
+                        }
+                    },
+                    {
+                        "id": "5f0e4e54-6eea-e31c-4fc8-262578e3ba25",
+                        "name": "bg_color",
+                        "label": "BG color",
+                        "required": false,
+                        "locked": false,
+                        "display": "select",
+                        "choices": [
+                            ["#1A4E92", "Blue"],
+                            ["#08A39F", "Cyan"]
+                        ],
+                        "type": "choice",
+                        "default": "#1A4E92"
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": {
+                    "logo_1": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20White.svg",
+                        "alt": "Logo Supernova White",
+                        "loading": "lazy",
+                        "width": 145,
+                        "height": 33,
+                        "max_width": 145,
+                        "max_height": 33
+                    },
+                    "bg_color": "#1A4E92"
+                }
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "heading": "Hardware design automation",
+            "lists": [
+                {
+                    "list": "Integrated into the engineering process"
+                },
+                {
+                    "list": "Integrated into the engineering process"
+                }
+            ],
+            "logo_1": {
+                "logo_1": {
+                    "size_type": "auto",
+                    "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20White.svg",
+                    "alt": "Logo Supernova White",
+                    "loading": "lazy",
+                    "width": 145,
+                    "height": 33,
+                    "max_width": 145,
+                    "max_height": 33
+                },
+                "bg_color": "#1A4E92"
+            }
+        }
+    },
+    {
+        "id": "8faca4ac-17b8-06af-53b0-daec5d5664fa",
+        "name": "second_row",
+        "label": "Second Row",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "08cc0992-4782-147f-fc6c-e9be7fd49d41",
+                "name": "heading",
+                "label": "Heading One",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Customer module library and library management"
+            },
+            {
+                "id": "36b21140-9bf6-b46e-143f-2dd682b0a24d",
+                "name": "heading_two",
+                "label": "Heading Two",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Customer module library and library management"
+            },
+            {
+                "id": "77ee4204-b33b-bbb7-eca5-79dd798becb2",
+                "name": "lists",
+                "label": "Lists",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": 3,
+                    "sorting_label_field": null,
+                    "default": 2
+                },
+                "children": [
+                    {
+                        "id": "a42f7759-bebf-45c3-6e81-4a565b4ca042",
+                        "name": "list",
+                        "label": "List",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Know-how management through re-useable modules"
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "list": "Know-how management through re-useable modules"
+                    },
+                    {
+                        "list": "Know-how management through re-useable modules"
+                    }
+                ]
+            },
+            {
+                "id": "41829510-4a46-79eb-4c51-0c8525b285a5",
+                "name": "logo_setting",
+                "label": "logo settings",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "id": "442a0f46-e3dc-da52-a6b0-0f38c446a35e",
+                        "name": "logo_2",
+                        "label": "logo",
+                        "required": false,
+                        "locked": false,
+                        "responsive": true,
+                        "resizable": true,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20White.svg",
+                            "alt": "Logo Supernova White",
+                            "loading": "lazy",
+                            "width": 145,
+                            "height": 33,
+                            "max_width": 145,
+                            "max_height": 33
+                        }
+                    },
+                    {
+                        "id": "860fd939-05d9-5c84-3f02-72caaae70cfe",
+                        "name": "bg_2_color",
+                        "label": "BG color",
+                        "required": false,
+                        "locked": false,
+                        "display": "select",
+                        "choices": [
+                            ["#1A4E92", "Blue"],
+                            ["#08A39F", "Cyan"]
+                        ],
+                        "type": "choice",
+                        "default": "#1A4E92"
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": {
+                    "logo_2": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20White.svg",
+                        "alt": "Logo Supernova White",
+                        "loading": "lazy",
+                        "width": 145,
+                        "height": 33,
+                        "max_width": 145,
+                        "max_height": 33
+                    },
+                    "bg_2_color": "#1A4E92"
+                }
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "heading": "Customer module library and library management",
+            "heading_two": "Customer module library and library management",
+            "lists": [
+                {
+                    "list": "Know-how management through re-useable modules"
+                },
+                {
+                    "list": "Know-how management through re-useable modules"
+                }
+            ],
+            "logo_setting": {
+                "logo_2": {
+                    "size_type": "auto",
+                    "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20White.svg",
+                    "alt": "Logo Supernova White",
+                    "loading": "lazy",
+                    "width": 145,
+                    "height": 33,
+                    "max_width": 145,
+                    "max_height": 33
+                },
+                "bg_2_color": "#1A4E92"
+            }
+        }
+    },
+    {
+        "id": "57b9bf8f-8ebb-405f-51f3-be9f84179475",
+        "name": "third_row",
+        "label": "Third Row",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "2bcf1a48-6d2c-3e60-8739-5f890dfe45cf",
+                "name": "heading",
+                "label": "Heading",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Component library management"
+            },
+            {
+                "id": "5ba7b2ed-3698-5510-025a-df18b32ead61",
+                "name": "lists",
+                "label": "Lists",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": 3,
+                    "sorting_label_field": null,
+                    "default": 2
+                },
+                "children": [
+                    {
+                        "id": "649a76e9-0ceb-8e92-ec9b-dfbca65c8b00",
+                        "name": "list",
+                        "label": "Lists",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Combining multiple sources to one single source of truth "
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "list": "Combining multiple sources to one single source of truth "
+                    },
+                    {
+                        "list": "Combining multiple sources to one single source of truth "
+                    }
+                ]
+            },
+            {
+                "id": "57c18139-9317-34cd-6a26-5946ff6164bf",
+                "name": "logo_settings",
+                "label": "logo settings",
+                "required": false,
+                "locked": false,
+                "children": [
+                    {
+                        "id": "6cc83f82-6c9a-8885-291d-953388e9b76c",
+                        "name": "logo_3",
+                        "label": "Logo",
+                        "required": false,
+                        "locked": false,
+                        "responsive": true,
+                        "resizable": true,
+                        "show_loading": true,
+                        "type": "image",
+                        "default": {
+                            "size_type": "auto",
+                            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20White.svg",
+                            "alt": "Logo Supernova White",
+                            "loading": "lazy",
+                            "width": 145,
+                            "height": 33,
+                            "max_width": 145,
+                            "max_height": 33
+                        }
+                    },
+                    {
+                        "id": "1d437ce1-4c77-b06c-ea77-4a2d81b95970",
+                        "name": "bg_3_color",
+                        "label": "BG color",
+                        "required": false,
+                        "locked": false,
+                        "display": "select",
+                        "choices": [
+                            ["#1A4E92", "Blue"],
+                            ["#08A39F", "Cyan"]
+                        ],
+                        "type": "choice",
+                        "default": "#1A4E92"
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": {
+                    "logo_3": {
+                        "size_type": "auto",
+                        "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20White.svg",
+                        "alt": "Logo Supernova White",
+                        "loading": "lazy",
+                        "width": 145,
+                        "height": 33,
+                        "max_width": 145,
+                        "max_height": 33
+                    },
+                    "bg_3_color": "#1A4E92"
+                }
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "heading": "Component library management",
+            "lists": [
+                {
+                    "list": "Combining multiple sources to one single source of truth "
+                },
+                {
+                    "list": "Combining multiple sources to one single source of truth "
+                }
+            ],
+            "logo_settings": {
+                "logo_3": {
+                    "size_type": "auto",
+                    "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20White.svg",
+                    "alt": "Logo Supernova White",
+                    "loading": "lazy",
+                    "width": 145,
+                    "height": 33,
+                    "max_width": 145,
+                    "max_height": 33
+                },
+                "bg_3_color": "#1A4E92"
+            }
+        }
+    }
+]

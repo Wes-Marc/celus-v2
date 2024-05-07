@@ -1,0 +1,234 @@
+.image-blocks-text {
+    --spacing: 30px;
+    padding-top: var(--spacing);
+}
+
+.image-blocks-text .mobile-image-wrapper {
+    max-width: 888px;
+    margin: 0 auto;
+}
+
+.image-blocks-text .mobile-image-wrapper .mobile-image {
+    width: 100%;
+}
+
+.image-blocks-text .funnel {
+    display: none;
+}
+
+.image-blocks-text .blocks {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: var(--spacing);
+}
+
+.image-blocks-text .blocks .block {
+    text-align: center;
+    margin-top: var(--spacing);
+    max-width: 432px;
+}
+
+.image-blocks-text .blocks .block .block-title {
+    font-family: "Poppins";
+    color: #1a4e92;
+    font-size: 24px;
+    line-height: 35px;
+    margin-bottom: calc(var(--spacing) / 2);
+}
+
+.image-blocks-text .blocks .block .block-image {
+    width: 100%;
+}
+
+.image-blocks-text .text {
+    max-width: 888px;
+    margin: 0 auto;
+}
+
+@media (min-width: 1200px) {
+    .image-blocks-text {
+        --spacing: 60px;
+    }
+
+    .image-blocks-text .mobile-image-wrapper {
+        display: none;
+    }
+
+    .image-blocks-text .funnel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 1088px;
+        margin: 0 auto;
+        padding-top: 270px;
+        position: relative;
+    }
+
+    .image-blocks-text .funnel .funnel-image-wrapper {
+        max-width: 700px;
+        position: absolute;
+        top: 0;
+        z-index: 1;
+    }
+
+    .image-blocks-text .funnel .funnel-image-wrapper .funnel-image {
+        width: 100%;
+        object-fit: contain;
+    }
+
+    .image-blocks-text .funnel .funnel-row {
+        position: relative;
+    }
+
+    .image-blocks-text .funnel .funnel-row:nth-of-type(-n + 3) {
+        margin-bottom: 10px;
+    }
+
+    .image-blocks-text .funnel .funnel-row .bg {
+        transition: transform 0.5s;
+    }
+
+    .image-blocks-text .funnel .funnel-row .bg svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .image-blocks-text .funnel .funnel-row .bg svg .fill {
+        transition: fill 0.5s;
+        fill: #ccd5e5;
+    }
+
+    .image-blocks-text .funnel .funnel-row:hover .bg svg .fill {
+        fill: #004c97;
+    }
+
+    .image-blocks-text .funnel .funnel-row .content {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 532px;
+    }
+
+    .image-blocks-text .funnel .funnel-row .content .title {
+        color: #004c97;
+        margin-bottom: 0;
+        transition: font-size 0.5s, color 0.5s;
+        text-align: center;
+    }
+
+    .image-blocks-text .funnel .funnel-row:hover .content .title {
+        font-size: 20px;
+        line-height: 20px;
+        color: #fff;
+    }
+
+    .image-blocks-text .funnel .funnel-row .content .text {
+        line-height: 20px;
+        color: #fff;
+        text-align: center;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s;
+    }
+
+    .image-blocks-text .funnel .funnel-row:hover .content .text {
+        max-height: 80px;
+    }
+
+    .image-blocks-text .funnel .funnel-row.top .bg {
+        width: 887px;
+        height: 300px;
+    }
+
+    .image-blocks-text .funnel .funnel-row.top:hover .bg {
+        transform: scaleX(1.23);
+    }
+
+    .image-blocks-text .funnel .funnel-row.top .content {
+        height: 130px;
+    }
+
+    .image-blocks-text .funnel .funnel-row.mid .bg {
+        width: 622px;
+        height: 115px;
+    }
+
+    .image-blocks-text .funnel .funnel-row.mid:hover .bg {
+        transform: scaleX(1.31);
+    }
+
+    .image-blocks-text .funnel .funnel-row.mid .content {
+        height: 100%;
+    }
+
+    .image-blocks-text .funnel .funnel-row.bottom:hover {
+        width: 797px;
+    }
+
+    .image-blocks-text .funnel .funnel-row.bottom .bg {
+        width: 396px;
+        height: 135px;
+    }
+
+    .image-blocks-text .funnel .funnel-row.bottom:hover .bg {
+        transform: scaleX(2.3);
+        margin: 0 auto;
+    }
+
+    .image-blocks-text .funnel .funnel-row.bottom .content {
+        height: 100%;
+        width: 100%;
+    }
+
+    .image-blocks-text .funnel .funnel-row.bottom:hover .content {
+        width: 460px;
+    }
+
+    .image-blocks-text .funnel .funnel-row.bottom .content .title {
+        max-width: 232px;
+    }
+
+    .image-blocks-text .funnel .funnel-row.bottom:hover .content .title {
+        max-width: unset;
+    }
+
+    .image-blocks-text .funnel .funnel-row:hover .content .text {
+        max-height: 100px;
+    }
+
+    .image-blocks-text .funnel .funnel-arrows {
+        margin: 0 0 20px;
+        width: 428px;
+        height: 94px;
+    }
+
+    .image-blocks-text .funnel .funnel-arrows svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .image-blocks-text .blocks {
+        flex-direction: row;
+        gap: 24px;
+        justify-content: center;
+        margin-top: var(--spacing);
+    }
+
+    .image-blocks-text .blocks .block {
+        min-width: calc((100% - 48px) / 3);
+        height: 100%;
+        margin-bottom: auto;
+    }
+
+    .image-blocks-text .blocks .block .block-title {
+        font-size: 40px;
+        line-height: 60px;
+    }
+}

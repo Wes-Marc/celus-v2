@@ -1,0 +1,57 @@
+{% if module.structured_data %}
+        {% require_js position="head" %}
+            <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Event",
+                    "name": "{{ module.info.title }}",
+                    {% if module.info.description %}
+                        "description": "{{ module.info.description }}",
+                    {% endif %}
+                    {% if module.info.attendance_mode == "online" %}
+                        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+                        "location": {
+                            "@type": "VirtualLocation",
+                                "url": "{{ module.info.online_location.href }}"
+                        },
+                    {% elif module.info.attendance_mode == "offline" %}
+                        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                        "location": {
+                            "@type": "Place",
+                            "name": "{{module.info.location.location_name}}",
+                            "address": {
+                                "@type": "PostalAddress",
+                                "streetAddress": "{{module.info.location.street}}",
+                                "addressLocality": "{{module.info.location.city}}",
+                                "addressRegion": "{{module.info.location.region}}",
+                                "addressCountry": "{{module.info.location.country}}"
+                            }
+                        },
+                    {% elif module.info.attendance_mode == "mixed" %}
+                        "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+                        "location": [{
+                            "@type": "VirtualLocation",
+                            "url": "{{ module.info.online_location.href }}"
+                            },
+                            {
+                            "@type": "Place",
+                            "name": "{{module.info.location.location_name}}",
+                            "address": {
+                                "@type": "PostalAddress",
+                                "streetAddress": "{{module.info.location.street}}",
+                                "addressLocality": "{{module.info.location.city}}",
+                                "addressRegion": "{{module.info.location.region}}",
+                                "addressCountry": "{{module.info.location.country}}"
+                            }
+                        }],
+                    {% endif %}
+                    {% if module.info.end_date %}
+                        "startDate": "{{ module.info.start_date | datetimeformat('%Y-%m-%d')}}",
+                        "endDate": "{{ module.info.end_date | datetimeformat('%Y-%m-%d')}}"
+                    {% else %}
+                        "startDate": "{{ module.info.start_date | datetimeformat('%Y-%m-%d')}}"
+                    {% endif %}
+                }
+            </script>
+        {% end_require_js %}        
+    {% endif %}

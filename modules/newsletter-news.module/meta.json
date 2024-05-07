@@ -1,0 +1,7 @@
+{
+  "global" : false,
+  "host_template_types" : [ "EMAIL" ],
+  "module_id" : 80270603542,
+  "label" : "[2022] Newsletter News",
+  "is_available_for_new_content" : true
+}

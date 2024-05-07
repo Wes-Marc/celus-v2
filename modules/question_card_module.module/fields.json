@@ -1,0 +1,56 @@
+[
+    {
+        "id": "fca54e51-e2b7-446f-1791-c3a3e2bc3357",
+        "name": "title",
+        "label": "title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Do you reguarly miss out on deadlines?"
+    },
+    {
+        "id": "2accab93-45b8-997f-02c1-f10cb3f990c2",
+        "name": "text_onhover",
+        "label": "text onhover",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>Lack of employes with electronic competences</p>"
+    },
+    {
+        "id": "3f8a7350-b988-6213-72a8-6ba05a585544",
+        "name": "title_onhover",
+        "label": "title onhover",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Skill shortage"
+    },
+    {
+        "id": "e5cc07cb-3a7f-d073-52fb-e52ff5f31d03",
+        "name": "background_image",
+        "label": "background image",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent30.net/hubfs/8479636/blue-printed-circuit-board-PGN96PU.png",
+            "alt": "blue-printed-circuit-board-PGN96PU",
+            "width": 544,
+            "height": 310,
+            "max_width": 544,
+            "max_height": 310,
+            "loading": "lazy"
+        }
+    }
+]

@@ -1,0 +1,216 @@
+[
+    {
+        "id": "9528b4f7-f2ba-9a87-4c84-142d4adfb982",
+        "name": "background_top_color",
+        "label": "background top color",
+        "required": false,
+        "locked": false,
+        "visibility": {
+            "controlling_field": "fdcdb4f2-dafc-5b82-c318-7c7371b2266b",
+            "controlling_value_regex": "color",
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "type": "color",
+        "default": {
+            "color": "#FF0201",
+            "opacity": 100
+        }
+    },
+    {
+        "id": "ec3897bf-3d1a-893b-5b2c-c71aa95add7e",
+        "name": "background_bottom_color",
+        "label": "background bottom color",
+        "required": false,
+        "locked": false,
+        "visibility": {
+            "controlling_field": "b5228d82-5f92-1bde-2407-7346d21d22c6",
+            "controlling_value_regex": "color",
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "type": "color",
+        "default": {
+            "color": "#004C97",
+            "opacity": 100
+        }
+    },
+    {
+        "id": "fdcdb4f2-dafc-5b82-c318-7c7371b2266b",
+        "name": "background_top",
+        "label": "background top",
+        "required": false,
+        "locked": false,
+        "display": "radio",
+        "choices": [
+            ["color", "color"],
+            ["image", "image"]
+        ],
+        "type": "choice",
+        "default": "color"
+    },
+    {
+        "id": "b5228d82-5f92-1bde-2407-7346d21d22c6",
+        "name": "background_bottom",
+        "label": "background bottom",
+        "required": false,
+        "locked": false,
+        "display": "radio",
+        "choices": [
+            ["color", "color"],
+            ["image", "image"]
+        ],
+        "type": "choice",
+        "default": "color"
+    },
+    {
+        "id": "14ce0863-fd90-6d58-0caa-58695a69198f",
+        "name": "background_image_top",
+        "label": "background image top",
+        "required": false,
+        "locked": false,
+        "visibility": {
+            "controlling_field": "fdcdb4f2-dafc-5b82-c318-7c7371b2266b",
+            "controlling_value_regex": "image",
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null
+        }
+    },
+    {
+        "id": "71d613fb-ae09-9377-4c01-0c1eae4f5566",
+        "name": "background_bottom_image",
+        "label": "background bottom image",
+        "required": false,
+        "locked": false,
+        "visibility": {
+            "controlling_field": "b5228d82-5f92-1bde-2407-7346d21d22c6",
+            "controlling_value_regex": "image",
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null
+        }
+    },
+    {
+        "id": "fe71be67-c164-d6d8-1eb8-30128e278409",
+        "name": "title_top",
+        "label": "title-top",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Product"
+    },
+    {
+        "id": "e0664520-c5b4-74fb-519b-08a2aa77767d",
+        "name": "title_bottom",
+        "label": "title-bottom",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Product bottom"
+    },
+    {
+        "id": "d61b1b5b-ffeb-38d3-2de6-4328a815399b",
+        "name": "richtext_top",
+        "label": "richtext-top",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>top</p>"
+    },
+    {
+        "id": "8a5bfabc-803c-f0f1-97d0-bd7fe5d2afe1",
+        "name": "richtext_bottom",
+        "label": "richtext-bottom",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>&nbsp;bottom</p>"
+    },
+    {
+        "id": "3f37c098-0a79-403a-f781-971f58efa5b7",
+        "name": "subtitle_bottom",
+        "label": "subtitle-bottom",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "bottom"
+    },
+    {
+        "id": "3f34f3b1-33c9-a7b9-91af-182719bdc959",
+        "name": "subtitle_top",
+        "label": "subtitle-top",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "top"
+    },
+    {
+        "id": "4b57ffa1-799c-b724-9f47-87271cd7e86c",
+        "name": "cta_top_first",
+        "label": "cta top first",
+        "required": false,
+        "locked": false,
+        "type": "cta",
+        "default": "9712fb09-86c5-4e11-86a3-605c5fd01cce"
+    },
+    {
+        "id": "a574c0e5-1c45-9a61-7f4d-da3e42bad5a8",
+        "name": "cta_top_second",
+        "label": "cta top second",
+        "required": false,
+        "locked": false,
+        "type": "cta",
+        "default": "a2697527-21cc-4e02-a09e-41044a48934e"
+    },
+    {
+        "id": "33d540f1-e8a7-0f17-c365-44a2eefbf9ed",
+        "name": "cta_bottom_first",
+        "label": "cta bottom first",
+        "required": false,
+        "locked": false,
+        "type": "cta",
+        "default": "9712fb09-86c5-4e11-86a3-605c5fd01cce"
+    },
+    {
+        "id": "9178c32e-9f81-c6bd-19a9-5605f42f9e31",
+        "name": "cta_bottom_second",
+        "label": "cta bottom second",
+        "required": false,
+        "locked": false,
+        "type": "cta",
+        "default": "a2697527-21cc-4e02-a09e-41044a48934e"
+    }
+]

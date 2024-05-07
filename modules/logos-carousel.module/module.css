@@ -1,0 +1,45 @@
+.logos-carousel .uk-slider-items {
+    gap: 120px;
+    max-width: 1200px !important;
+}
+
+.logos-carousel .uk-slider-items .logo {
+    padding: 0;
+    margin-bottom: 0 !important;
+}
+
+.logos-carousel .uk-slider-items .logo::before {
+    display: none !important;
+}
+
+.logos-carousel .uk-slider-items .logo .logo-image {
+    height: 60px;
+    object-fit: contain;
+}
+
+@media (min-width: 2200px) {
+    .logos-carousel .carousel-wrapper {
+        position: relative;
+    }
+
+    .logos-carousel .carousel-wrapper::before,
+    .logos-carousel .carousel-wrapper::after {
+        content: " ";
+        position: absolute;
+        z-index: 9;
+        width: 180px;
+        height: 100%;
+    }
+
+    .logos-carousel .carousel-wrapper::before {
+        top: 0;
+        left: 0;
+        background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .logos-carousel .carousel-wrapper::after {
+        top: 0;
+        right: 0;
+        background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+    }
+}

@@ -1,0 +1,64 @@
+.cta-display .left {
+    margin-bottom: 40px;
+}
+
+.cta-display .left .small-title {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.cta-display .left .title {
+    margin: 0 0 16px;
+}
+
+.cta-display .left .link {
+    transition: color 200ms ease;
+}
+
+.cta-display .left .link:hover {
+    color: #5c626c;
+    text-decoration: none;
+}
+
+.cta-display .left .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -16px -16px 0 0;
+}
+
+.cta-display .left .ctas .cta{
+    margin: 16px 16px 0 0;
+}
+
+.cta-display .left .ctas .cta a {
+    display: block;
+}
+
+.cta-display .right {
+    width: 100%;
+    max-width: 558px;
+    margin: 0 auto;
+}
+
+.cta-display .right .image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (min-width: 1200px) {
+    .cta-display {
+        display: grid;
+        grid-template-rows: auto;
+        grid-template-columns: 461px auto;
+        gap: 120px;
+    }
+
+    .cta-display .left {
+        margin: auto 0;
+    }
+
+    .cta-display .left .title {
+        margin-bottom: 24px;
+    }
+}

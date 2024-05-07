@@ -1,0 +1,123 @@
+[
+    {
+        "id": "47497a8b-b901-d26d-25a3-1cd265d6627a",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Electronics engineering automation"
+    },
+    {
+        "id": "84dec2c1-2537-3ae3-093d-0ef87cfb4a5d",
+        "name": "text",
+        "label": "text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>The AI-supported CELUS Engineering Platform generates schematics, PCB-Layout and embedded software at the touch of a button. by auomating alle manual steps in the engineering process, we reduce development times by up to 90%</p>"
+    },
+    {
+        "id": "1c450d2c-0145-279f-952f-942789f68739",
+        "name": "cta_first",
+        "label": "cta first",
+        "required": false,
+        "locked": false,
+        "type": "cta",
+        "default": "9712fb09-86c5-4e11-86a3-605c5fd01cce"
+    },
+    {
+        "id": "61b6690e-566b-4552-97c3-9f450f1bf778",
+        "name": "cta_second",
+        "label": "cta second",
+        "required": false,
+        "locked": false,
+        "type": "cta",
+        "default": "2db45d09-2cdc-48a3-ba7c-5feb50797db2"
+    },
+    {
+        "id": "5aed1ea3-f3cf-cafb-a31c-0bb0d16813d7",
+        "name": "title_optional",
+        "label": "Title (optional)",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "visibility": {
+            "controlling_field": "f502f6af-a82c-3a72-da05-66f2faf66d4b",
+            "controlling_value_regex": "true",
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        },
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Product Overview"
+    },
+    {
+        "id": "f502f6af-a82c-3a72-da05-66f2faf66d4b",
+        "name": "optional_title",
+        "label": "Optional Title",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": false
+    },
+    {
+        "name": "enable_image",
+        "label": "Enable image in the bottom",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": false,
+        "display": "checkbox"
+    },
+    {
+        "name": "image_link",
+        "label": "Image link",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "BLOG"],
+        "type": "link",
+        "visibility": {
+            "controlling_field": "enable_image",
+            "controlling_value_regex": "true",
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        }
+    },
+    {
+        "name": "image",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": false,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "",
+            "alt": null,
+            "loading": "disabled"
+        },
+        "visibility": {
+            "controlling_field": "enable_image",
+            "controlling_value_regex": "true",
+            "operator": "EQUAL",
+            "access": null,
+            "hidden_subfields": null
+        }
+    }
+]

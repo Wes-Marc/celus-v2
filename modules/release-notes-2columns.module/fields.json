@@ -1,0 +1,12 @@
+[
+    {
+        "name": "cta",
+        "label": "Cta:",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "cta",
+        "default": null
+    }
+]

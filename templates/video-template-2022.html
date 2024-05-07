@@ -1,0 +1,63 @@
+<!--
+    templateType: page
+    label: Video Template 
+    isAvailableForNewContent: true
+    screenshotPath: ../images/template-previews/video-template.png
+-->
+
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+    <div class="body-container-wrapper">
+        {% dnd_area 'dnd_area' class='body-container', label='Main section' %}
+
+            {# Video #}
+            {% dnd_section 
+                padding={'top': 144, 'bottom': 0, 'left': 0, 'right': 0},
+                background_color="#fff",
+                full_width=true
+            %}
+                {% dnd_column %}
+                    {% dnd_row %}
+                        {% dnd_module 
+                            path="/celus-redesign-2020/themes/celus-theme/modules/video-with-analytics.module"
+                            radius_choice="no-radius",
+                            gradient_bar="true"
+                        %}
+                        {% end_dnd_module %}
+                    {% end_dnd_row %}
+                {% end_dnd_column %}
+            {% end_dnd_section %}
+
+            {# Text #}
+            {% dnd_section %}
+                {% dnd_column%}
+                    {% dnd_row %}
+                        {% dnd_module 
+                            path="/celus-redesign-2020/themes/celus-theme/modules/how-works-text.module"
+                            radius_choice="no-radius",
+                            gradient_bar="true"
+                        %}
+                        {% end_dnd_module %}
+                    {% end_dnd_row %}
+                {% end_dnd_column %}
+            {% end_dnd_section %}
+
+            {# Solutions Grid #}
+            {% dnd_section 
+            padding={'top': 0, 'bottom': 112, 'left': 0, 'right': 0},
+            %}
+                {% dnd_column %}
+                    {% dnd_row padding={'top': 0, 'bottom': 72, 'left': 0, 'right': 0},%}
+                        {% dnd_module path="/celus-redesign-2020/themes/celus-theme/modules/section-header-2022.module" %}
+                        {% end_dnd_module %}
+                    {% end_dnd_row %}
+                    {% dnd_row %}
+                        {% dnd_module path="/celus-redesign-2020/themes/celus-theme/modules/solutions-grid.module" %}
+                        {% end_dnd_module %}
+                    {% end_dnd_row %}
+                {% end_dnd_column %}
+            {% end_dnd_section %}
+        {% end_dnd_area %}
+    </div>
+{% endblock body %}

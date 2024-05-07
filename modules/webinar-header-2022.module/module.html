@@ -1,0 +1,15 @@
+<header>
+    <div class="content-wrapper header-content">
+        <div class="left">
+            <a class="logo" href="{{ module.home_url.href }}" title="Home">
+                <div class="vector">
+                    {% if module.logo_color == 'blue' %}
+                        {% include "../../images/icons/logo-header.html" %}
+                    {% else %}
+                        {% include "../../images/icons/logo-header-white.html" %}
+                    {% endif %}
+                </div>
+            </a>
+        </div>
+    </div>
+</header>

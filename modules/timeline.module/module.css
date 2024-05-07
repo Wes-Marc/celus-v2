@@ -1,0 +1,98 @@
+.timeline {
+    max-width: 946px;
+}
+
+.timeline .items .item {
+    position: relative;
+    margin: 0 auto;
+    max-width: 420px;
+}
+
+.timeline .items .item .content {
+    min-height: 185px;
+    margin: 0 0 0 56px;
+    width: calc(100% - 56px);
+    max-width: 364px;
+    padding-bottom: 16px;
+}
+
+.timeline .items .item .content .date {
+    margin-bottom: 8px;
+}
+
+.timeline .items .item .content .text {
+    margin: 0;
+    font-weight: 300;
+}
+
+.timeline .items .item .graphism {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+}
+
+.timeline .items .item .graphism .circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid #004c97;
+    position: relative;
+}
+
+.timeline .items .item .graphism .circle .inner-circle {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background-color: #08a39f;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+.timeline .items .item .graphism .circle .inner-circle.active {
+    width: 22px;
+    height: 22px;
+}
+
+.timeline .items .item .graphism .line {
+    width: 3px;
+    height: calc(100% - 36px);
+    margin: 0 auto;
+    background-color: #004c97;
+}
+
+.timeline .items .item:last-child .graphism .line {
+    display: none;
+}
+
+.timeline + .hr {
+    margin: 40px auto;
+    width: calc(100% - 32px);
+}
+
+@media (min-width: 1200px) {
+    .timeline .items .item {
+        width: 100%;
+        max-width: unset;
+    }
+
+    .timeline .items .item .content {
+        margin: 0;
+    }
+
+    .timeline .items .item:nth-child(even) .content {
+        margin-left: auto;
+    }
+
+    .timeline .items .item .graphism {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .timeline + .hr {
+        margin: 40px auto 72px;
+    }
+}

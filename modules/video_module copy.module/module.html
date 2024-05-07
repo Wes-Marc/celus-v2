@@ -1,0 +1,94 @@
+<div class="celus-video_module uk-margin-top">
+    <div uk-lightbox>
+        <a class="uk-button uk-button-default" href="{{ module.video_url }}" data-caption="Video">
+            <div class="uk-position-relative">
+                {% set loadingAttr = module.preview_image.loading != 'disabled' ? 'loading="{{ module.preview_image.loading }}"' : '' %}
+                <img {{loadingAttr}} src="{{ module.preview_image.src }}" class="uk-width-1-1 thumbnail-preview" alt="{{ module.preview_image.alt }}">
+                <div class="uk-position-absolute icon-play uk-position-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><defs></defs><circle class="a" cx="48" cy="48" r="48"/><path class="b" d="M92,48A44,44,0,1,1,48,4,44,44,0,0,1,92,48Z"/><path class="b" d="M36.791,27.194,68,48,36.791,68.806Z"/><rect class="c" width="96" height="96"/></svg>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+{% require_css %}
+<style>
+    .celus-video_module a {
+        border: none;
+        width: 100%;
+    }
+
+    .celus-video_module svg:hover .b{
+        opacity:0.5;
+    }
+
+    .celus-video_module svg:hover .a{
+        fill: rgb(248 248 248 / 40%);
+    }
+
+    .celus-video_module .a {
+        fill: rgb(248 248 248 / 47%);
+    }
+
+    .celus-video_module .a{
+        fill: rgb(248 248 248 / 50%);
+    }
+
+    .celus-video_module .b, .celus-video_module .c{
+        fill:none;
+    }
+
+    .celus-video_module .b{
+        stroke:#004c97;
+        stroke-linecap:round;
+        stroke-linejoin:round;
+        stroke-width:3px;
+    }
+
+    .uk-lightbox-items iframe.uk-responsive-width {
+        width: 80%;
+    }
+
+    .celus-video_module .thumbnail-preview {
+        border-radius: 50px;
+    }
+
+    @media screen and (max-width: 640px) {
+        .icon-play {
+            width: 65px;
+        }
+        
+        .celus-video_module .thumbnail-preview {
+        border-radius: 20px;
+        }
+    }
+</style>
+{% end_require_css %}
+
+<!-- initialize magnific popup -->
+{% require_js %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.js"></script>
+    <script>
+    $('.celus-video_module .video').magnificPopup({
+        type: 'iframe',
+        mainClass: 'mfp-fade'
+    });
+    </script>
+{% end_require_js %}
+
+{% if module.add_structured_data %}
+    {% require_js position="head" %}
+            <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "VideoObject",
+                    "name": "{{ module.structured_data.title }}",
+                    "description": "{{ module.structured_data.description }}",
+                    "thumbnailUrl": "{{ module.preview_image.src }}",
+                    "uploadDate": "{{ module.structured_data.upload_date |datetimeformat('%Y-%m-%d') }}",
+                    "contentUrl": "{{ module.video_url }}"
+                }
+            </script>
+    {% end_require_js %}
+{% endif %}

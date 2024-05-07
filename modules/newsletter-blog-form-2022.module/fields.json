@@ -1,0 +1,23 @@
+[
+    {
+        "name": "form_field",
+        "label": "Form",
+        "required": true,
+        "locked": false,
+        "type": "form"
+    },
+    {
+        "name": "title",
+        "label": "Title",
+        "type": "text",
+        "required": true,
+        "default": "Subscribe to our Newsletter"
+    },
+    {
+        "name": "subtitle",
+        "label": "Subtitle",
+        "type": "text",
+        "required": true,
+        "default": "Subscribe to our newsletter and be the first one to know about the latest news and developments"
+    }
+]

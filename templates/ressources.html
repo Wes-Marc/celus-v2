@@ -1,0 +1,24 @@
+<!--
+templateType: page
+isAvailableForNewContent: true
+label: Resource
+screenshotPath: ../images/template-previews/ressources.png
+-->
+{% extends "./layouts/base.html" %}
+{% set header_background = 'blue' %}
+{% block body %}
+    <div class="body-container-wrapper">
+    {# All templates are recommended to have an h1 present for both accessibility and SEO best practice. This should be at the top of the template before any other textual content. The h1 element below is within a dnd area to allow content editors the ability to adjust the content and alignment of the text. #}
+        {% dnd_area 'dnd_area' class='body-container body-container--home', label='Main section' %}
+            {% dnd_section full_width=true, vertical_alignment='MIDDLE',  padding={'top': 80, 'bottom': 0, 'left': 0, 'right': 0}, %}
+                {% dnd_module "module_16013195044557" path="/celus-redesign-2020/themes/celus-theme/modules/grey_subtitle_module", label="grey_subtitle_module" %} 
+                {% end_dnd_module%}
+            {% end_dnd_section%}
+            {% dnd_section max-width=1440, vertical_alignment='MIDDLE'  padding={'top':0 , 'bottom':0,'left':20,'right':20}   %}
+                {% dnd_module "module_16013196926269" path="/celus-redesign-2020/themes/celus-theme/modules/resource_image_text_module", label="resource_image_text_module" %} 
+                {% end_dnd_module%}
+            {% end_dnd_section %}
+        {% end_dnd_area %}
+    </div>
+{% endblock body %}
+

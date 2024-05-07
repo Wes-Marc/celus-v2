@@ -1,0 +1,19 @@
+<!--
+    templateType: email_subscriptions_confirmation_page
+    isAvailableForNewContent: true
+    label: Boilerplate - email subscriptions confirmation
+    screenshotPath: ../../images/template-previews/subscriptions-confirmation.png
+-->
+{% extends '../layouts/base-error-pages.html' %}
+
+{% block body %}
+<div class="body-container-wrapper">
+    <section class="content-wrapper">
+        <div class="systems-page">
+            {% module 'subscriptions_confirmation'
+            path='@hubspot/email_subscriptions_confirmation'
+        %}
+        </div>
+    </section>
+</div>
+{% endblock body %}

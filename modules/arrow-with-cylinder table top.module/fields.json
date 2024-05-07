@@ -1,0 +1,191 @@
+[
+    {
+        "id": "82e2b861-51e0-499f-d37a-4efbd5e6d934",
+        "name": "arrow_cards",
+        "label": "Arrow Cards",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "id": "506eae64-d24f-449f-1ab4-6f01502aa81c",
+                "name": "first_text",
+                "label": "First Text",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "Hardware requirements specification"
+            },
+            {
+                "id": "dff71f22-5892-13e6-9886-6018dd7641d0",
+                "name": "card",
+                "label": "Cards Group",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": 5,
+                    "sorting_label_field": null,
+                    "default": 5
+                },
+                "children": [
+                    {
+                        "id": "e7fd0492-04cc-688c-3d5b-8431c2776c44",
+                        "name": "title",
+                        "label": "Title",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "default": "Hardware architecture & functional specification"
+                    },
+                    {
+                        "id": "6f8ece71-17cc-dc4e-5d43-591f81ff62e8",
+                        "name": "text",
+                        "label": "Text",
+                        "required": false,
+                        "locked": false,
+                        "type": "richtext",
+                        "default": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported.</p>"
+                    }
+                ],
+                "tab": "CONTENT",
+                "expanded": false,
+                "type": "group",
+                "default": [
+                    {
+                        "title": "Hardware architecture & functional specification",
+                        "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported.</p>"
+                    },
+                    {
+                        "title": "Hardware architecture & functional specification",
+                        "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported.</p>"
+                    },
+                    {
+                        "title": "Hardware architecture & functional specification",
+                        "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported.</p>"
+                    },
+                    {
+                        "title": "Hardware architecture & functional specification",
+                        "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported.</p>"
+                    },
+                    {
+                        "title": "Hardware architecture & functional specification",
+                        "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported.</p>"
+                    }
+                ]
+            },
+            {
+                "id": "c6765673-ff97-4e4a-c415-c042ecf8a8da",
+                "name": "last_text",
+                "label": "Last Text",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "default": "PCB verification, testing & certification"
+            }
+        ],
+        "tab": "CONTENT",
+        "expanded": false,
+        "type": "group",
+        "default": {
+            "first_text": "Hardware requirements specification",
+            "card": [
+                {
+                    "title": "Hardware architecture & functional specification",
+                    "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported.</p>"
+                },
+                {
+                    "title": "Hardware architecture & functional specification",
+                    "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported.</p>"
+                },
+                {
+                    "title": "Hardware architecture & functional specification",
+                    "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported.</p>"
+                },
+                {
+                    "title": "Hardware architecture & functional specification",
+                    "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported.</p>"
+                },
+                {
+                    "title": "Hardware architecture & functional specification",
+                    "text": "<p>You can import your electronics modules, building blocks or snippets into the CELUS Engineering Platform directly from your CAD-tool completely automatically. Enrich them by giving context information and requirements and make them available to your entire team. Our AI will automatically select fitting modules you imported.</p>"
+                }
+            ],
+            "last_text": "PCB verification, testing & certification"
+        }
+    },
+    {
+        "id": "1d490a59-d2b1-ed09-c961-bf2792b35680",
+        "name": "label_img",
+        "label": "label-img",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Celus_October2020/styleguide/Logo%20Design%20White.svg",
+            "alt": "Logo Design White",
+            "loading": "lazy",
+            "width": 175,
+            "height": 30,
+            "max_width": 175,
+            "max_height": 30
+        }
+    },
+    {
+        "id": "4496b21f-1f26-fd53-7292-65051c03464c",
+        "name": "heading_label",
+        "label": "Heading Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": " Existing  ECAD tools"
+    },
+    {
+        "id": "1de25963-a9b6-af70-dc00-c398125e019b",
+        "name": "bottom_label",
+        "label": "Bottom Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "default": "Engineering"
+    },
+    {
+        "id": "7cdfbcea-e719-53b5-0337-5c5231a060ed",
+        "name": "logo_image",
+        "label": "logo image",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "type": "image",
+        "default": {
+            "size_type": "auto",
+            "src": "https://f.hubspotusercontent00.net/hubfs/7288952/Logo%20Supernova%20-%20SMALL.svg",
+            "alt": "Logo Supernova - SMALL",
+            "loading": "lazy",
+            "width": 132,
+            "height": 30,
+            "max_width": 132,
+            "max_height": 30
+        }
+    }
+]

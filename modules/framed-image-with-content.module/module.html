@@ -1,0 +1,43 @@
+<section class="framed-content">
+    <div class="background {{ module.background_position }}" style="background-color: {{ module.background_color.color }}"></div>
+    <div class="card">
+        <div class="left">
+            {% if module.small_title %}
+                <span class="small-title blue">
+                    {{ module.small_title }}
+                </span>
+            {% endif %}
+
+            {% if module.title_link && module.title_url.href %}
+                <a class="link" href="{{ module.title_url.href }}">
+                    <h2 class="title heading-2">
+                        {{ module.title }}
+                    </h2>
+                </a>
+            {% else %}
+                <h2 class="title heading-2">
+                    {{ module.title }}
+                </h2>
+            {% endif %}
+
+            <p class="description heading-6 light">
+                {{ module.description }}
+            </p>
+
+            <div class="cta">
+                {% cta guid="{{ module.cta }}" %}
+            </div>
+        </div>
+        <div class="right">
+            <img width="555" height="248" class="image" src="{{ module.image.src }}" alt="{{ module.image.alt }}" loading="lazy"/>
+        </div>
+        <div class="graphism">
+            {% include '../../images/icons/framed-image-with-content-graphism.html' %}
+        </div>
+    </div>
+
+    {% if module.hr %}
+        <hr class="hr">
+    {% endif %}
+
+</section>

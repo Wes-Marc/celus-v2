@@ -1,0 +1,29 @@
+<style type="text/css" data-hse-inline-css="true">
+    /*<![CDATA[*/
+       
+    /*]]>*/
+</style>
+
+<table class="icons-wrapper" cellspacing="0" cellpadding="0" border="0" align="center" style="width: 100%;max-width: 600px !important;word-wrap: break-word;">
+    <tr>
+        <td>
+            <table cellspacing="0" cellpadding="0" border="0" align="center">
+                <tr>
+                    {% for social in module.socialmedia %}
+                        <td align="center">
+                            <table cellspacing="0" cellpadding="0" border="0">
+                                <tr>
+                                    <td style="padding-left: 20px; padding-right: 20px;padding-bottom: 15px;padding-top: 0;">
+                                        <a href="{{ social.link.url.href }}" style="text-decoration: none !important;">
+                                            <img src='{{ social.image.src }}' width="32" height="32" style="width: 32px;height: 32px;" />
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    {% endfor %}
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>

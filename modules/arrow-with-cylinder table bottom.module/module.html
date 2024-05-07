@@ -1,0 +1,113 @@
+
+
+
+<div class="celus_logo_bottom">
+ 	 {% set loadingAttr = module.logo_img.loading != 'disabled' ? 'loading="{{ module.logo_img.loading }}"' : '' %}
+	<img width="132" height="39" src="{{ module.logo_img.src }}" alt="{{ module.logo_img.alt }}" {{ loadingAttr }} >
+</div>
+
+<!-- Cylinder Styling -->
+<div class="arrow-with-cylinder">
+  <!-- left section -->
+  <div class="left-section">
+     <div class="left-arrow">
+        <img width="81" height="173" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Arrow%201.svg"  alt="Arrow design" style="position: relative; height: 173px;"/>
+        <img width="167" height="275" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Arrow%202.svg"  alt="Arrow design" style="position: relative; top: -175px; height: 275px;"/>
+        <img width="228" height="111" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Arrow%203.svg" alt="Arrow design"  style="position: relative; top: -160px;"/>
+      </div>
+      {% inline_text field="gray_arrow.title" value="" %}
+{% inline_text field="gray_arrow.subtitle" value="" %}
+{% inline_text field="gray_arrow.description" value="" %}
+      <div class="left-content">
+        <div class="left-arrow-box">
+              <div class="content">
+                  <div class="heading" style="margin-bottom: 10px; margin-top: 15px;">
+                  <strong>{{ module.gray_arrow.title }}</strong>
+                  </div>
+                  <div class="subheading">
+                  {{ module.gray_arrow.subtitle }}
+                  </div>
+                  <div class="description"> {{ module.gray_arrow.description }}</div>
+              </div>
+        </div>
+        <div style="position: relative; left: 410px; top: -73px; z-index: 20;">
+          <img width="64" height="10" loading="lazy" src='https://f.hubspotusercontent00.net/hubfs/7288952/Arrow%207.svg' alt="Arrow design" />
+        </div>
+      </div>
+  </div>
+ 
+  <!-- middle section -->
+  <div class="middle-section">
+
+      <!--    Top cylinder  -->
+      <div style="position: relative; z-index: 600; top: 45px; text-align:center;">
+          {% set loadingAttr = module.blue_cylinder_box.first.logo.loading != 'disabled' ? 'loading="{{ module.blue_cylinder_box.first.logo.loading }}"' : '' %}
+	        <img width="132" height="39" src="{{ module.blue_cylinder_box.first.logo.src }}" alt="{{ module.blue_cylinder_box.first.logo.alt }}" {{ loadingAttr }} >     
+      </div>
+      <div class="cylinder">
+        <div class="first-text">{{ module.blue_cylinder_box.first.heading }}</div>
+        <div class="second-text">{{ module.blue_cylinder_box.first.description }}</div>
+      </div>
+
+      <!--   middle cylinder   -->
+      <div class="cylinder second">
+         <div class="first-text">{{ module.blue_cylinder_box.second.heading }}</div> 
+         <div class="second-text">{{ module.blue_cylinder_box.second.description }}</div>
+      </div>
+
+
+      <!--    last cyclinder   -->
+      <div style="text-align:center; margin-top:-30px;margin-bottom:-25px">
+        <img width="10" height="64" loading="lazy" src="https://f.hubspotusercontent00.net/hubfs/7288952/Arrow%206.svg" alt="Arrow design" />
+      </div> 
+       <div class="cylinder multi-border">
+        <div class="first-text">{{ module.blue_cylinder_box.third.heading }}</div>
+        <div class="second-text">{{ module.blue_cylinder_box.third.description }}</div>
+      </div>
+
+      <!--     last cyclinder border -->
+      <div class="cylinder multi-border second"></div>
+
+  </div>
+
+  <!-- right section -->
+  <div class="right-section">
+      <div class="right-arrow">
+         <img width="86" height="275" loading="lazy" class="img-one" src="https://f.hubspotusercontent00.net/hubfs/7288952/Arrow%204.svg" alt="Arrow design" />
+         <img width="211" height="418" loading="lazy" class="img-two" src="https://f.hubspotusercontent00.net/hubfs/7288952/Arrow%205.svg" alt="Arrow design" />
+      </div>
+      <div class="right-content">
+           
+           {% for item in module.green_box.Green_box %}
+             <div class="container">
+               <div class="wrapper">
+                  <div class="heading"><strong>{{ item.heading }}</strong></div>
+                  <div class="description">{{ item.description }}</div>
+               </div>
+             </div>
+           {% endfor %}
+      </div>
+  </div>
+</div>
+
+
+
+<!-- Mobile Cylinder Image -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.0.0/magnific-popup.min.css"  />
+
+<section style="text-align: center" class="cylinder-mobile pt-{{ module.cylinder_mobile_image.spacing.top_spacing }} pb-{{module.cylinder_mobile_image.spacing.bottom_spacing}} pl-{{module.cylinder_mobile_image.spacing.left_spacing}} pr-{{module.cylinder_mobile_image.spacing.right_spacing}}">
+{% if module.cylinder_mobile_image.image.src %}
+	{% set sizeAttrs = 'width="{{ module.cylinder_mobile_image.image.width }}" height="{{ module.cylinder_mobile_image.image.height }}"' %}
+	{% if module.cylinder_mobile_image.image.size_type == 'auto' %}
+		{% set sizeAttrs = 'style="max-width: 100%; height: auto;"' %}
+	{% elif module.cylinder_mobile_image.image.size_type == 'auto_custom_max' %}
+		{% set sizeAttrs = 'width="{{ module.cylinder_mobile_image.image.max_width }}" height="{{ module.cylinder_mobile_image.image.max_height }}" style="max-width: 100%; height: auto;"' %}
+	{% endif %}
+	 {% set loadingAttr = module.cylinder_mobile_image.image.loading != 'disabled' ? 'loading="{{ module.cylinder_mobile_image.image.loading }}"' : '' %}
+    <a class="image-popup-no-margins" href="{{ module.cylinder_mobile_image.image.src }}">
+        <img src="{{ module.cylinder_mobile_image.image.src }}" alt="{{ module.cylinder_mobile_image.image.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+    </a>       
+{% endif %}
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.0.0/jquery.magnific-popup.min.js"></script>

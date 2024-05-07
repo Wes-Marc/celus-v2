@@ -1,0 +1,80 @@
+/*****************************************/
+/*            2.Post                 */
+/*****************************************/
+.celus #blogPostBody h2 strong {
+    font-weight: 400 !important;
+}
+
+.celus #blogPostBody h4 span {
+    font-size: 24px;
+}
+.celus #blogPostBody h4 strong {
+    font-weight: 400 !important;
+}
+
+.celus #blogPostBody em {
+    color: unset;
+}
+
+.celus #blogPostBody a:not(.cta_button),
+.celus .blog-post .blog-post__tag-link {
+    text-decoration: none;
+    color: #168FFF;
+    transition: 0.2s ease-in-out;
+}
+
+.celus #blogPostBody a:not(.cta_button):hover,
+.celus .blog-post .blog-post__tag-link:hover {
+    text-decoration: underline;
+}
+
+.celus #blogPostBody table {
+    width: min(100%, 460px) !important;
+    border-collapse: collapse;
+    margin: 0 auto;
+    table-layout: fixed;
+    border: 1px solid #004c97;
+}
+
+.celus #blogPostBody table td {
+    text-align: center;
+    padding: 12px !important;
+    border: 1px solid #004c97;
+    width: 100% !important;
+    height: unset !important;
+    display: block;
+    border-style: solid !important;
+}
+
+.celus #blogPostBody table tbody {
+    padding: 0 !important;
+}
+
+.celus #blogPostBody table tr {
+    display: block;
+    height: unset !important;
+    padding: 0 !important;
+}
+
+.celus #blogPostBody table img {
+    float: unset !important;
+}
+
+.celus #blogPostBody table p {
+    margin-bottom: 0 !important;
+}
+
+@media (min-width: 768px) {
+    .celus #blogPostBody table {
+        width: min(100%, 836px) !important;
+    }
+    .celus #blogPostBody table td {
+        display: table-cell;
+        vertical-align: middle;
+        width: 33.33% !important;
+    }
+
+    .celus #blogPostBody table tr {
+        display: table-row;
+    }
+}

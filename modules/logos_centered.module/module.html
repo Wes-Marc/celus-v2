@@ -1,0 +1,35 @@
+<section class="logos-centered">
+    <div class="logos-centered__content">
+        {% for logo in module.logos %}
+            {% if logo.add_script %}
+                <div class="logos-centered__script-container">
+                    {{ logo.review_script }}
+                </div>
+            {% elif logo.add_img_link %}
+                {% set rel = [] %}
+                {% if logo.img_link.no_follow %}
+                    {% do rel.append("nofollow") %}
+                {% endif %}
+                {% if logo.img_link.open_in_new_tab %}
+                    {% do rel.append("noopener") %}
+                {% endif %}
+                <div class="logos-centered__img-container">
+                    <a
+                        href="{{ logo.img_link.url.href }}"
+                        {% if logo.img_link.open_in_new_tab %}target="_blank"{% endif %}
+                        {% if rel %}rel="{{ rel|join(' ') }}"{% endif %}
+                    >
+                        <img src="{{ resize_image_url(logo.image.src, 170, 88) }}" alt="{{ logo.image.alt }}">
+                    </a>
+                </div>
+            {% else %}
+                <div class="logos-centered__img-container">
+                    <img src="{{ resize_image_url(logo.image.src, 170, 88) }}" alt="{{ logo.image.alt }}">
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% if module.hr %}
+        <span class="logos-centered__hr"></span>
+    {% endif %}
+</section>

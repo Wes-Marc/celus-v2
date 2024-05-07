@@ -1,0 +1,7 @@
+{
+  "global" : false,
+  "label": "[2022] Overlay Hero",
+  "host_template_types" : [ "PAGE", "BLOG_POST" ],
+  "module_id" : 80353235557,
+  "is_available_for_new_content" : true
+}

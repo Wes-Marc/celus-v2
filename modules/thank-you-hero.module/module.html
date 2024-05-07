@@ -1,0 +1,13 @@
+<section class="hero">
+    <img class="background mobile" src="{{module.background_image_mobile.src}}" alt="{{module.background_image_mobile.alt}}" width="360" height="400" {{ module.background_image_mobile.loading != 'disabled' ? 'loading="{{ module.background_image_mobile.loading }}"' : '' }}>
+    <img class="background desk" src="{{module.background_image_desk.src}}" alt="{{module.background_image_desk.alt}}" width="360" height="400" {{ module.background_image_desk.loading != 'disabled' ? 'loading="{{ module.background_image_desk.loading }}"' : '' }}>
+    <div class="content content-wrapper">
+        <h1 class="title">
+            {{ module.title}}
+        </h1>
+        <div class="message">
+            <img class="graphism" src="{{ get_asset_url('/celus-redesign-2020/themes/celus-theme/images/Dots.png') }}" alt="" >
+            {{module.message}}
+        </div>
+    </div>
+</section>
