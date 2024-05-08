@@ -1,7 +1,9 @@
 # Celus Theme
+
 The website is built on the [HubSpot CMS](https://developers.hubspot.com/docs/cms).
 
 The initial development was done by [bubblebridge](https://www.bubblebridge.com/en/). The handover happened on July 15th 2021.
+
 ## Guide to Developing on the HubSpot CMS
 
 [Link](https://developers.hubspot.com/docs/cms/guides/getting-started) to quick start guide to developing on the HubSpot CMS.
@@ -17,7 +19,7 @@ Connect the tools to your HubSpot account.
 > **hubspot.config.yml** will be created in your current directory
 
 Link the project to your account.
-    hs watch celus-theme/ celus-redesign-2020/themes/celus-theme/
+hs watch celus-theme/ celus-redesign-2020/themes/celus-theme/
 
 This will make your project folder available in the Design Tools.
 
@@ -27,10 +29,10 @@ To ensure good code in production, the flow below must be followed.
 
 ### Branches
 
-|            | ENVIRONMENTS | FLOW                                                                                |
-| ---------- | ------------ | ----------------------------------------------------------------------------------- |
-| **Master** | Production   | Main branch, only the sprint should be merged here and no push should be made here. |
-| **Sprint** | Stage        | All branches must be created from this branch                                       |
+|             | ENVIRONMENTS | FLOW                                                                                |
+| ----------- | ------------ | ----------------------------------------------------------------------------------- |
+| **Master**  | Production   | Main branch, only the sprint should be merged here and no push should be made here. |
+| **Staging** | Stage        | All branches must be created from this branch                                       |
 
 > Every new feature or adjustment must be performed on a new branch
 > created from the sprint branch.
