@@ -137,5 +137,37 @@
         "inline_help_text": "",
         "help_text": "",
         "default": []
+    },
+    {
+        "name": "header_ctas",
+        "label": "CTA",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "header__cta_desktop",
+                "label": "Desktop cta",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "cta",
+                "default": null
+            },
+            {
+                "name": "header__cta_mobile",
+                "label": "Mobile cta",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "cta",
+                "default": null
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
     }
 ]

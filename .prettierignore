@@ -1,2 +1,3 @@
 # In VSCode's file settings.json: "html.format.enable": false
 # Ignore all HTML files:
+*.html

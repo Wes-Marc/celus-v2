@@ -4,7 +4,5 @@
     "host_template_types": ["PAGE", "BLOG_POST", "BLOG_LISTING"],
     "module_id": 35460834159,
     "label": "[GLOBAL] Footer",
-    "is_available_for_new_content": false,
-    "css_render_options": { "async": true },
-    "js_render_options": { "async": true }
+    "is_available_for_new_content": false
 }
