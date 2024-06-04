@@ -84,7 +84,7 @@
                     "min": 1,
                     "max": null,
                     "sorting_label_field": null,
-                    "default": null
+                    "default": 1
                 },
                 "children": [
                     {
@@ -125,7 +125,11 @@
                 "type": "group",
                 "inline_help_text": "",
                 "help_text": "",
-                "default": [],
+                "default": [
+                    {
+                        "submenu_name": "About"
+                    }
+                ],
                 "visibility": {
                     "controlling_field_path": "navigation.add_submenu",
                     "controlling_value_regex": "true",

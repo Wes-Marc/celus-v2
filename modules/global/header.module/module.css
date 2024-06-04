@@ -104,7 +104,6 @@
 }
 
 .navigation__link {
-    color: var(--blue-900);
     display: block;
     text-decoration: none;
 }
@@ -153,6 +152,12 @@
 .navigation__link[aria-expanded="true"] ~ .subnavigation__icon {
     transform: rotate(90deg);
     transform-origin: center;
+}
+
+.subnavigation__link {
+    display: block;
+    flex: 1;
+    text-decoration: none;
 }
 
 .header__buttons-wrapper {

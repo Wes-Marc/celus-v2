@@ -13,10 +13,10 @@ Array.prototype.forEach.call(navigationItems, (item) => {
      */
     item.addEventListener("click", function (event) {
         if (event.target.className === "navigation__link") {
+            event.preventDefault();
             const expanded = event.target.getAttribute("aria-expanded") === "true";
             event.target.setAttribute("aria-expanded", !expanded);
         }
-        event.preventDefault();
     });
 
     /**
