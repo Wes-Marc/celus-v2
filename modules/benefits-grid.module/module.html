@@ -1,0 +1,51 @@
+<section class="benefits-grid">
+	<div class="benefits-grid__benefits">
+		{% for benefit in module.left_column.benefit %}
+			<div class="benefits-grid__benefit">
+				{% if benefit.add_icon %}
+					<span class="benefits-grid__icon">
+						{{ benefit.icon }}
+					</span>
+				{% endif %}
+				<div class="benefits-grid__content">
+					{{ benefit.content }}
+				</div>
+			</div>
+		{% endfor %}
+	</div>
+	<div class="benefits-grid__media">
+		{% if module.media.image_or_vector is equalto "image" %}
+			<img
+				src="{{ module.media.image.src }}"
+				alt="{{ module.media.image.alt }}"
+				{{ module.media.image.loading != 'disabled' ? 'loading="{{ module.media.image.loading }}"' : '' }}
+				srcset='
+					{{ resize_image_url(module.media.image.src, 480, 480) }} 480w,
+					{{ resize_image_url(module.media.image.src, 768, 768) }} 768w,
+					{{ resize_image_url(module.media.image.src, 1280, 1280) }} 1280w'
+				sizes="
+					(max-width: 480px) 448px,
+					(max-width: 768px) 736px,
+					1248px"
+				height="500"
+				width="500"
+			>
+		{% else %}
+			{{ module.media.vector }}
+		{% endif %}
+	</div>
+	<div class="benefits-grid__benefits">
+		{% for benefit in module.right_column.benefit %}
+			<div class="benefits-grid__benefit">
+				{% if benefit.add_icon %}
+					<span class="benefits-grid__icon">
+						{{ benefit.icon }}
+					</span>
+				{% endif %}
+				<div class="benefits-grid__content">
+					{{ benefit.content }}
+				</div>
+			</div>
+		{% endfor %}
+	</div>
+</section>

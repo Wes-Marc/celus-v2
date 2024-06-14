@@ -1,0 +1,213 @@
+[
+    {
+        "name": "left_column",
+        "label": "Left column",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "benefit",
+                "label": "Benefit",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": 2,
+                    "max": 3,
+                    "sorting_label_field": null,
+                    "default": 2
+                },
+                "children": [
+                    {
+                        "name": "add_icon",
+                        "label": "Add icon",
+                        "required": false,
+                        "locked": false,
+                        "type": "boolean",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": true
+                    },
+                    {
+                        "name": "icon",
+                        "label": "Icon (SVG)",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "validation_error_message": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "Add svg code here",
+                        "visibility": {
+                            "controlling_field_path": "left_column.benefit.add_icon",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        },
+                        "default": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" fill=\"#cdd6e8\" viewBox=\"0 0 256 256\"><path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM156,88a12,12,0,1,1-12,12A12,12,0,0,1,156,88Zm60,112H40V160.69l46.34-46.35a8,8,0,0,1,11.32,0h0L165,181.66a8,8,0,0,0,11.32-11.32l-17.66-17.65L173,138.34a8,8,0,0,1,11.31,0L216,170.07V200Z\"></path></svg>"
+                    },
+                    {
+                        "name": "content",
+                        "label": "Content",
+                        "required": false,
+                        "locked": false,
+                        "type": "richtext",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": "<p style=\"color: #172335; font-size: 24px; font-weight: 600; line-height: 1.2;\">Add benefit title</p>\n<p style=\"font-size: 16px; line-height: 1.5; margin-bottom: 0;\">Add the benefit description</p>"
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": []
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    },
+    {
+        "name": "media",
+        "label": "Media",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "image_or_vector",
+                "label": "Choose a media option",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                    ["image", "Image"],
+                    ["vector", "Vector"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "vector"
+            },
+            {
+                "name": "image",
+                "label": "Image",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "responsive": true,
+                "resizable": true,
+                "show_loading": true,
+                "type": "image",
+                "visibility": {
+                    "controlling_field_path": "media.image_or_vector",
+                    "controlling_value_regex": "image",
+                    "operator": "EQUAL"
+                },
+                "default": {
+                    "size_type": "auto",
+                    "src": "../../images/grayscale-mountain.png",
+                    "alt": null,
+                    "loading": "lazy"
+                }
+            },
+            {
+                "name": "vector",
+                "label": "Vector (SVG)",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "validation_error_message": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "Add svg code here",
+                "help_text": "",
+                "visibility": {
+                    "controlling_field_path": "media.image_or_vector",
+                    "controlling_value_regex": "vector",
+                    "operator": "EQUAL"
+                },
+                "default": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" fill=\"#cdd6e8\" viewBox=\"0 0 256 256\"><path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM156,88a12,12,0,1,1-12,12A12,12,0,0,1,156,88Zm60,112H40V160.69l46.34-46.35a8,8,0,0,1,11.32,0h0L165,181.66a8,8,0,0,0,11.32-11.32l-17.66-17.65L173,138.34a8,8,0,0,1,11.31,0L216,170.07V200Z\"></path></svg>"
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    },
+    {
+        "name": "right_column",
+        "label": "Right column",
+        "required": false,
+        "locked": false,
+        "children": [
+            {
+                "name": "benefit",
+                "label": "Benefit",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": 2,
+                    "max": 3,
+                    "sorting_label_field": null,
+                    "default": 2
+                },
+                "children": [
+                    {
+                        "name": "add_icon",
+                        "label": "Add icon",
+                        "required": false,
+                        "locked": false,
+                        "type": "boolean",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": true
+                    },
+                    {
+                        "name": "icon",
+                        "label": "Icon (SVG)",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "validation_error_message": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "Add svg code here",
+                        "visibility": {
+                            "controlling_field_path": "right_column.benefit.add_icon",
+                            "controlling_value_regex": "true",
+                            "operator": "EQUAL"
+                        },
+                        "default": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" fill=\"#cdd6e8\" viewBox=\"0 0 256 256\"><path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM156,88a12,12,0,1,1-12,12A12,12,0,0,1,156,88Zm60,112H40V160.69l46.34-46.35a8,8,0,0,1,11.32,0h0L165,181.66a8,8,0,0,0,11.32-11.32l-17.66-17.65L173,138.34a8,8,0,0,1,11.31,0L216,170.07V200Z\"></path></svg>"
+                    },
+                    {
+                        "name": "content",
+                        "label": "Content",
+                        "required": false,
+                        "locked": false,
+                        "type": "richtext",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": "<p style=\"color: #172335; font-size: 24px; font-weight: 600; line-height: 1.2;\">Add benefit title</p>\n<p style=\"font-size: 16px; line-height: 1.5; margin-bottom: 0;\">Add the benefit description</p>"
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": []
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+    }
+]
