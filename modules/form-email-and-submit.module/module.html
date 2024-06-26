@@ -1,0 +1,142 @@
+{% require_css %}
+	<style>
+		{% scope_css %}
+
+			.form-email-submit form label {
+				color: rgba({{ module.form_styles.label_color.color|convert_rgb }}, {{ module.form_styles.label_color.opacity / 100 }});
+			}
+
+			{% if module.form_controls.remove_label %}
+				.form-email-submit form .hs-email label[for*="email"] {
+					border: 0 !important;
+					clip: rect(0, 0, 0, 0) !important;
+					height: 1px !important;
+					overflow: hidden !important;
+					padding: 0 !important;
+					position: absolute !important;
+					white-space: nowrap !important;
+					width: 1px !important;
+				}
+			{% endif %}
+
+			.form-email-submit form input[type="submit"] {
+				background: {{ module.form_styles.button.background.color.rgba }};
+				border-color: {{ module.form_styles.button.border.color.rgba }};
+				border-radius: {{ module.form_styles.button.border.corner_radius }}px;
+				border-style: {{ module.form_styles.button.border.style }};
+				{% if module.form_styles.button.border.thickness %}
+					border-width: {{ module.form_styles.button.border.thickness }}px;
+				{% endif %}
+				color: {{ module.form_styles.button.background.txt_color.rgba }};
+				padding-top: {{ module.form_styles.button.spacing.padding.padding.top.value / 16 }}rem;
+				padding-right: {{ module.form_styles.button.spacing.padding.padding.right.value / 16 }}rem;
+				padding-bottom: {{ module.form_styles.button.spacing.padding.padding.bottom.value / 16 }}rem;
+				padding-left: {{ module.form_styles.button.spacing.padding.padding.left.value / 16 }}rem;
+			}
+
+			.form-email-submit form input[type="submit"]:hover {
+				background: {{ module.form_styles.button.hover.background.rgba }};
+				color: {{ module.form_styles.button.hover.text.rgba }};
+			}
+
+			.form-email-submit form input[type="submit"]:active {
+				background: {{ module.form_styles.button.clicked.background.rgba }};
+			}
+
+			{# Layout - Input with button outside #}
+				.form-email-submit--btn-right form {
+					column-gap: 0.5rem;
+					display: grid;
+					grid-template-columns: 1fr auto;
+					grid-template-rows: auto;
+					grid-template-areas: "input button";
+				}
+
+				.form-email-submit--btn-right form .hs-email {
+					grid-area: input;
+					margin: 0;
+				}
+
+				.form-email-submit--btn-right form .hs-input {
+					border-radius: 6px;
+					border: none;
+					font-size: 1rem;
+					line-height: 1.375;
+					padding-top: {{ module.form_styles.button.spacing.padding.padding.top.value / 16 }}rem;
+					padding-right: {{ module.form_styles.button.spacing.padding.padding.right.value / 16 }}rem;
+					padding-bottom: {{ module.form_styles.button.spacing.padding.padding.bottom.value / 16 }}rem;
+					padding-left: {{ module.form_styles.button.spacing.padding.padding.left.value / 16 }}rem;
+				}
+
+				.form-email-submit--btn-right form .hs-input.invalid.error {
+					outline: 2px solid #ef6b51;
+				}
+
+				.form-email-submit--btn-right form .hs-error-msgs li {
+					margin: 0;
+				}
+
+				.form-email-submit--btn-right form .hs-submit {
+					grid-area: button;
+					max-width: fit-content;
+				}
+
+				.form-email-submit--btn-right form input[type="submit"] {
+					line-height: 1.375;
+				}
+			{# Layout - Input with button outside #}
+
+			{# Layout - Input with button overlay #}
+				.form-email-submit--btn-overlay form {
+					display: grid;
+					grid-template-columns: 1fr;
+					grid-template-rows: auto;
+					grid-template-areas: "input";
+				}
+
+				.form-email-submit--btn-overlay form .hs-email {
+					grid-area: input;
+					margin: 0;
+				}
+
+				.form-email-submit--btn-overlay form .hs-input {
+					border-radius: 6px;
+					border: none;
+					font-size: 1rem;
+					line-height: 1.5;
+					padding: 0.75rem 10rem 0.75rem 0.75rem; /* 12px 160px */
+				}
+
+				.form-email-submit--btn-overlay form .hs-input.invalid.error {
+					outline: 2px solid #ef6b51;
+				}
+
+				.form-email-submit--btn-overlay form .hs-error-msgs li {
+					margin: 0;
+				}
+
+				.form-email-submit--btn-overlay form .hs-submit {
+					grid-area: input;
+					justify-self: right;
+					margin: 0.3125rem 0.3125rem 0 0; /* 5px */
+					max-width: fit-content;
+				}
+
+				.form-email-submit--btn-overlay form input[type="submit"] {
+					padding-top: 0;
+					height: 2.375rem; /* 38px */
+					padding-bottom: 0;
+				}
+			{# Layout - Input with button overlay #}
+		{% end_scope_css %}
+	</style>
+{% end_require_css %}
+
+<div class="form-email-submit {{ module.form_controls.layout }}">
+	{% form "Sales_contact_email_only"
+		form_to_use="{{ module.form_field.form_id }}",
+		no_title=true,
+		response_response_type="{{ module.form_field.response_type }}",
+		response_message="{{ module.form_field.message }}"
+	%}
+</div>
