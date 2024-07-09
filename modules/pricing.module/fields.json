@@ -1,0 +1,115 @@
+[
+    {
+        "name": "price_plans",
+        "label": "Plans",
+        "required": false,
+        "locked": false,
+        "occurrence": {
+            "min": 1,
+            "max": null,
+            "sorting_label_field": null,
+            "default": 1
+        },
+        "group_occurrence_meta": {
+            "featured_enabled": true,
+            "featured_limit": 1
+        },
+        "children": [
+            {
+                "name": "plan_name",
+                "label": "Plan's name",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "validation_error_message": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": "Free"
+            },
+            {
+                "name": "price",
+                "label": "Plan's price",
+                "required": false,
+                "locked": false,
+                "validation_regex": "",
+                "validation_error_message": "",
+                "allow_new_line": false,
+                "show_emoji_picker": false,
+                "display_width": "half_width",
+                "type": "text",
+                "placeholder": "",
+                "inline_help_text": "",
+                "help_text": "Add a value with the currency (e.g. $19.90)",
+                "default": "$19.90"
+            },
+            {
+                "name": "billing",
+                "label": "Billing period",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "display_width": "half_width",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                    ["monthly", "Month"],
+                    ["yearly", "Year"]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "monthly"
+            },
+            {
+                "name": "benefits",
+                "label": "Benefits/features",
+                "required": false,
+                "locked": false,
+                "occurrence": {
+                    "min": null,
+                    "max": null,
+                    "sorting_label_field": null,
+                    "default": 1
+                },
+                "children": [
+                    {
+                        "name": "benefit_text",
+                        "label": "Benefit",
+                        "required": false,
+                        "locked": false,
+                        "validation_regex": "",
+                        "validation_error_message": "",
+                        "allow_new_line": false,
+                        "show_emoji_picker": false,
+                        "type": "text",
+                        "placeholder": "",
+                        "inline_help_text": "",
+                        "help_text": "",
+                        "default": "Benefit 1"
+                    }
+                ],
+                "type": "group",
+                "inline_help_text": "",
+                "help_text": "",
+                "default": []
+            },
+            {
+                "name": "plan_cta",
+                "label": "Plan's CTA",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "cta",
+                "default": null
+            }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": []
+    }
+]

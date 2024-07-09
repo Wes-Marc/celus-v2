@@ -1,0 +1,21 @@
+<section class="pricing content-wrapper">
+	{% for plan in module.price_plans %}
+		<div class="pricing__plan {{ plan.hs_meta.occurrence.featured ? 'pricing__plan--featured' : ''}}">
+			<h3 class="pricing__name">{{ plan.plan_name }}</h3>
+			{% if plan.price %}
+				<p class="pricing__price">{{ plan.price }} <span class="pricing__billing">/{{ plan.billing }}</span></p>
+			{% endif %}
+			<ul class="pricing__benefits">
+				{% for benefit in plan.benefits %}
+					<li class="pricing__benefit">
+						<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#004c97" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"></path></svg>
+						{{ benefit.benefit_text }}
+					</li>
+				{% endfor %}
+			</ul>
+			<span class="pricing__cta">
+				{{ cta(plan.plan_cta) }}
+			</span>
+		</div>
+	{% endfor %}
+</section>

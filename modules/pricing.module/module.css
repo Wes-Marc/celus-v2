@@ -1,0 +1,66 @@
+.pricing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.pricing__plan {
+    background: var(--white-brand);
+    border-radius: 1.25rem;
+    border: 1px solid var(--blue-brand);
+    display: flex;
+    flex-basis: 20rem;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+/* #region Featured Plan - Theme */
+.pricing__plan--featured {
+    background: var(--blue-brand);
+    border: none;
+}
+
+.pricing__plan--featured .pricing__name,
+.pricing__plan--featured .pricing__price,
+.pricing__plan--featured .pricing__benefits,
+.pricing__plan--featured .pricing__billing {
+    color: var(--white-brand);
+}
+
+.pricing__plan--featured .pricing__benefit svg {
+    fill: var(--white-brand);
+}
+/* #endregion */
+
+.pricing__name {
+    flex: 1;
+}
+
+.pricing__price {
+    font-weight: 700;
+}
+
+.pricing__billing {
+    color: var(--grey-600);
+    font-weight: 400;
+}
+
+.pricing__benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0 0 1.375rem;
+    padding: 0;
+}
+
+.pricing__benefit {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.pricing__cta a {
+    text-align: center;
+}
