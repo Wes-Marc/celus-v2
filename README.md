@@ -2,8 +2,6 @@
 
 The website is built on the [HubSpot CMS](https://developers.hubspot.com/docs/cms).
 
-The initial development was done by [bubblebridge](https://www.bubblebridge.com/en/). The handover happened on July 15th 2021.
-
 ## Guide to Developing on the HubSpot CMS
 
 [Link](https://developers.hubspot.com/docs/cms/guides/getting-started) to quick start guide to developing on the HubSpot CMS.
